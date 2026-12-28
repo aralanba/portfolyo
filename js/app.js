@@ -614,7 +614,7 @@ const alev = (a, kutu, oval, nokta, harf) => {
     A.doku(c); U('T', W, Y); U('yc', r.x + r.width / 2, r.y + r.height / 2); U('hf', 1);
   }
   // kenarın ekranın en uzak köşesini de geçmesi için gereken büyüme
-  const son = A.merkez(cx, cy) * 1.25 + 260, yan = oval ? 180 : 400, bit = yan + (oval ? 400 : 480), PAY = 60;
+  const son = A.merkez(cx, cy) * 1.25 + 260, yan = oval ? 180 : 400, bit = yan + (oval ? 640 : 740), PAY = 60;
   // dikdörtgen: dört kenar ayrı ayrı ekranın kenarlarına yürür; sürenin son onda birinde ekran tam doludur
   const yay = e => { const s = kutu.x + (-PAY - kutu.x) * e, u = kutu.y + (-PAY - kutu.y) * e, g = kutu.x + kutu.w + (w + PAY - kutu.x - kutu.w) * e, l = kutu.y + kutu.h + (h + PAY - kutu.y - kutu.h) * e; A.merkez((s + g) / 2, (u + l) / 2); U('h', (g - s) / 2, (l - u) / 2); U('b', e * 500); };
   let bas = 0, sure = 0, gitti = false;
@@ -629,7 +629,7 @@ const acil = I => {
   const H = document.documentElement, A = ates(), bitir = () => { A?.cv.remove(); H.classList.remove('gel', 'yandi'); H.style.removeProperty('--alev'); }; if (!A) return; // WebGL yoksa zemini CSS söndürür
   const { cv, U, w, h } = A; cv.style.zIndex = 50; A.merkez(I.x * w, I.y * h); U('t', I.t); U('acl', 0); U('kr', I.kr || 0); A.ciz(); H.classList.add('yandi');
   SES.varis(() => SES.cal('sonme'));
-  let bas = 0; const kare = n => { bas ||= n; const x = (n - bas) / 480; if (x >= 1 || !cv.isConnected) return bitir(); U('t', I.t + x * .48); U('acl', x * (.55 + .45 * x)); A.ciz(); requestAnimationFrame(kare); };
+  let bas = 0; const kare = n => { bas ||= n; const x = (n - bas) / 720; if (x >= 1 || !cv.isConnected) return bitir(); U('t', I.t + x * .72); U('acl', x * (.55 + .45 * x)); A.ciz(); requestAnimationFrame(kare); };
   requestAnimationFrame(kare); setTimeout(bitir, 2500);
 };
 if (window.ALEV) (window.ALEV.tip ? sahneAcil : acil)(window.ALEV);
