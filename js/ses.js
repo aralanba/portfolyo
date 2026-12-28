@@ -53,6 +53,7 @@ const SES = (() => {
     kapan: (A, t) => [784, 659, 523, 392].forEach((f, i) => ton(A, t + i * .05, .07, f, .07, { tur: 'square', suz: 3500 })),
     acil: (A, t) => [392, 523, 659, 784, 1047].forEach((f, i) => ton(A, t + i * .055, .09, f, .07, { tur: 'square', suz: 3800, yanki: .15 })),
     // yumurta ve öne çıkan işler
+    alev_damla: (A, t, kop, dus) => { if (kop) ton(A, t + kop - .07, .11, [190, 560, 420], .26, { on: .012 }); his(A, t + kop, dus, [2400, 900, 500], .2, { q: .9, on: dus * .4, tane: 17 }); ton(A, t + kop, dus, [620, 190], .07, { tur: 'triangle', on: .04 }); },
     tutus: (A, t) => { his(A, t, .16, [900, 4200, 2200], .22, { q: .8, on: .02 }); ton(A, t, .14, [110, 60], .16, { on: .004 }); },
     centik: (A, t, n = 1) => { ton(A, t, .06, 520 * 1.122 ** n, .13, { tur: 'triangle', on: .002, yanki: .3 }); his(A, t, .02, 3200, .14, { q: 3, on: .001 }); },
     zirve: (A, t) => [1047, 1568, 2093].forEach((f, i) => ton(A, t + i * .035, .45, f, .05, { on: .003, yanki: .7 })),
