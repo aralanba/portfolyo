@@ -24,6 +24,7 @@ const T = {
   order: ['Sıralama', 'Sort by'], byDate: ['Yeniden eskiye', 'Newest first'], byBest: ['Öne çıkanlar önce', 'Highlights first'], allOf: n => { const s = n[0].toLocaleLowerCase(lang) + n.slice(1); return [`Tüm ${s}`, `All ${s}`]; }, allGames: ['Bütün oyunlar', 'All games'], game: ['Oyun', 'Game'], area: ['Alan', 'Area'], sub: ['Alt kategori', 'Subcategory'], none: ['Bu seçimde iş yok.', 'No work matches this selection.'], clear: ['Seçimi temizle', 'Clear selection'],
   role: ['Rolüm', 'My role'], tools: ['Araçlar', 'Tools'], year: ['Yıl', 'Year'], areas: ['Alanlar', 'Areas'], credit: ['Katkılar', 'Credits'], link: ['Bağlantı', 'Link'], toAdd: ['Eklenecek', 'To be added'], noText: ['Proje açıklaması eklenecek', 'Project description to be added'],
   img: ['Görsel gelecek', 'Image to come'], vid: ['Video gelecek', 'Video to come'], photo: ['Fotoğraf gelecek', 'Photo to come'], watch: ['Videoyu oynat (YouTube)', 'Play video (YouTube)'], onYt: ['YouTube’da aç', 'Open on YouTube'], tryIt: ['Etkileşimli sürüm', 'Interactive version'], reel: ['Kısa tanıtım', 'Quick tour'], chapters: ['Bölümler', 'Chapters'], whole: ['Tüm sahneleri tek videoda izle', 'Watch all scenes in one video'], fullv: ['Tam videoyu izle', 'Watch the full video'], sped: ['hızlandırılmış oynanış', 'sped-up gameplay'], news: ['UNESCO duyurusu', 'UNESCO announcement'], loops: ['Tıklamadan izle', 'Watch without clicking'], stop: ['Döngüleri durdur', 'Pause the loops'], start: ['Döngüleri oynat', 'Play the loops'],
+  homeP: ['Ana sayfa', 'Home'], back: ['Geri', 'Back'],
   prev: ['Önceki', 'Previous'], next: ['Sonraki', 'Next'], missing: ['Bu iş bulunamadı.', 'Project not found.'], skills: ['Neler yapıyorum', 'What I do'], toolkit: ['Kullandığım araçlar', 'Tools I use'], award: ['Ödül', 'Award'], awardTodo: ['Hackathon ödülü: doğru adı eklenecek', 'Hackathon award: exact name to be added'], cv: ['CV indir', 'Download CV']
 };
 const t = (k, n) => { const v = typeof T[k] === 'function' ? T[k](n) : T[k]; return v[lang === 'tr' ? 0 : 1]; };
@@ -99,18 +100,21 @@ const goz = () => `<svg class="goz" viewBox="0 0 360 360" aria-hidden="true"><de
 /* Alevli Yumurta: içindeki kıvrımlar ortadan tepeye yükselir, kenarlardan basamak basamak iner; fare yaklaşınca hızlanıp parlar. Aura İksiri: sıvısı çalkalanır, tıklayınca kabarcık çıkarır. */
 const yumurta = () => '<span class="sus yumurta" aria-hidden="true"><img src="assets/ikonlar/yumurta.webp?v=3" width="266" height="290" alt=""></span>';
 const iksir = () => { const im = '<image href="assets/ikonlar/iksir.webp" width="210" height="360"/>'; return `<svg class="sus iksir" viewBox="0 0 210 360" aria-hidden="true"><defs><clipPath id="ik"><ellipse cx="105" cy="277" rx="76" ry="55"/></clipPath><clipPath id="if"><path d="M50 0H160V66H50Z"/></clipPath></defs>${im}<g clip-path="url(#ik)"><g class="sivi">${im}</g>${[[72, 5, 0], [96, 3.5, .25], [118, 6, .1], [138, 4, .4], [84, 3, .55], [126, 3, .7]].map(([x, r, d]) => `<circle class="kabarcik" cx="${x}" cy="318" r="${r}" style="animation-delay:${d}s"/>`).join('')}</g><g class="mum" clip-path="url(#if)">${im}</g></svg>`; };
+const geri = (u, ad) => `<a class="back" href="${u}">${OK}<span>${ad}</span></a>`;
+const home = () => geri(url('index.html'), t('homeP'));
+const OK = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 8h-11M7 3.500 2.500 8 7 12.500"/></svg>';
 const pages = {
   home() {
     const demos = UI_DEMOS;
     return `<section class="hero"><img class="bg" src="${e(SITE.hero.src)}" alt="${e(L(SITE.hero.alt))}" fetchpriority="high"><div class="in"><div class="txt"><h1>${e(SITE.name)}</h1><p class="role">${e(L(SITE.role))}</p><p>${e(L(SITE.intro))}</p><div class="cta"><a class="btn" href="${url('isler.html')}">${t('see')}</a><a class="btn alt" href="#ui">${t('tryUi')}</a></div></div></div></section>
-${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light"><div class="in"><div class="head"><div class="hi"><h2>${t('doors')}</h2>${goz()}</div><p>${t('doorsP')}</p></div>${GROUPS.map(g => `<div class="door" data-g="${g.id}"><div><h3><a href="${url('isler.html', { c: g.id })}">${e(L(g.name))}</a></h3><p>${e(L(g.line))}</p></div><ul>${Object.entries(g.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => `<li><a class="chip" href="${url('isler.html', { c: g.id, s: k })}">${e(L(n))} <small>${c}</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>
-<section class="band"><div class="in"><div class="head"><div class="hi"><h2>${t('feat')}</h2>${yumurta()}</div><span class="alevok" aria-hidden="true"></span><a class="more" href="${url('isler.html')}">${t('allWorks')} (${shown.length})</a></div><div class="grid feat">${shown.filter(w => w.featured).map(w => card(w)).join('')}</div></div></section>
+${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light" id="alanlar"><div class="in"><div class="head"><div class="hi"><h2>${t('doors')}</h2>${goz()}</div><p>${t('doorsP')}</p></div>${GROUPS.map(g => `<div class="door" data-g="${g.id}"><div><h3><a href="${url('isler.html', { c: g.id })}">${e(L(g.name))}</a></h3><p>${e(L(g.line))}</p></div><ul>${Object.entries(g.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => `<li><a class="chip" href="${url('isler.html', { c: g.id, s: k })}">${e(L(n))} <small>${c}</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="band" id="one-cikan"><div class="in"><div class="head"><div class="hi"><h2>${t('feat')}</h2>${yumurta()}</div><span class="alevok" aria-hidden="true"></span><a class="more" href="${url('isler.html')}">${t('allWorks')} (${shown.length})</a></div><div class="grid feat">${shown.filter(w => w.featured).map(w => card(w)).join('')}</div></div></section>
 <section class="band light" id="ui"><div class="in"><div class="head"><h2>UI</h2><p>${t('uiP')}</p></div><div class="stage${demos.length > 1 ? '' : ' one'}"><div id="uiframe"${demos.length > 1 ? ' role="tabpanel" aria-label="UI"' : ''}>${frame(demos[0])}</div>${demos.length > 1 ? `<div class="tabs" role="tablist" aria-label="UI">${demos.map((d, i) => `<button type="button" role="tab" id="tab-${e(d.id)}" aria-controls="uiframe" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-demo="${i}"><b>${e(d.title)}</b><span>${e(L(d.hint))}</span></button>`).join('')}</div>` : ''}</div><div class="under" id="uiunder">${under(demos[0])}</div></div></section>
-<section class="band dark2"><div class="in"><div class="head"><div class="hi"><h2>${t('games')}</h2>${iksir()}</div></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
+<section class="band dark2" id="oyunlar"><div class="in"><div class="head"><div class="hi"><h2>${t('games')}</h2>${iksir()}</div></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
 <section class="band"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h2>${t('about')}</h2>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}<p><a class="btn alt" href="${url('hakkimda.html')}">${t('moreAbout')}</a></p></div></div></section>`;
   },
   works() {
-    return `<section class="band top dk"><div class="in"><h1>${t('works')}</h1><div class="filters" id="filters"></div><div class="grid" id="list" aria-live="polite">${cards(filter({}), {})}</div></div></section>`;
+    return `<section class="band top dk"><div class="in">${home()}<h1>${t('works')}</h1><div class="filters" id="filters"></div><div class="grid" id="list" aria-live="polite">${cards(filter({}), {})}</div></div></section>`;
   },
   work() {
     const part = on.find(x => x.id === workId && isPart(x));
@@ -128,13 +132,13 @@ ${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light">
       return vids + (imgs.length ? `<div class="shots${w.pack ? ' pack p' + w.pack : ''}${w.wide ? ' wide' : ''}">${imgs.join('')}</div>` : '');
     };
     const section = p => `<section class="part" id="${e(p.id)}"><h2>${e(L(p.title))}</h2><div class="body">${(L(p.text) || []).map(x => `<p>${e(x)}</p>`).join('') || `<p>${todo('noText')}</p>`}${[['tools', p.tools], ['credit', L(p.credit)]].filter(x => x[1]).map(([k, v]) => `<p class="meta">${t(k)}: ${e(v)}</p>`).join('')}</div>${media(p)}</section>`;
-    return `<article class="band top"><div class="in"><a class="back" href="${url('isler.html', f)}">← ${t('works')}</a><h1>${e(L(w.title))}</h1>${prize(w)}<div class="work"><div class="body">${text ? text.map(p => `<p>${e(p)}</p>`).join('') : `<p>${todo('noText')}</p>`}</div>
+    return `<article class="band top"><div class="in">${geri(url('isler.html', f), t('works'))}<h1>${e(L(w.title))}</h1>${prize(w)}<div class="work"><div class="body">${text ? text.map(p => `<p>${e(p)}</p>`).join('') : `<p>${todo('noText')}</p>`}</div>
 <dl>${g ? row('game', (g.url ? ext(g.url, g.name) : e(g.name)) + (L(g.line) ? `<small>${e(L(g.line))}</small>` : '')) : ''}${row('role', e(L(w.role)))}${row('tools', e(w.tools || ''))}${row('year', e((w.year && w.year.tr ? L(w.year) : w.year) || ''))}<div><dt>${t('areas')}</dt><dd>${w.tags.map(x => `<a href="${url('isler.html', { c: groupOf(x).id, s: x })}">${e(L(groupOf(x).subs[x]))}</a>`).join(', ')}</dd></div>${w.credit ? row('credit', e(L(w.credit))) : ''}${w.link || (w.award && w.award.url) ? row('link', [].concat(w.link || [], w.award && w.award.url ? { url: w.award.url, name: t('news') } : []).map(l => ext(l.url, l.name)).join(', ')) : ''}</dl></div>
 ${duo(w)}${w.duo ? `<button type="button" class="more" data-loops>${t('stop')}</button>` : ''}${reel(w)}${demo ? `<h2 class="sub">${t('tryIt')}</h2><div class="stage" style="display:block;margin-bottom:12px">${frame(demo)}</div><p style="margin-bottom:40px">${demo.sample ? todo('sample') : ''}</p>` : ''}${loops(w)}${clips(w)}${w.clips && w.youtube ? `<details class="whole"><summary>${t('fullv')}</summary>${media({ ...w, images: [], slots: 0 })}</details>` : w.clips && w.video ? `<details class="whole"><summary>${t('whole')}</summary>${media(w)}</details>` : w.reel && w.video ? `<details class="whole"><summary>${t('fullv')}</summary>${media({ ...w, images: [], slots: 0 })}</details>${media({ ...w, video: 0, youtube: 0, needsVideo: 0 })}` : media(w)}${parts(w).map(section).join('')}
 <div class="step">${near(-1) ? `<a class="more" href="${url('is.html', { id: near(-1).id, ...f })}">${t('prev')}: ${e(L(near(-1).title))}</a><a class="more" style="text-align:right" href="${url('is.html', { id: near(1).id, ...f })}">${t('next')}: ${e(L(near(1).title))}</a>` : ''}</div></div></article>`;
   },
   about() {
-    return `<section class="band top"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h1>${t('about')}</h1>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}${SITE.cv ? `<p><a class="btn" href="${e(SITE.cv)}" download>${t('cv')}</a></p>` : ''}</div></div></section>
+    return `<section class="band top"><div class="in">${home()}</div><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h1>${t('about')}</h1>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}${SITE.cv ? `<p><a class="btn" href="${e(SITE.cv)}" download>${t('cv')}</a></p>` : ''}</div></div></section>
 <section class="band dark2"><div class="in"><div class="head"><h2>${t('toolkit')}</h2></div><div class="skills">${SITE.tools.map(g => `<div><h3>${e(L(g.name))}</h3><ul>${g.list.map(n => `<li>${e(n)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section class="band light"><div class="in"><div class="head"><h2>${t('skills')}</h2></div><div class="skills">${GROUPS.map(g => `<div><h3>${e(L(g.name))}</h3><ul>${Object.values(g.subs).map(n => `<li>${e(L(n))}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
   },
@@ -174,7 +178,36 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
   try { sessionStorage.setItem('y', scrollY); } catch {}
   location.replace(u);
 });
-try { const y = sessionStorage.getItem('y'); sessionStorage.removeItem('y'); if (y) scrollTo({ top: +y, behavior: 'instant' }); else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); } catch {}
+try { const y = sessionStorage.getItem('y'); sessionStorage.removeItem('y'); if (y) { const git = () => scrollTo({ top: +y, behavior: 'instant' }); git(); queueMicrotask(git); /* süzgeçler kurulunca liste boyu değişir */ } else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); } catch {}
+
+/* Geri bağlantısı: sayfaya nereden girildiyse oraya, tıklanan noktaya döner. "nereden" her sayfa türü için geldiği yeri tutar (ana sayfa bölümü ya da iş listesi); bilinmiyorsa HTML'deki bağlantı kalır. */
+const tur = u => /(^|\/)isler/.test(u.pathname) ? 'works' : /(^|\/)hakkimda/.test(u.pathname) ? 'about' : /(^|\/)(index[^/]*)?$/.test(u.pathname) ? 'home' : 'work';
+const anahtar = u => u.pathname.replace(/(-en)?\.html$/, '') + (new URLSearchParams(u.search).get('id') || ''); // başka bir sayfaya doğrudan girilirse eski kaynak kullanılmaz
+const yerler = () => { try { return JSON.parse(sessionStorage.getItem('nereden')) || {}; } catch { return {}; } };
+const nereden = a => {
+  const u = new URL(a.href, location.href), k = tur(u), y = yerler(); if (u.origin !== location.origin || k === 'home' || a.closest('.back, .don') ) return;
+  const kay = () => { if (y[k]) y[k].h = anahtar(u); try { sessionStorage.setItem('nereden', JSON.stringify(y)); } catch {} };
+  if (k === page) return kay(); // önceki / sonraki: aynı kaynak sürer
+  const ust = a.closest('header, footer');
+  if (page === 'home' || ust) y[k] = { b: ust ? '' : a.closest('section')?.id || '', y: ust ? null : scrollY, w: innerWidth, l: lang };
+  else if (page === 'works') y.work = { p: page, y: scrollY, w: innerWidth, l: lang };
+  else delete y[k];
+  kay();
+};
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href]'); if (a && !a.target && !ev.button && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) nereden(a); }, true);
+{
+  const g = document.querySelector('.back'), k = yerler()[page], n = k && k.h === anahtar(location) ? k : null, adlar = { alanlar: 'areas', 'one-cikan': 'feat', oyunlar: 'games' };
+  if (g) {
+    if (n && !n.p) { g.href = url('index.html').replaceAll('&amp;', '&') + (n.b ? '#' + n.b : ''); g.lastChild.textContent = n.b === 'ui' ? 'UI' : t(adlar[n.b] || 'homeP'); }
+    const d = document.createElement('a'); d.className = 'don'; d.href = g.href; d.innerHTML = OK; d.title = g.lastChild.textContent; d.setAttribute('aria-label', t('back') + ': ' + d.title); d.tabIndex = -1;
+    document.querySelector('header .in > a').after(d);
+    new IntersectionObserver(l => { const v = !l[l.length - 1].isIntersecting; d.classList.toggle('var', v); d.tabIndex = v ? 0 : -1; }, { rootMargin: '-68px 0px 0px' }).observe(g);
+    for (const a of [g, d]) a.addEventListener('click', ev => {
+      if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !n || n.y == null || n.w !== innerWidth || n.l !== lang) return;
+      ev.preventDefault(); try { sessionStorage.setItem('y', n.y); } catch {} location.href = a.href.split('#')[0];
+    });
+  }
+}
 
 /* Videolar ekrana girince sessizce oynar, çıkınca durur. Hareketi azaltan kullanıcıda kendiliğinden başlamaz. */
 let loopsOn = !matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -197,10 +230,81 @@ document.addEventListener('click', ev => {
     const kirp = () => { g.classList.remove('kirp'); void g.getBoundingClientRect(); g.classList.add('kirp'); };
     new IntersectionObserver(l => { acik = l[l.length - 1].isIntersecting; }).observe(g);
     addEventListener('pointermove', ev => { if (!acik) return; son = Date.now(); const r = g.getBoundingClientRect(), x = ev.clientX - r.left - r.width * .46, y = ev.clientY - r.top - r.height * .55, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160); bak(x / d * k * 17, y / d * k * 6 + x / d * k * 3.500); }, { passive: true });
-    g.addEventListener('click', () => { kirp(); SES.cal('goz_durt'); });
+    let kac = 0, hedef = 3; /* ilki 3. tıklamada, sonra her 3-4 tıklamada bir */ g.addEventListener('click', ev => { if (kizginBit) return; if (++kac >= hedef) { kac = 0; hedef = 3 + (Math.random() < .5); return kizgin(g, ev); } kirp(); if (kac === hedef - 1) g.animate([0, -3, 3, -2, 0].map(a => ({ translate: a + 'px 0' })), 240); SES.cal('goz_durt'); });
     setInterval(() => { if (!acik || document.hidden) return; if (Math.random() < .5) kirp(); if (Date.now() - son > 4000) { const x = Math.random() * 30 - 15; bak(x, x / 5 + Math.random() * 6 - 3); } }, 2400);
   }
 }
+/* Göze üç kez basınca: sinirlenir, koluyla imlece vurur; imleç ekranın sol duvarına çarpar, düşer, sersemler ve gerçek farenin yanına döner.
+   Site gerçek fareyi oynatamaz: o sırada imleç gizlenir, yerine kopyası çizilir. Bir şeye basılırsa sahne hemen biter. */
+let kizginBit = null;
+const kizgin = (g, ev) => {
+  if (kizginBit) return;
+  const H = document.documentElement, NS = 'http://www.w3.org/2000/svg', dokun = ev.pointerType === 'touch', W = innerWidth, Y = innerHeight, cv = document.createElement('canvas'), x = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2), an = [];
+  cv.className = 'farekat'; cv.width = W * k; cv.height = Y * k; x.scale(k, k); document.body.append(cv); if (!dokun) H.classList.add('faresiz');
+  const oyna = (el, kf, delay, duration, easing = 'ease-out') => { const a = el.animate(kf, { delay, duration, easing }); an.push(a); return a; };
+  let mx = ev.clientX, my = ev.clientY, oynadi = 0; const izle = e => { if (Math.hypot(e.clientX - mx, e.clientY - my) > 3) oynadi = 1; mx = e.clientX; my = e.clientY; }; addEventListener('pointermove', izle, { passive: true });
+  // kolu gövdeden ayır
+  const kol = 'M244 251 262 188 274 155 281 94 262 61 267 0H360V61L319 103 300 178 281 220 253 258Z', im = g.querySelector(':scope > image'), d = document.createElementNS(NS, 'g'), im2 = im.cloneNode();
+  const kes_ = document.createElementNS(NS, 'g'); kes_.innerHTML = `<clipPath id="kkol"><path d="${kol}"/></clipPath><clipPath id="kgov"><path clip-rule="evenodd" d="M0 0H360V360H0Z${kol}"/></clipPath>`;
+  g.append(kes_); im.setAttribute('clip-path', 'url(#kgov)'); im2.setAttribute('clip-path', 'url(#kkol)'); d.append(im2); d.style.transformOrigin = '253px 238px'; d.style.filter = 'drop-shadow(0 0 3px #1c0a10) drop-shadow(0 0 5px #1c0a10)'; g.insertBefore(d, kes_); H.classList.add('gozkizgin');
+  const topla = () => { d.remove(); kes_.remove(); im.removeAttribute('clip-path'); };
+  const HIT = 470, hx = mx, hy = my, cy = Math.min(Y - 170, Math.max(110, hy - 36)), CARP = HIT + Math.min(300, Math.max(150, hx / 3.6)), SOYUL = CARP + 300, dus = Math.min(150, Y - 34 - cy), YER = SOYUL + 400, KALK = YER + 750; let don = KALK, DON = 420;
+  oyna(g, [0, -5, 5, -6, 6, -6, 5, -3, 0].map((a, i) => ({ translate: `${a * .7}px 0`, scale: 1 + Math.min(i, 4) * .025 })), 0, 400, 'linear');
+  oyna(g, [{ filter: 'none' }, { filter: 'sepia(.25) saturate(2.3) hue-rotate(-30deg) brightness(.95)', offset: .12 }, { filter: 'sepia(.25) saturate(2.3) hue-rotate(-30deg) brightness(.95)', offset: .5 }, { filter: 'none' }], 0, 2300, 'linear');
+  oyna(g.querySelector('.kapak'), [{ transform: 'translateY(-52px)' }, { transform: 'translateY(-34px) rotate(9deg)', offset: .06 }, { transform: 'translateY(-34px) rotate(9deg)', offset: .75 }, { transform: 'translateY(-52px)' }], 0, 2300);
+  oyna(d, [{ transform: 'none', easing: 'ease-out' }, { transform: 'rotate(26deg)', offset: .5, easing: 'cubic-bezier(.7,0,1,.6)' }, { transform: 'rotate(-52deg) scale(1.12)', offset: .64, easing: 'ease-out' }, { transform: 'rotate(-112deg) scale(1.16)', offset: .74 }, { transform: 'rotate(-106deg) scale(1.1)', offset: .86, easing: 'ease-in-out' }, { transform: 'none' }], 60, 640, 'linear');
+  for (const el of document.querySelectorAll('header, main, footer')) oyna(el, [[0, 0], [-9, 3], [7, -3], [-5, 2], [3, -1], [0, 0]].map(([a, b]) => ({ translate: `${a}px ${b}px` })), CARP, 260, 'linear');
+  SES.cal('goz_kizgin'); SES.cal('savur', HIT / 1000 - .06); SES.cal('carp', CARP / 1000); SES.cal('kay', SOYUL / 1000); SES.cal('sersem', YER / 1000);
+  // çatlaklar ve toz her seferinde biraz farklı
+  const r = Math.random, catlak = [...Array(9)].map((_, i) => { let a = (i / 8 - .5) * 2.75 + (r() - .5) * .25, px = 0, py = 0; const n = 4 + (r() * 2 | 0); return [[0, 0], ...[...Array(n)].map(() => { const l = 9 + r() * 17; a += (r() - .5) * .85; return [px += Math.max(1, Math.cos(a) * l), py += Math.sin(a) * l]; })]; }), toz = [...Array(16)].map(() => [(r() - .5) * 2.7, .25 + r() * .75, 1.500 + r() * 3.500, r() * 6]);
+  // ziyaretçinin gördüğü imlecin kopyası: Windows ya da Mac oku ve eli; dokunmatikte ve iPad'de yuvarlak dokunuş izi
+  const mac = /Mac/.test(navigator.platform), tablet = mac && navigator.maxTouchPoints > 1, nokta = dokun || tablet, ox = nokta ? 0 : 5, oy = nokta ? 0 : 9;
+  const OK_ = new Path2D(mac ? 'M0 0V16L3.7 12.600 6 18 8.600 16.900 6.300 11.600H11.400Z' : 'M.5 .8V16.300L4.200 12.900 6.700 18.400 9.300 17.300 6.900 12.300H11.500Z'), EL = new Path2D('M5.500 14.600V2.200Q5.500 .5 7 .5T8.500 2.200V5.700Q11.300 5 11.600 6.200 14.200 5.500 14.600 6.900 17.500 6.500 17.500 8.700V18.500Q17.300 23.500 13 23.500H8.800Q7.300 23.300 5.500 20.500L.8 15.200Q-.1 12.700 2 12.500 3.500 12.500 5.500 14.600Z'), CIZGI = new Path2D('M8.500 5.700V10.700M11.600 6.200V10.700M14.600 6.900V10.700');
+  const elMi = () => !!document.elementFromPoint(mx, my)?.closest('a, button, summary, .goz, .sus'); let el = true;
+  const imlec = (px, py, a, sx = 1, sy = 1, o = 1) => {
+    x.save(); x.globalAlpha = o; x.translate(px, py); x.scale(sx, sy);
+    if (nokta) { x.beginPath(); x.arc(0, 0, 12, 0, 7); x.fillStyle = tablet && !dokun ? 'rgba(150,150,155,.75)' : 'rgba(255,255,255,.62)'; x.fill(); x.lineWidth = 1.600; x.strokeStyle = 'rgba(255,255,255,.95)'; x.stroke(); x.beginPath(); x.arc(0, 0, 13.200, 0, 7); x.lineWidth = 1; x.strokeStyle = 'rgba(0,0,0,.45)'; x.stroke(); return x.restore(); }
+    x.rotate(el ? a - .52 * Math.min(1, Math.abs(a)) : a); x.translate(el ? -11.500 : -5, -9); x.lineJoin = x.lineCap = 'round'; if (mac && o === 1) { x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 3 * k; x.shadowOffsetY = 1.500 * k; }
+    if (el) { x.fillStyle = '#fff'; x.fill(EL); x.shadowColor = 'transparent'; x.strokeStyle = '#000'; x.lineWidth = 1.200; x.stroke(EL); x.stroke(CIZGI); }
+    else if (mac) { x.strokeStyle = '#fff'; x.lineWidth = 2.400; x.stroke(OK_); x.shadowColor = 'transparent'; x.fillStyle = '#000'; x.fill(OK_); }
+    else { x.lineJoin = 'miter'; x.fillStyle = '#fff'; x.fill(OK_); x.strokeStyle = '#000'; x.lineWidth = 1.100; x.stroke(OK_); }
+    x.restore();
+  };
+  const kon = t => { // imlecin yeri: [x, y, açı, x ölçek, y ölçek]
+    if (t < HIT) return [mx + ox, my + oy, 0, 1, 1];
+    if (t < CARP) { const u = (t - HIT) / (CARP - HIT), b = 1 + .9 * Math.min(1, u * 3); return [hx + ox + (12 - hx - ox) * u, hy + oy + (cy - hy - oy) * u - Math.sin(u * 3.14) * 26, -u * (12.566 + 1.05), b, b]; }
+    if (t < SOYUL) { const u = (t - CARP) / 300, e = Math.min(1, u * 5), s = Math.exp(-u * 7) * Math.sin(u * 26) * .18; return [12 - 5 * e, cy, -1.05, 1.9 - 1.2 * e + s, 1.9 + .75 * e - s]; }
+    if (t < YER) { const u = (t - SOYUL) / 400, v = Math.max(0, u - .12) / .88, z = v < .72 ? (v / .72) ** 2 : 1 - Math.sin((v - .72) / .28 * 3.14) * .13; return [7 + 24 * Math.min(1, v * 1.4), cy + dus * z, -1.05 - 1.1 * Math.min(1, v * 1.4), 1.9 - 1.2 * (1 - Math.min(1, u * 6)), 1.9 + .75 * (1 - Math.min(1, u * 6))]; }
+    const s = Math.sin((t - YER) / 95) * .13 * Math.min(1, (t - YER) / 150); if (t < don || dokun) return [31, cy + dus, -2.15 + s, 1.9, 1.9];
+    const u = Math.min(1, (t - don) / DON), e = u * u * (3 - 2 * u); return [31 + (mx + ox - 31) * e, cy + dus + (my + oy - cy - dus) * e - Math.sin(u * 3.14) * 46, -2.15 * (1 - Math.min(1, u * 2.2)), 1.9 - .9 * e, 1.9 - .9 * e];
+  };
+  const kare = t => {
+    x.clearRect(0, 0, W, Y);
+    if (t < 480) { // öfke işareti
+      const b = g.getBoundingClientRect(), s = b.width / 156 * (1 + .12 * Math.sin(t / 45)) * Math.min(1, t / 90); x.save(); x.translate(b.x + b.width * .3, b.y + b.height * .2); x.scale(s, s); x.lineCap = 'round'; for (const [c, l] of [['#2a0a0a', 6.500], ['#ff4b3e', 3.600]]) { x.strokeStyle = c; x.lineWidth = l; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(3.500, -11); x.quadraticCurveTo(3.500, -3.500, 11, -3.500); x.stroke(); x.rotate(Math.PI / 2); } } x.restore();
+    }
+    if (t > 425 && t < 600) { // kolun savurma izi
+      const b = g.getBoundingClientRect(), s = b.width / 360, u = Math.min(1, (t - 425) / 110), o = 1 - Math.max(0, (t - 520) / 80), a0 = -1.1, a1 = a0 - 2.3 * u, R = 212 * s; x.save(); x.translate(b.x + 253 * s, b.y + 238 * s); x.globalAlpha = .75 * o; x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, R, a0, a1, true); x.ellipse(0, 0, R * .74, R * .96, 0, a1, a0); x.closePath(); x.fill(); x.restore();
+    }
+    if (t > HIT && t < HIT + 150) { const u = (t - HIT) / 150; x.strokeStyle = `rgba(255,255,255,${1 - u})`; x.lineWidth = 2.500; for (let i = 0; i < 7; i++) { const a = i * .9 + .3; x.beginPath(); x.moveTo(hx + Math.cos(a) * (8 + 16 * u), hy + Math.sin(a) * (8 + 16 * u)); x.lineTo(hx + Math.cos(a) * (14 + 26 * u), hy + Math.sin(a) * (14 + 26 * u)); x.stroke(); } }
+    if (t > HIT && t < CARP + 60) for (let i = 7; i; i--) { const q = kon(Math.max(HIT, Math.min(CARP - 1, t - i * 13))); imlec(...q, .055 * (8 - i)); }
+    if (t >= CARP) {
+      const u = (t - CARP) / 1000, sol = 1 - Math.min(1, Math.max(0, (t - YER) / 700)), buy = Math.min(1, u / .07);
+      if (sol > 0) for (const [c, l] of [[`rgba(0,0,0,${.55 * sol})`, 4.500], [`rgba(255,255,255,${.92 * sol})`, 1.700]]) { x.strokeStyle = c; x.lineWidth = l; x.lineJoin = 'miter'; for (const y of catlak) { x.beginPath(); y.forEach(p => x.lineTo(p[0] * buy, cy + p[1] * buy)); x.stroke(); } }
+      if (u < .2) { const v = u / .2, R = 34 + 62 * Math.sqrt(v); x.save(); x.translate(0, cy); x.globalAlpha = 1 - v * v; x.beginPath(); for (let i = 0; i <= 18; i++) { const a = -Math.PI / 2 + Math.PI * i / 18, q = i % 2 ? R : R * (.42 + .3 * v); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.fillStyle = '#fff'; x.fill(); x.globalAlpha *= .9; x.fillStyle = '#0c0c0c'; x.beginPath(); for (let i = 0; i <= 18; i++) { const a = -Math.PI / 2 + Math.PI * i / 18, q = (i % 2 ? R : R * .45) * v * .92; x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.fill(); x.restore(); }
+      if (u < .34) { const v = u / .34; x.strokeStyle = `rgba(255,255,255,${.9 * (1 - v)})`; x.lineWidth = 2; for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.900, q = 60 + 110 * Math.sqrt(v), l = 34 * (1 - v); x.beginPath(); x.moveTo(Math.cos(a) * q, cy + Math.sin(a) * q); x.lineTo(Math.cos(a) * (q + l), cy + Math.sin(a) * (q + l)); x.stroke(); } }
+      if (u < .8) for (const [a, h, b, f] of toz) { const v = u / .8; x.save(); x.globalAlpha = 1 - v * v; x.translate(Math.cos(a) * h * 170 * Math.sqrt(v), cy + Math.sin(a) * h * 130 * Math.sqrt(v) + 150 * v * v); x.rotate(f + v * 7); x.fillStyle = '#e9e9e9'; x.fillRect(-b, -b * .6, b * 2, b * 1.2); x.restore(); }
+    }
+    if (t < HIT || t > don + DON * .72) el = elMi();
+    const p = kon(t), o = dokun && t > don ? Math.max(0, 1 - (t - don) / DON) : 1; imlec(...p, o);
+    if (t > YER && t < don) { const v = Math.min(1, (t - YER) / 120, (don - t) / 120); for (let i = 0; i < 3; i++) { const a = t / 170 + i * 2.094, px = p[0] + 2 + Math.cos(a) * 21, py = p[1] - 25 + Math.sin(a) * 6.500, R = 4.600 + Math.sin(a) * 1.200; x.globalAlpha = v * (.7 + .3 * Math.sin(a)); x.beginPath(); for (let j = 0; j < 10; j++) { const b = j * Math.PI / 5 - Math.PI / 2, q = j % 2 ? R * .45 : R; x.lineTo(px + Math.cos(b) * q, py + Math.sin(b) * q); } x.closePath(); x.fillStyle = '#ffd76a'; x.strokeStyle = '#3a2408'; x.lineWidth = 1.400; x.stroke(); x.fill(); } x.globalAlpha = 1; }
+  };
+  let bas = 0, bitti = false;
+  const bitir = () => { if (bitti) return; bitti = true; kizginBit = null; cv.remove(); H.classList.remove('faresiz', 'gozkizgin'); removeEventListener('pointermove', izle); document.removeEventListener('click', kes, true); an.forEach(a => a.cancel()); topla(); };
+  const kes = e => { if (e.target.closest('a, button, select')) bitir(); }; document.addEventListener('click', kes, true);
+  const dongu = n => { if (bitti) return; bas ||= n; const t = n - bas; if (oynadi && t > YER && t < don - 130) don = t + 120; if (t < SOYUL) oynadi = 0; if (t >= don + DON) { if (!dokun) SES.cal('damla'); return bitir(); } kare(t); requestAnimationFrame(dongu); };
+  kizginBit = bitir; requestAnimationFrame(dongu); setTimeout(bitir, 6000);
+};
 /* Fırça: yan yana yüzlerce kıl; her kılın kalınlığı, tonu ve gecikmesi biraz farklıdır. Darbe her karede baştan çizilir ki ek yeri kalmasın. Aynı tohum aynı boyayı çizer, böylece yeni sayfa kaldığı yerden devam eder. */
 const firca = (x, yol, en, nx, ny, tohum, renk, n = 34) => {
   let s = tohum, u0 = 0; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r();
@@ -393,36 +497,52 @@ document.querySelectorAll('.sus').forEach(s => {
   s.addEventListener('click', calkala);
   addEventListener('pointermove', ev => { if (!ac) return; const r = s.getBoundingClientRect(); s.classList.toggle('yakin', Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2) < 170); }, { passive: true });
 });
-/* Yumurtanın üzerine gelince "Bütün işler"e doğru akan alevli ok; yalnızca görünürken çizilir. */
+/* Yumurtanın üzerine gelince "Bütün işler"e doğru akan alevli ok; yalnızca görünürken çizilir. Yumurtaya basılı tutunca ok soldan sağa dolar, dolunca yazı tutuşup sayfayı açar; bırakınca geri iner. Oku olmayan telefonda yazının kendisi dolar. */
 const okcan = document.querySelector('.alevok');
 if (okcan) {
-  const y = document.querySelector('.yumurta'), cv = document.createElement('canvas'); let gl, U, ustte = false, saat = 0;
+  const y = document.querySelector('.yumurta'), cv = document.createElement('canvas'); let gl, U, ustte = false, saat = 0, dol = 0;
   const kur = () => {
     gl = cv.getContext('webgl', { premultipliedAlpha: true }); if (!gl) return false;
     const P = gl.createProgram(), sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(P, o); };
     sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
-    sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S;uniform float k,t;
+    sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S;uniform float k,t,dol;
 float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 p=gl_FragCoord.xy/k;p.y-=S.y*.5;float W=S.x-14.,x=clamp(p.x/W,0.,1.),z=n(vec2(p.x*.035-t*3.2,p.y*.05+t*.6))*.65+n(vec2(p.x*.09-t*5.,p.y*.12-t))*.35;
-float o=p.y-(n(vec2(p.x*.018-t*1.6,3.))-.5)*7.*sin(x*3.1416),e=(.5+3.8*x)*(.45+1.1*z),b=max(abs(o)-e-max(o,0.)*z*.5,p.x-W+12.);
+float o=p.y-(n(vec2(p.x*.018-t*1.6,3.))-.5)*7.*sin(x*3.1416),bs=smoothstep(0.,.05,dol),on=W*dol,ff=1.-smoothstep(on-5.,on+5.,p.x+(z-.5)*12.),e=mix((.5+3.8*x)*(.45+1.1*z),(2.2+2.6*ff)*(.7+.6*z),bs),b=max(abs(o)-e-max(o,0.)*z*.5,p.x-W+12.);
 vec2 q=vec2(W-p.x,abs(p.y)+(z-.5)*1.6);float h=max((-11.*q.x+22.*q.y)/24.6,q.x-15.-q.y*.7),d=min(b,h);
-float ic=1.-smoothstep(-.8,.8,d),par=exp(-max(d,0.)/(2.5+4.*z))*(.3+.5*z)*exp(-max(abs(p.y)-7.,0.)/4.)*exp(-max(p.x-W,0.)/3.)*(1.-smoothstep(20.,30.,abs(p.y))),g=smoothstep(0.,.4,x),A=max(ic,par)*g;
-vec3 c=mix(vec3(.80,.36,.15),vec3(.99,.56,.22),smoothstep(.1,.7,x*.6+z*.5));c=mix(c,vec3(.992,.84,.50),ic*smoothstep(.0,3.5,-d+x*1.6+z-.6)*.9);gl_FragColor=vec4(c*A,A*mix(.55,1.,ic));}`);
+float ic=1.-smoothstep(-.8,.8,d),par=exp(-max(d,0.)/(2.5+4.*z))*(.3+.5*z)*exp(-max(abs(p.y)-7.,0.)/4.)*exp(-max(p.x-W,0.)/3.)*(1.-smoothstep(20.,30.,abs(p.y))),g=smoothstep(0.,mix(.4,.03,bs),x),A=max(ic,par)*g;
+vec3 c=mix(vec3(.80,.36,.15),vec3(.99,.56,.22),smoothstep(.1,.7,x*.6+z*.5));c=mix(c,vec3(.992,.84,.50),ic*smoothstep(.0,3.5,-d+x*1.6+z-.6)*.9);float uc=exp(-length(vec2((p.x-on)*.8,p.y))/6.)*bs*step(dol,.999);c=mix(c,mix(vec3(.36,.15,.09),min(c*1.12+.05,1.),ff),bs);A*=mix(1.,mix(.6,1.,ff),bs);c=mix(c,vec3(1.,.93,.7),uc);A=max(A,uc*.9);gl_FragColor=vec4(c*A,A*mix(.55,1.,max(ic,uc)));}`);
     gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return false;
     gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
     U = (ad, ...v) => gl['uniform' + v.length + 'f'](gl.getUniformLocation(P, ad), ...v); okcan.append(cv); return true;
   };
-  const kare = m => { saat = 0; if (!ustte && getComputedStyle(okcan).opacity === '0') return; U('t', m / 1000 % 600); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) saat = requestAnimationFrame(kare); };
+  const kare = m => { saat = 0; U('dol', dol); if (!ustte && !dol && getComputedStyle(okcan).opacity === '0') return; U('t', m / 1000 % 600); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) saat = requestAnimationFrame(kare); };
+  const yazi = y.closest('.head').querySelector('.more'), bas = y.closest('.head'); let basili = false, son = 0, ses = null, centik = 0, don = 0;
+  const yaz = () => { bas.style.setProperty('--dol', dol); bas.classList.toggle('doluyor', dol > 0); };
+  const birak = () => { basili = false; ses?.bit(); ses = null; };
+  const doldur = n => {
+    don = 0; const dt = Math.min(.05, (n - (son || n)) / 1000); son = n;
+    if (document.querySelector('canvas.alev')) return birak();
+    dol = Math.min(1, Math.max(0, dol + (basili ? dt / 1.15 : -dt / .5))); yaz(); ses?.ayar(dol);
+    const c = Math.floor(dol * 8); if (c > centik && basili && c < 8) SES.cal('centik', 0, c); centik = c;
+    if (dol >= 1) { birak(); nereden(yazi); SES.cal('zirve'); const r = yazi.getBoundingClientRect(); if (matchMedia('(prefers-reduced-motion:reduce)').matches || !alev(yazi, { x: r.x - 12, y: r.y - 4, w: r.width + 24, h: r.height + 8 }, false, [r.x + 4, r.y + r.height / 2], yazi)) location.href = yazi.href; return; }
+    if (basili || dol > 0) don = requestAnimationFrame(doldur); else son = 0;
+  };
+  y.addEventListener('pointerdown', ev => { if (ev.button || basili || document.querySelector('canvas.alev')) return; basili = true; try { y.setPointerCapture(ev.pointerId); } catch {} ses = SES.dolum(); son = 0; if (!don) don = requestAnimationFrame(doldur); });
+  for (const o of ['pointerup', 'pointercancel', 'lostpointercapture']) y.addEventListener(o, birak);
+  addEventListener('blur', birak); y.addEventListener('contextmenu', ev => ev.preventDefault()); y.addEventListener('dragstart', ev => ev.preventDefault());
+  addEventListener('pageshow', ev => { if (ev.persisted) { birak(); dol = son = 0; yaz(); } });
   y.addEventListener('pointerleave', () => ustte = false);
   y.addEventListener('pointerenter', () => { if (!okcan.offsetWidth || (!gl && !kur()) || !U) return; ustte = true; const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(devicePixelRatio || 1, 2); cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); U('S', w, h); U('k', k); if (!saat) saat = requestAnimationFrame(kare); });
 }
-/* Alevli geçiş: öne çıkan bir işe basınca görselinin kenarı tutuşur, "Bütün işler"de alev yumurtadan çıkar. Yumurtanın renklerinde bir sıcaklık ekrana yayılır (alev), yeni sayfa o sıcaklığın içinden açılır (acil). */
+/* Alevli geçiş: öne çıkan bir işe basınca görseli basılan yerden içten içe yanar, alev kenarlara varınca ekrana büyür; "Bütün işler"de alev yumurtadan çıkar. Yumurtanın renklerinde bir sıcaklık ekrana yayılır (alev), yeni sayfa o sıcaklığın içinden açılır (acil). */
 const ates = () => {
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true }); if (!gl) return null;
   const P = gl.createProgram(), sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(P, o); };
   sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
-  sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S,c,h,o;uniform float k,t,b,ov,tur,ac,ic,uz,acl;
+  sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S,c,h,o;uniform vec2 T,yc;uniform sampler2D yz;uniform float kr;uniform float k,t,b,ov,tur,ac,ic,uz,acl,yn,hf;
+vec2 harf(vec2 v){return v.x<0.||v.y<0.||v.x>1.||v.y>1.?vec2(0.):texture2D(yz,v).rg;}
 float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}
 float f(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}
@@ -430,15 +550,20 @@ vec3 renk(float x){vec3 q=mix(vec3(.23,.05,.08),vec3(.72,.18,.09),smoothstep(0.,
 // renkler yumurta görselinden ölçüldü: altın, bal, turuncu, bakır, kızıl kahve
 vec3 yum(float x){vec3 q=mix(vec3(.988,.79,.45),vec3(.984,.729,.42),smoothstep(0.,.22,x));q=mix(q,vec3(.925,.565,.31),smoothstep(.15,.48,x));q=mix(q,vec3(.80,.42,.227),smoothstep(.42,.78,x));return mix(q,vec3(.67,.31,.165),smoothstep(.72,1.1,x));}
 vec3 sicak(vec2 p,float D){vec2 y=p*.0024;y+=vec2(n(y*1.3+vec2(0.,t*.5)),n(y*1.3+vec2(4.,-t*.4)))*.9;return yum(D*.95+(n(y*1.5+vec2(0.,t*.6))-.5)*.34);}
-void main(){vec2 p=vec2(gl_FragCoord.x,S.y*k-gl_FragCoord.y)/k,q=p-c,H=h+b;float D=length(q)/uz;vec3 F=sicak(p,D);
-if(acl>=0.){float v=D+(n(p*.0045+vec2(0.,t*.6))*.75+n(p*.012+vec2(5.,t))*.25-.5)*.5,on=acl*2.05-.5,a=smoothstep(on-.5,on+.25,v)*(1.-smoothstep(.2,1.,acl)*.55);
+void main(){vec2 p=vec2(gl_FragCoord.x,S.y*k-gl_FragCoord.y)/k,q=p-c,H=h+b*step(.5,ov);float D=length(q)/uz;vec3 F=sicak(p,D);
+if(acl>=0.){float v=mix(D,max(abs(q.x)/S.x,abs(q.y)/S.y)*2.,kr)+(n(p*.0045+vec2(0.,t*.6))*.75+n(p*.012+vec2(5.,t))*.25-.5)*.5,on=acl*2.05-.5,a=smoothstep(on-.5,on+.25,v)*(1.-smoothstep(.2,1.,acl)*.55);
 F=mix(F,vec3(.984,.729,.42),smoothstep(0.,.5,a)*(1.-smoothstep(.5,1.,a))*.55);gl_FragColor=vec4(F*a,pow(a,1.7));return;}
 float e=length(q/H),d=ov>.5?(e-1.)*min(H.x,H.y):length(max(abs(q)-H+4.,0.))+min(max(abs(q).x-H.x+4.,abs(q).y-H.y+4.),0.)-4.;
 float w=smoothstep(0.,500.,b),z=f(vec2(p.x*.016,p.y*.011+t*1.5)*mix(1.,.6,w)),z2=f(p*.03+vec2(z*2.,t*2.2));
-d-=(z-.45)*mix(7.,150.,w);float W=mix(9.,64.,w);
-vec2 u=o-c;float an=abs(atan(q.x*u.y-q.y*u.x,dot(q,u)))/3.1416,s=1.-smoothstep(tur*1.25-.25,tur*1.25,an);
+d-=(z-.45)*mix(7.,mix(36.,150.,ov),w);float W=mix(9.,mix(34.,64.,ov),w);
+vec2 u=o-c;float an=abs(atan(q.x*u.y-q.y*u.x,dot(q,u)))/3.1416,s=1.-smoothstep(tur*1.25-.25,tur*1.25,an),kor=0.,ici=0.;
+if(ov<.5){float R0=length(abs(u)+h),yv=yn*1.75-length(p-o)/R0-(f(p*.02+vec2(0.,t*.9))-.5)*.85-.12;ici=smoothstep(0.,.05,yv);kor=exp(-abs(yv)*(yv>0.?9.:26.))*step(.001,yn)*(1.-smoothstep(-3.,1.,d))*(1.-w);s=smoothstep(-.02,.12,yv);}
 float g=(d>0.?exp(-d/W):exp(d/(W*mix(.55,1.3,w))))*s,al=g*min(1.,ac*(.7+.6*z2)),dolu=ic*(1.-smoothstep(-2.,mix(0.,14.,w),d)),x=clamp(g*(.62+.6*z2),0.,1.);
-vec3 R=mix(renk(x),yum(1.05-x*.9),w*.85);gl_FragColor=vec4(mix(F*dolu,R,al),max(al,dolu));}`);
+if(ov<.5){dolu=max(dolu,ici*(1.-smoothstep(-2.,mix(0.,14.,w),d)));float ka=kor*(.75+.5*z2);if(ka>al){al=min(1.,ka);x=clamp(kor*(.6+.6*z2),0.,1.);}}
+float tn=0.;if(hf>.5){float ay=smoothstep(4.,40.,b);al*=ay;dolu*=ay;if(b<200.){vec2 v=(p-yc)/T+.5;float yv=yn*1.5-v.x-(z2-.5)*.3,tt=smoothstep(0.,.18,yv),M=harf(v).x,al2=0.;
+for(int i=0;i<10;i++){float j=float(i);al2=max(al2,harf(v+vec2((f(p*vec2(.05,.03)+vec2(0.,t*3.5))-.5)*j*4.,j*3.2*(.25+1.5*f(vec2(p.x*.07,p.y*.03+t*3.))))/T).y*(1.-j*.085));}al2=smoothstep(.06,.75,al2);
+float ya=max(M,al2*(.55+.8*z2))*tt*(1.-smoothstep(10.,70.,b));if(ya>max(al,dolu)){al=min(1.,ya);x=clamp(M*.85+al2*.55*z2+.3,0.,1.);tn=.7*(1.-M);}}}
+vec3 R=mix(renk(x),yum(1.05-x*.9),max(tn,w*.85));gl_FragColor=vec4(mix(F*dolu,R,al),max(al,dolu));}`);
   gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return null;
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
   const U = (ad, ...v) => gl['uniform' + v.length + 'f'](gl.getUniformLocation(P, ad), ...v);
@@ -446,40 +571,51 @@ vec3 R=mix(renk(x),yum(1.05-x*.9),w*.85);gl_FragColor=vec4(mix(F*dolu,R,al),max(
   const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(devicePixelRatio || 1, 1.5);
   cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); U('S', w, cv.height / k); U('k', k);
   const merkez = (cx, cy) => { const uz = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)); U('c', cx, cy); U('uz', uz); return uz; };
-  return { cv, U, w, h, merkez, ciz: () => gl.drawArrays(gl.TRIANGLES, 0, 3) };
+  const doku = c => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); for (const o of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + o], gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); };
+  return { cv, U, w, h, merkez, doku, ciz: () => gl.drawArrays(gl.TRIANGLES, 0, 3) };
 };
 const yumusak = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-const alev = (a, kutu, oval, nokta) => {
+const alev = (a, kutu, oval, nokta, harf) => {
   const A = ates(); if (!A) return false;
   const { cv, U, w, h } = A, cx = kutu.x + kutu.w / 2, cy = kutu.y + kutu.h / 2;
   U('h', kutu.w / 2, kutu.h / 2); U('o', ...nokta); U('ov', oval ? 1 : 0); U('acl', -1);
+  // harf: yazının kendisi yanar. kırmızı keskin harfler, yeşil bulanık hali; alev bulanık olandan yukarı uzar
+  if (harf) {
+    const r = harf.getBoundingClientRect(), s = getComputedStyle(harf), W = r.width + 60, Y = r.height + 80, d = 2, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W * d; c.height = Y * d; x.scale(d, d);
+    x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if ('letterSpacing' in x && s.letterSpacing !== 'normal') x.letterSpacing = s.letterSpacing;
+    const m = x.measureText(harf.textContent), ty = Y / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; x.fillStyle = '#000'; x.fillRect(0, 0, W, Y); x.globalCompositeOperation = 'lighter';
+    x.shadowColor = '#0f0'; x.shadowOffsetX = W * d * 2; for (const g of [9, 9, 16, 16]) { x.shadowBlur = g; x.fillText(harf.textContent, 30 - W * 2, ty); } x.shadowColor = 'transparent'; x.fillStyle = '#f00'; x.fillText(harf.textContent, 30, ty);
+    A.doku(c); U('T', W, Y); U('yc', r.x + r.width / 2, r.y + r.height / 2); U('hf', 1);
+  }
   // kenarın ekranın en uzak köşesini de geçmesi için gereken büyüme
-  const son = A.merkez(cx, cy) * (oval ? 1.25 : 1) + 260, yan = oval ? 180 : 240, bit = yan + 400;
+  const son = A.merkez(cx, cy) * 1.25 + 260, yan = oval ? 180 : 400, bit = yan + (oval ? 400 : 480), PAY = 60;
+  // dikdörtgen: dört kenar ayrı ayrı ekranın kenarlarına yürür; sürenin son onda birinde ekran tam doludur
+  const yay = e => { const s = kutu.x + (-PAY - kutu.x) * e, u = kutu.y + (-PAY - kutu.y) * e, g = kutu.x + kutu.w + (w + PAY - kutu.x - kutu.w) * e, l = kutu.y + kutu.h + (h + PAY - kutu.y - kutu.h) * e; A.merkez((s + g) / 2, (u + l) / 2); U('h', (g - s) / 2, (l - u) / 2); U('b', e * 500); };
   let bas = 0, sure = 0, gitti = false;
   // son karenin küçük bir kopyası yeni sayfanın ilk zemini olur; arada karanlık görünmez
-  const git = () => { if (gitti) return; gitti = true; try { A.ciz(); const m = document.createElement('canvas'); m.width = 320; m.height = Math.round(320 * h / w); m.getContext('2d').drawImage(cv, 0, 0, m.width, m.height); sessionStorage.setItem('alev', JSON.stringify({ z: Date.now(), t: sure, x: cx / w, y: cy / h, r: m.toDataURL('image/jpeg', .85) })); } catch {} location.href = a.href; };
-  const kare = n => { bas ||= n; const m = n - bas, x = Math.min(1, Math.max(0, (m - yan) / (bit - yan))); if (!gitti) sure = m / 1000; U('t', sure); U('tur', yumusak(m / (yan * .8))); U('ac', yumusak(m / 110)); U('b', son * x * x * (1.6 - .6 * x)); U('ic', yumusak(x * 4)); if (m > yan) cv.style.zIndex = 50; A.ciz(); if (m >= bit) git(); else if (cv.isConnected) requestAnimationFrame(kare); };
-  SES.cal('alev', 0, bit / 1000 + .12); requestAnimationFrame(kare); setTimeout(git, bit + 500);
+  const git = () => { if (gitti) return; gitti = true; try { A.ciz(); const m = document.createElement('canvas'); m.width = 320; m.height = Math.round(320 * h / w); m.getContext('2d').drawImage(cv, 0, 0, m.width, m.height); sessionStorage.setItem('alev', JSON.stringify({ z: Date.now(), t: sure, ...(oval ? { x: cx / w, y: cy / h } : { x: .5, y: .5, kr: 1 }), r: m.toDataURL('image/jpeg', .85) })); } catch {} location.href = a.href; };
+  const kare = n => { bas ||= n; const m = n - bas, x = Math.min(1, Math.max(0, (m - yan) / (bit - yan))); if (!gitti) sure = m / 1000; U('t', sure); U('tur', yumusak(m / (yan * .8))); U('yn', Math.min(1, m / yan) ** 1.35); U('ac', yumusak(m / 110)); if (oval) U('b', son * x * x * (1.6 - .6 * x)); else yay(yumusak(x / .9)); U('ic', oval ? yumusak(x * 4) : 0); if (m > yan) cv.style.zIndex = 50; A.ciz(); if (m >= bit) git(); else if (cv.isConnected) requestAnimationFrame(kare); };
+  if (!oval) SES.cal('tutus'); SES.cal('alev', oval ? 0 : .12, bit / 1000 + (oval ? .12 : 0)); requestAnimationFrame(kare); setTimeout(git, bit + 500);
   const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.append(l);
   return true;
 };
 const acil = I => {
   const H = document.documentElement, A = ates(), bitir = () => { A?.cv.remove(); H.classList.remove('gel', 'yandi'); H.style.removeProperty('--alev'); }; if (!A) return; // WebGL yoksa zemini CSS söndürür
-  const { cv, U, w, h } = A; cv.style.zIndex = 50; A.merkez(I.x * w, I.y * h); U('t', I.t); U('acl', 0); A.ciz(); H.classList.add('yandi');
+  const { cv, U, w, h } = A; cv.style.zIndex = 50; A.merkez(I.x * w, I.y * h); U('t', I.t); U('acl', 0); U('kr', I.kr || 0); A.ciz(); H.classList.add('yandi');
   SES.varis(() => SES.cal('sonme'));
   let bas = 0; const kare = n => { bas ||= n; const x = (n - bas) / 480; if (x >= 1 || !cv.isConnected) return bitir(); U('t', I.t + x * .48); U('acl', x * (.55 + .45 * x)); A.ciz(); requestAnimationFrame(kare); };
   requestAnimationFrame(kare); setTimeout(bitir, 2500);
 };
 if (window.ALEV) (window.ALEV.tip ? sahneAcil : acil)(window.ALEV);
 const sondur = () => { document.querySelectorAll('canvas.alev').forEach(c => c.remove()); document.querySelector('.yumurta')?.classList.remove('dogus'); };
-addEventListener('pageshow', ev => { if (ev.persisted) sondur(); });
+addEventListener('pageshow', ev => { if (ev.persisted) { sondur(); kizginBit?.(); } });
 document.addEventListener('click', ev => {
   const a = ev.target.closest('.feat .card, .head > .more'), y = a?.matches('.more') && a.parentElement.querySelector('.yumurta');
   if (!a || (a.matches('.more') && !y) || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if (document.querySelector('canvas.alev')) return ev.preventDefault();
   const r = (y || a.querySelector('.pic')).getBoundingClientRect();
   const kutu = y ? { x: r.x + r.width * .1665, y: r.y + r.height * .0843, w: r.width * .662, h: r.height * .82 } : { x: r.x, y: r.y, w: r.width, h: r.height };
-  if (alev(a, kutu, !!y, !y && ev.detail ? [ev.clientX, ev.clientY] : [r.x + r.width / 2 + .1, r.bottom])) { ev.preventDefault(); if (y) y.classList.add('dogus'); }
+  if (alev(a, kutu, !!y, y ? [r.x + r.width / 2 + .1, r.bottom] : ev.detail && ev.clientY < r.bottom ? [ev.clientX, ev.clientY] : [r.x + r.width / 2, r.y + r.height / 2])) { ev.preventDefault(); if (y) y.classList.add('dogus'); }
 });
 if (page === 'home') {
   const tabs = [...document.querySelectorAll('[data-demo]')];
