@@ -2,6 +2,11 @@
 {
 const Q = new URLSearchParams(location.search);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+// Efekt modu: 1 açık, h hassas, 0 kapalı. Seçim yoksa cihazın "hareketi azalt" ayarı hassas modu başlatır.
+// Sınıfı sayfanın başındaki kısa kod daha hiçbir şey çizilmeden ekler; burada aynı hesap tekrarlanır.
+const azalt = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)');
+const efekt = ['1', 'h', '0'].includes(store.get('efekt')) ? store.get('efekt') : azalt && azalt.matches ? 'h' : '1', efektsiz = efekt !== '1';
+document.documentElement.classList?.toggle('sade', efektsiz); document.documentElement.classList?.toggle('hassas', efekt === 'h');
 const ok = l => l === 'tr' || l === 'en';
 // Yayın kopyasında (yayinla.mjs) her sayfa ve dil ayrı, hazır bir dosyadır; dili ve işi body üzerindeki data- alanları söyler.
 const B = document.body.dataset, fixed = B.lang, workId = B.id || Q.get('id');
@@ -14,7 +19,7 @@ if (fixed) {
 store.set('lang', lang); document.documentElement.lang = lang;
 
 const T = {
-  works: ['İşler', 'Work'], about: ['Hakkımda', 'About'], contact: ['İletişim', 'Contact'], skip: ['İçeriğe geç', 'Skip to content'], menu: ['Ana menü', 'Main menu'], language: ['Dil', 'Language'], sound: ['Ses', 'Sound'],
+  works: ['İşler', 'Work'], about: ['Hakkımda', 'About'], contact: ['İletişim', 'Contact'], skip: ['İçeriğe geç', 'Skip to content'], menu: ['Ana menü', 'Main menu'], language: ['Dil', 'Language'], sound: ['Ses', 'Sound'], fx: ['Efekt', 'Effects'], on: ['Açık', 'On'], off: ['Kapalı', 'Off'], calm: ['Hassas', 'Calm'], prefs: ['Ses ve efekt ayarları', 'Sound and effects'], soundOff: ['Sesi kapat', 'Turn sound off'], soundOn: ['Sesi aç', 'Turn sound on'], fxCalm: ['Hassas moda geç: hareket ve parlama yok, renkler yumuşak', 'Switch to calm mode: no motion or flashes, softer colours'], fxOff: ['Efektleri kapat: hareket yok, renkler normal', 'Turn effects off: no motion, normal colours'], fxOn: ['Efektleri aç', 'Turn effects on'],
   see: ['İşlere bak', 'See the work'], tryUi: ['UI tasarımını dene', 'Try the UI design'],
   doors: ['Hangi alana bakmak istersin?', 'What would you like to see?'], doorsP: ['Bir iş birden fazla alana girebilir.', 'A project can belong to more than one area.'],
   feat: ['Öne çıkan işler', 'Featured work'], all: ['Tümü', 'All'], allWorks: ['Bütün işler', 'All work'],
@@ -60,9 +65,11 @@ const thumb = (src, alt, cls) => { if (!src || !src.startsWith('assets/works/'))
 const card = (w, q = {}) => `<a class="card" href="${url('is.html', { id: w.id, ...q })}">${thumb(w.cover || (w.images || [])[0], full(w), tone(w))}${badge(w)}<h3>${e(L(w.title))}</h3><p>${e([gName(w), ...subNames(w).slice(0, 2)].filter(Boolean).join(', '))}</p>${progs(w)}</a>`;
 const page = document.body.dataset.page;
 
+// Ses ve efekt düğmeleri: simge, ad ve o anki durum birlikte yazar
+const ayarDugme = (sinif, ad, acik, yol) => `<button type="button" class="hap ${sinif}" aria-pressed="${acik}"><svg viewBox="0 0 24 24" aria-hidden="true">${yol}</svg><span>${t(ad)}</span><span class="durum" aria-hidden="true"><i>${t('on')}</i><i>${t('off')}</i>${ad === 'fx' ? `<i>${t('calm')}</i>` : ''}</span></button>`;
 const top = () => `<a class="skip" href="#main">${t('skip')}</a><header><div class="in"><a class="logo" href="${url('index.html')}" aria-label="${e(SITE.name)}">AHS</a>
 <nav aria-label="${t('menu')}">${[['isler.html', 'works', ['works', 'work']], ['index.html', 'UI', [], '#ui'], ['hakkimda.html', 'about', ['about']], ['', 'contact', [], '#contact']].map(([p, k, on, h = '']) => `<a href="${p ? url(p, {}, h) : h}"${on.includes(page) ? ' aria-current="page"' : ''}>${k === 'UI' ? 'UI' : t(k)}</a>`).join('')}</nav>
-<div class="lang" role="group" aria-label="${t('language')}">${['tr', 'en'].map(l => `<button type="button" data-lang="${l}" lang="${l}" aria-label="${l === 'tr' ? 'Türkçe' : 'English'}" aria-pressed="${l === lang}">${l === 'tr' ? 'TR' : 'ENG'}</button>`).join('')}</div><button type="button" class="sesdugme" aria-pressed="true" aria-label="${t('sound')}" title="${t('sound')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500H8L13 5V19L8 14.500H4Z" fill="currentColor"/><path class="dalga" d="M16 9Q18.500 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="carpi" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/></svg></button></div></header>`;
+<div class="lang" role="group" aria-label="${t('language')}">${['tr', 'en'].map(l => `<button type="button" data-lang="${l}" lang="${l}" aria-label="${l === 'tr' ? 'Türkçe' : 'English'}" aria-pressed="${l === lang}">${l === 'tr' ? 'TR' : 'ENG'}</button>`).join('')}</div><div class="ayar" role="group" aria-label="${t('prefs')}">${ayarDugme('sesdugme', 'sound', false, '<path d="M4 9.500H8L13 5V19L8 14.500H4Z" fill="currentColor"/><path class="dalga" d="M16 9Q18.500 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="carpi" d="M16.500 9.500L21.500 14.500M21.500 9.500L16.500 14.500"/>')}${ayarDugme('efektdugme', 'fx', !efektsiz, '<circle cx="16" cy="12" r="5.500" fill="currentColor" stroke="none"/><path class="dalga" d="M3 6.500H9.500M1.500 12H7.500M3 17.500H9.500"/><path class="carpi" d="M4 7.500V16.500M8 7.500V16.500"/><path class="sakin" d="M1.500 12Q3.500 9.500 5.500 12T9 12"/>')}</div></div></header>`;
 const ikon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const SOC = {
   LinkedIn: ikon('<path d="M5.5 10v9M10.5 19v-9M10.5 14c0-5 8-5.500 8 0v5"/><circle cx="5.500" cy="5.500" r="1" fill="currentColor"/>'),
@@ -170,7 +177,8 @@ if (!ready || (page === 'work' && ['c', 's', 'g', 'o'].some(k => Q.get(k)))) {
   if (ready) ready.innerHTML = html; else document.body.insertAdjacentHTML('beforeend', html);
 }
 
-{ const b = document.querySelector('.sesdugme'); if (b) { b.setAttribute('aria-pressed', SES.acik); b.onclick = () => { SES.ayarla(!SES.acik); b.setAttribute('aria-pressed', SES.acik); SES.cal('goz_durt'); }; } }
+{ const b = document.querySelector('.efektdugme'); if (b) { const sonra = { 1: 'h', h: '0', 0: '1' }[efekt]; b.removeAttribute('aria-pressed'); b.setAttribute('aria-label', t('fx') + ' ' + t({ 1: 'on', h: 'calm', 0: 'off' }[efekt])); b.title = t({ h: 'fxCalm', 0: 'fxOff', 1: 'fxOn' }[sonra]); if (azalt && azalt.addEventListener) azalt.addEventListener('change', () => { if (!store.get('efekt')) location.reload(); }); b.onclick = () => { try { localStorage.setItem('efekt', sonra); sessionStorage.setItem('efektodak', '1'); } catch {} location.reload(); }; try { if (sessionStorage.getItem('efektodak')) { sessionStorage.removeItem('efektodak'); b.focus({ preventScroll: true }); } } catch {} } }
+{ const b = document.querySelector('.sesdugme'); if (b) { const yaz = () => { b.setAttribute('aria-pressed', SES.acik); b.title = t(SES.acik ? 'soundOff' : 'soundOn'); }; yaz(); b.onclick = () => { SES.ayarla(!SES.acik); yaz(); SES.cal('goz_durt'); }; } }
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
   if (b.dataset.lang === lang) return;
   store.set('lang', b.dataset.lang);
@@ -211,7 +219,7 @@ document.addEventListener('click', ev => { const a = ev.target.closest('a[href]'
 }
 
 /* Videolar ekrana girince sessizce oynar, çıkınca durur. Hareketi azaltan kullanıcıda kendiliğinden başlamaz. */
-let loopsOn = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+let loopsOn = !efektsiz;
 const seen = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: i }) => { v.seen = i; if (!i) v.pause(); else if (loopsOn && !v.ended && !v.held) v.play().catch(() => {}); }), { threshold: .35 });
 const watchVideos = () => { document.querySelectorAll('video[data-auto]').forEach(v => { if (!v.set) { v.set = 1; v.muted = true; seen.observe(v); if (!v.dataset.loop && v.controls) v.addEventListener('pause', () => { if (v.seen) v.held = 1; }); } }); document.querySelectorAll('[data-loops]').forEach(b => b.textContent = t(loopsOn ? 'stop' : 'start')); };
 watchVideos();
@@ -225,7 +233,7 @@ document.addEventListener('click', ev => {
 
 {
   const g = document.querySelector('.goz');
-  if (g && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  if (g && !efektsiz) {
     const b = g.querySelector('.bebek'); let son = 0, acik = false;
     const bak = (x, y) => { b.style.transform = `translate(${x}px,${y}px)`; g.style.setProperty('--don', x / 3 + 'deg'); };
     const kirp = () => { g.classList.remove('kirp'); void g.getBoundingClientRect(); g.classList.add('kirp'); };
@@ -313,8 +321,8 @@ const firca = (x, yol, en, nx, ny, tohum, renk, n = 34) => {
   return u => { u = Math.min(1, u); if (u <= u0) return; const N = Math.max(2, Math.ceil(u * 44)); for (const b of kil) { x.strokeStyle = b.c; x.lineWidth = b.w; x.beginPath(); for (let j = 0; j <= N; j++) { const [px, py] = yol(Math.max(0, u * j / N - b.d)); x.lineTo(px + nx * b.o, py + ny * b.o); } x.stroke(); } u0 = u; };
 };
 const boyaKati = (x, W, H, tohum) => {
-  const P = Math.min(6, Math.max(4, Math.round(H / 165))), b = H / P;
-  const kat = [...Array(P)].map((_, p) => { const k = p / (P - 1); return firca(x, v => [(p % 2 ? 1 - v : v) * (W + 2.4 * b) - 1.2 * b, (p + .5 + (v - .5) * .3 + Math.sin(v * 6 + p) * .05) * b], b * 1.85, .1, 1, tohum + p * 971, q => { const t = (q - .5) * (q > .95 ? 62 : 36); return `rgb(${[[222, 88], [98, 70], [190, 168]].map(([a, c]) => Math.max(0, Math.min(255, a + (c - a) * k + t)) | 0)})`; }, 84); });
+  const P = 3, b = H / P; // az ve geniş darbe: göz yormasın
+  const kat = [...Array(P)].map((_, p) => { const k = p / (P - 1); return firca(x, v => [(p % 2 ? 1 - v : v) * (W + 2.4 * b) - 1.2 * b, (p + .5 + (v - .5) * .3 + Math.sin(v * 6 + p) * .05) * b], b * 1.85, .1, 1, tohum + p * 971, q => { const t = (q - .5) * (q > .95 ? 62 : 36); return `rgb(${[[222, 88], [98, 70], [190, 168]].map(([a, c]) => Math.max(0, Math.min(255, a + (c - a) * k + t)) | 0)})`; }, 130); });
   const f = u => kat.forEach((k, p) => k(u * P - p)); f.P = P; f.hepsi = () => kat.forEach(k => k(1)); return f;
 };
 // oyun geçişi: iri pikselli daire
@@ -323,7 +331,7 @@ const uzak = (cx, cy, W, H) => Math.hypot(Math.max(cx, W - cx), Math.max(cy, H -
 const kucuk = (cv, W, H, n) => { const m = document.createElement('canvas'); m.width = n; m.height = Math.max(1, Math.round(n * H / W)); m.getContext('2d').drawImage(cv, 0, 0, m.width, m.height); return m.toDataURL('image/jpeg', .8); };
 /* Yeni sayfada boya aynı fırçayla silinir, daire büyüyerek açılır. */
 const sahneAcil = I => {
-  const D = document.documentElement, W = D.clientWidth, H = innerHeight, cv = document.createElement('canvas'), boya = I.tip === 'boya', sure = boya ? 560 : 460; cv.className = 'alev'; cv.style.zIndex = 50; document.body.append(cv);
+  const D = document.documentElement, W = D.clientWidth, H = innerHeight, cv = document.createElement('canvas'), boya = I.tip === 'boya', sure = boya ? 720 : 460; cv.className = 'alev'; cv.style.zIndex = 50; document.body.append(cv);
   let kare; const bitir = () => { cv.remove(); D.classList.remove('gel', 'yandi'); D.style.removeProperty('--alev'); };
   if (boya) { const k = Math.min(devicePixelRatio || 1, 1.5), x = cv.getContext('2d'); cv.width = W * k; cv.height = H * k; x.scale(k, k); boyaKati(x, W, H, I.tohum).hepsi(); x.globalCompositeOperation = 'destination-out'; const sil = boyaKati(x, W, H, I.tohum + 7); kare = u => { sil(u * 1.08); cv.style.opacity = u > .75 ? (1 - u) / .25 : 1; }; }
   else { const ciz = iris(cv, W, H), cx = I.x * W, cy = I.y * H, R = uzak(cx, cy, W, H) * 1.05; ciz(cx, cy, 0); kare = u => ciz(cx, cy, R * u * u * (1.6 - .6 * u)); }
@@ -381,7 +389,7 @@ const gozSahne = (a, tur) => {
     const par = [...document.querySelectorAll('header, main > *, footer')].map(el => [el, el.getBoundingClientRect()]).filter(([, r]) => r.bottom > 0 && r.top < H && r.height).map(([el, r]) => { const c = el.cloneNode(true); c.querySelectorAll('video,iframe,canvas,script').forEach(x => x.remove()); Object.assign(c.style, { position: 'absolute', left: r.x + 'px', top: r.y + 'px', width: r.width + 'px', margin: 0 }); c.style.zIndex = el.matches('header') ? 2 : 1; return c; });
     const kes = [0]; while (kes[kes.length - 1] < 1) kes.push(Math.min(1, kes[kes.length - 1] + .05 + Math.random() * .13));
     kes.slice(1).forEach((alt, n) => { const b = document.createElement('div'); b.className = 'serit'; b.style.clipPath = `inset(${kes[n] * 100}% 0 ${(1 - alt) * 100}% 0)`; par.forEach(p => b.append(p.cloneNode(true))); kat.prepend(b);
-      const r = q => (Math.random() - .5) * 2 * q, kr = [0, 14, 40, 26, 70, 46].map((q, j) => ({ easing: 'steps(1,end)', transform: `translateX(${n % 3 === j % 3 ? r(q * .3) : r(q)}px)`, textShadow: `${q / 12}px 0 #ff3df0aa,${-q / 12}px 0 #35e8ffaa` }));
+      const r = q => (Math.random() - .5) * 2 * q, kr = [0, 10, 26, 16].map((q, j) => ({ easing: 'steps(1,end)', transform: `translateX(${n % 3 === j % 3 ? r(q * .3) : r(q)}px)`, textShadow: `${q / 14}px 0 #ff3df077,${-q / 14}px 0 #35e8ff77` }));
       oyna(b, kr, bit - 330, 330, 'linear'); oyna(b, [{ visibility: 'hidden' }, { visibility: 'visible' }], bit - 330, 1, 'step-end'); });
   } else if (tur === 'd2') {
     const t0 = kay ? 400 : 60;
@@ -396,26 +404,26 @@ const gozSahne = (a, tur) => {
     k.style.filter = 'drop-shadow(0 0 5px #1c0a10)';
     // büyüyünce kesik görünmesin: gövdenin yuvarlağı tamamlanır, kolun dibi gövdeye erir
     g.querySelector('#ggov').insertAdjacentHTML('beforeend', '<circle cx="173" cy="192" r="86"/>'); g.querySelector('defs').insertAdjacentHTML('beforeend', '<linearGradient id="gke" gradientUnits="userSpaceOnUse" x1="250" y1="246" x2="268" y2="204"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="gkm" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><path d="M0 0H360V360H0Z" fill="url(#gke)"/></mask>'); im2.setAttribute('mask', 'url(#gkm)');
-    const cik = t0 + 190, boya = cik + 230, SURE = 640, ort = boya + SURE - 10; bit = ort + 240;
+    const cik = t0 + 190, boya = cik + 420, SURE = 900, ort = boya + SURE - 20; bit = ort + 320;
     const P = arka.P, b = H / P, q1 = Math.min(H * .62, W * .92) / s, X0 = gx + s / 2, Y0 = gy + s / 2, X1 = W / 2, Y1 = H * .53, TH = Math.atan2(49 - 238, 305 - 253), BOY = Math.hypot(52, 189), sik = v => Math.min(1, Math.max(0, v)); let onceki = TH;
     oyna(kapak, [{ transform: 'translateY(-52px)' }, { transform: 'translateY(-62px)' }], cik, 160); oyna(kapak, [{ transform: 'translateY(-62px)' }, { transform: 'translateY(-30px)' }], ort - 120, 160, 'ease-out', { fill: 'forwards' });
     oyna(bebek, [{ transform: `translate(${px}px,${py}px)` }, { transform: 'translate(0px,0px)' }], cik, 130, 'ease-out', { fill: 'forwards' });
     oyna(bebek, [...Array(P + 1)].map((_, n) => ({ transform: n === P ? 'translate(0px,0px)' : `translate(${n % 2 ? 11 : -11}px,${(n / P - .5) * 6}px)` })), boya + 40, SURE, 'ease-in-out', { fill: 'forwards' });
     kareler(m => {
-      arka((m - boya) / SURE); on((m - ort) / 225); if (m < t0) return; if (m > cik && gk !== kat) gk.style.clipPath = 'none';
-      // göz önce geri yaylanır, sonra ekrandan dışarı fırlar
-      const u = sik((m - cik) / 260), w = u - 1, e_ = u ? 1 + 2.5 * w ** 3 + 1.5 * w * w : 0, ger = Math.sin(sik((m - cik + 110) / 110) * 1.57) * (1 - sik(u * 4)), v = sik((m - boya) / SURE) * P, p = Math.min(P - 1, v | 0), r = v - p, yum = .5 - .5 * Math.cos(r * Math.PI), kar = sik((m - boya + 90) / 160) * (1 - sik((m - ort + 40) / 150));
+      arka((m - boya) / SURE); on((m - ort) / 300); if (m < t0) return; if (m > cik && gk !== kat) gk.style.clipPath = 'none';
+      // göz önce geri yaylanır, sonra yumuşakça öne süzülür
+      const u = sik((m - cik) / 500), e_ = u * u * (3 - 2 * u), ger = Math.sin(sik((m - cik + 110) / 110) * 1.57) * (1 - sik(u * 4)), v = sik((m - boya) / SURE) * P, p = Math.min(P - 1, v | 0), r = v - p, yum = .5 - .5 * Math.cos(r * Math.PI), kar = sik((m - boya + 140) / 260) * (1 - sik((m - ort + 40) / 150));
       const fx = (p % 2 ? 1 - r : r) * (W + 2.4 * b) - 1.2 * b, fy = (p + .5 + (r - .5) * .3) * b, sal = (p % 2 ? 1 - yum : yum) * 2 - 1;
-      const cx = X0 + (X1 - X0) * e_ + sal * W * .15 * kar, cy = Y0 + (Y1 - Y0) * e_ - Math.sin(u * 3.14) * 26 + (fy - Y1) * .16 * kar, z = 1 + (q1 - 1) * e_ - .13 * ger, don_ = sal * .11 * kar, c = Math.cos(don_), n = Math.sin(don_), o1 = z * s / 360;
+      const cx = X0 + (X1 - X0) * e_ + sal * W * .09 * kar, cy = Y0 + (Y1 - Y0) * e_ - Math.sin(u * 3.14) * 26 + (fy - Y1) * .16 * kar, z = 1 + (q1 - 1) * e_ - .08 * ger, don_ = sal * .06 * kar, c = Math.cos(don_), n = Math.sin(don_), o1 = z * s / 360;
       g.style.transform = `translate(${cx - X0}px,${cy - Y0}px) rotate(${don_}rad) scale(${z})`;
       golge.style.transform = `translate(${cx + 34 * e_}px,${cy + 58 * e_}px) scale(${z * s * .0098},${z * s * .0088})`; golge.style.opacity = sik(e_);
       // kol: ucu her an fırçanın boyadığı yeri kovalar, yetişmek için uzar
       const ox = cx + (73 * c - 58 * n) * o1, oy = cy + (73 * n + 58 * c) * o1; let ac = Math.atan2(fy - oy, fx - ox); while (ac - onceki > Math.PI) ac -= 6.2832; while (ac - onceki < -Math.PI) ac += 6.2832; if (kar) onceki = ac;
-      const ha = sik((m - boya + 130) / 130), a_ = m < ort ? TH - .3 * sik((m - t0 - 60) / 120) * (1 - ha) + ((kar ? ac : TH) - TH) * ha : onceki + Math.sin((m - ort) / 40) * .25, uz_ = 1 + (Math.min(1.75, Math.max(.7, Math.hypot(fx - ox, fy - oy) / (BOY * o1))) - 1) * kar;
+      const ha = sik((m - boya + 240) / 240), a_ = m < ort ? TH - .3 * sik((m - t0 - 60) / 120) * (1 - ha) + ((kar ? ac : TH) - TH) * ha : onceki + Math.sin((m - ort) / 40) * .25, uz_ = 1 + (Math.min(1.75, Math.max(.7, Math.hypot(fx - ox, fy - oy) / (BOY * o1))) - 1) * kar;
       k.style.transform = `rotate(${a_ - don_}rad) scale(${uz_},1) rotate(${-TH}rad)`;
     });
     birak = () => { kat.kare(bit + 50); return { tip: 'boya', tohum, r: kucuk(cv, W, H, 480) }; };
-    SES.cal('damla', t0 / 1000 + .03); SES.cal('goz_mutlu', cik / 1000); SES.cal('savur', cik / 1000); for (let n = 0; n < P; n++) SES.cal('firca', (boya + n * SURE / P) / 1000, .16, n % 2 ? -.6 : .6); SES.cal('firca', ort / 1000, .22, 0);
+    SES.cal('damla', t0 / 1000 + .03); SES.cal('goz_mutlu', cik / 1000); SES.cal('savur', cik / 1000); for (let n = 0; n < P; n++) SES.cal('firca', (boya + n * SURE / P) / 1000, .27, n % 2 ? -.6 : .6); SES.cal('firca', ort / 1000, .3, 0);
   } else if (tur === 'game') {
     const t0 = kay ? 400 : 90, R = a.getBoundingClientRect(), w = R.width, h = R.height, Y = Math.min(R.y, H - h - 26), bas_ = { x: R.x + w / 2, y: Y + h }, kafa = { x: gx + s * .47, y: gy + s * .25 };
     // basamaklar: ekrandaki diğer başlık ve butonlardan göze doğru yükselenler
@@ -466,14 +474,14 @@ const gozSahne = (a, tur) => {
 };
 document.addEventListener('click', ev => {
   const a = ev.target.closest('.door a'), tur = a?.closest('.door').dataset.g;
-  if (!a || !['tech', 'd3', 'd2', 'game'].includes(tur) || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!a || !['tech', 'd3', 'd2', 'game'].includes(tur) || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || efektsiz) return;
   if (document.querySelector('.gozkat') || gozSahne(a, tur)) ev.preventDefault();
 });
 addEventListener('pageshow', ev => { if (ev.persisted && document.querySelector('.gozkat')) { document.querySelector('.gozkat').remove(); document.querySelectorAll('.goz,.door a').forEach(x => x.style.visibility = ''); } });
 // ışından sonra açılan sayfa: parçalar kısa bir glitch'le yerine oturur
 if (document.documentElement.classList.contains('glic')) requestAnimationFrame(() => {
   document.documentElement.classList.remove('glic'); SES.varis(() => SES.cal('glitch'));
-  document.querySelectorAll('header .in > *, main h1, .frow, main h2, main .card').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) return; const r = q => (Math.random() - .5) * 2 * q; el.animate([60, 34, 44, 16, 8, 0].map(q => ({ easing: 'steps(1,end)', transform: `translateX(${r(q)}px)`, textShadow: q ? `${q / 14}px 0 #ff3df0aa,${-q / 14}px 0 #35e8ffaa` : 'none', clipPath: q > 20 ? `inset(${Math.random() * 30}% -20px ${Math.random() * 30}% -20px)` : 'inset(-30px)' })), { duration: 360 }); });
+  document.querySelectorAll('header .in > *, main h1, .frow, main h2, main .card').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) return; const r = q => (Math.random() - .5) * 2 * q; el.animate([22, 12, 5, 0].map(q => ({ easing: 'steps(1,end)', transform: `translateX(${r(q)}px)`, textShadow: q ? `${q / 14}px 0 #ff3df077,${-q / 14}px 0 #35e8ff77` : 'none' })), { duration: 360 }); });
 });
 /* Akış haritası: aynı doku iki fazda akışla kaydırılır, fazlar birbirine geçerek kesintisiz akar. Kenardaki çatlaklar sabit kalır. */
 const girdap = s => {
@@ -506,7 +514,7 @@ c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),i*.45);c.rgb+=c.rgb*i*(.1+g*.2)+vec3(1
   return { basla, ciz };
 };
 document.querySelectorAll('.sus').forEach(s => {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (efektsiz) return;
   const calkala = () => { s.classList.remove('calka'); void s.getBoundingClientRect(); s.classList.add('calka'); };
   const gir = s.matches('.yumurta') && girdap(s);
   let ac = false;
@@ -535,7 +543,7 @@ vec3 c=mix(vec3(.80,.36,.15),vec3(.99,.56,.22),smoothstep(.1,.7,x*.6+z*.5));c=mi
     gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
     U = (ad, ...v) => gl['uniform' + v.length + 'f'](gl.getUniformLocation(P, ad), ...v); okcan.append(cv); return true;
   };
-  const kare = m => { saat = 0; U('dol', dol); if (!ustte && !dol && getComputedStyle(okcan).opacity === '0') return; U('t', m / 1000 % 600); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) saat = requestAnimationFrame(kare); };
+  const kare = m => { saat = 0; U('dol', dol); if (!ustte && !dol && getComputedStyle(okcan).opacity === '0') return; U('t', m / 1000 % 600); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!efektsiz) saat = requestAnimationFrame(kare); };
   const yazi = y.closest('.head').querySelector('.more'), bas = y.closest('.head'); let basili = false, son = 0, ses = null, centik = 0, don = 0;
   const yaz = () => { bas.style.setProperty('--dol', dol); bas.classList.toggle('doluyor', dol > 0); };
   const birak = () => { basili = false; ses?.bit(); ses = null; };
@@ -544,7 +552,7 @@ vec3 c=mix(vec3(.80,.36,.15),vec3(.99,.56,.22),smoothstep(.1,.7,x*.6+z*.5));c=mi
     if (document.querySelector('canvas.alev')) return birak();
     dol = Math.min(1, Math.max(0, dol + (basili ? dt / 1.15 : -dt / .5))); yaz(); ses?.ayar(dol);
     const c = Math.floor(dol * 8); if (c > centik && basili && c < 8) SES.cal('centik', 0, c); centik = c;
-    if (dol >= 1) { birak(); nereden(yazi); SES.cal('zirve'); const r = yazi.getBoundingClientRect(); if (matchMedia('(prefers-reduced-motion:reduce)').matches || !alev(yazi, { x: r.x - 12, y: r.y - 4, w: r.width + 24, h: r.height + 8 }, false, [r.x + 4, r.y + r.height / 2], yazi)) location.href = yazi.href; return; }
+    if (dol >= 1) { birak(); nereden(yazi); SES.cal('zirve'); const r = yazi.getBoundingClientRect(); if (efektsiz || !alev(yazi, { x: r.x - 12, y: r.y - 4, w: r.width + 24, h: r.height + 8 }, false, [r.x + 4, r.y + r.height / 2], yazi)) location.href = yazi.href; return; }
     if (basili || dol > 0) don = requestAnimationFrame(doldur); else son = 0;
   };
   y.addEventListener('pointerdown', ev => { if (ev.button || basili || document.querySelector('canvas.alev')) return; basili = true; try { y.setPointerCapture(ev.pointerId); } catch {} ses = SES.dolum(); son = 0; if (!don) don = requestAnimationFrame(doldur); });
@@ -656,7 +664,7 @@ const sondur = () => { document.querySelectorAll('canvas.alev, .damlakat').forEa
 addEventListener('pageshow', ev => { if (ev.persisted) { sondur(); kizginBit?.(); } });
 document.addEventListener('click', ev => {
   const a = ev.target.closest('.feat .card, .head > .more'), y = a?.matches('.more') && a.parentElement.querySelector('.yumurta');
-  if (!a || (a.matches('.more') && !y) || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!a || (a.matches('.more') && !y) || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || efektsiz) return;
   if (document.querySelector('canvas.alev, .damlakat')) return ev.preventDefault();
   const r = (y || a.querySelector('.pic')).getBoundingClientRect();
   const kutu = y ? { x: r.x + r.width * .1665, y: r.y + r.height * .0843, w: r.width * .662, h: r.height * .82 } : { x: r.x, y: r.y, w: r.width, h: r.height };

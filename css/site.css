@@ -33,7 +33,14 @@ header .in{display:flex;align-items:center;gap:8px 28px;min-height:68px}
 nav{display:flex;gap:4px 24px}nav a{text-decoration:none;display:flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--coral)}
 .lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.sesdugme{background:none;border:0;width:44px;height:44px;padding:11px;margin-left:-16px;color:var(--soft);cursor:pointer}.sesdugme:hover{color:var(--text)}.sesdugme svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.sesdugme svg path:first-child{stroke-linejoin:round}.sesdugme .carpi,.sesdugme[aria-pressed=false] .dalga{display:none}.sesdugme[aria-pressed=false] .carpi{display:inline}
+/* ses ve efekt: ince çerçeveli kapsüller. Durum hem simgeyle hem yazıyla belli olur, yalnız renkle değil. */
+.ayar{display:flex;gap:8px;margin-left:-12px}.hap{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:999px;background:#ffffff0f;color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.hap[aria-pressed=true]{color:var(--text);border-color:#6a6a6a}.hap:hover{background:#ffffff1f;color:var(--text)}
+.hap svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hap .carpi,.hap[aria-pressed=false] .dalga{display:none}.hap[aria-pressed=false] .carpi{display:inline}
+.hap .sakin,.sade .efektdugme .dalga{display:none}.efektdugme{color:var(--text);border-color:#6a6a6a}.sade:not(.hassas) .efektdugme{color:var(--soft);border-color:var(--line)}.sade:not(.hassas) .efektdugme .carpi,.hassas .efektdugme .sakin{display:inline}
+.durum{display:grid;font-weight:500;opacity:.8}.durum i{grid-area:1/1;font-style:normal;visibility:hidden}.hap[aria-pressed=true] i:first-child,.hap[aria-pressed=false] i:last-child{visibility:visible}.efektdugme .durum i{visibility:hidden!important}:root:not(.sade) .efektdugme .durum i:nth-child(1),.sade:not(.hassas) .efektdugme .durum i:nth-child(2),.hassas .efektdugme .durum i:nth-child(3){visibility:visible!important}
+@media(max-width:1000px){.durum{display:none}.hassas .efektdugme>span:not(.durum){display:none}.hassas .efektdugme .durum{display:block;opacity:1;font-weight:600}.hassas .efektdugme .durum i:not(:nth-child(3)){display:none}.hap{gap:6px;padding:0 12px 0 10px}}
+@media(max-width:860px){.ayar{gap:4px}.hap{flex-direction:column;justify-content:center;gap:1px;width:46px;padding:0;border-radius:12px;font-size:11px;line-height:1.2}.hap svg{width:18px;height:18px}}
+@media(max-width:360px){body header .in{gap:0 10px}header .lang button{min-width:38px;padding:0 4px}.hap{width:42px;font-size:10.5px}}
 .lang button{background:none;border:0;min-width:46px;min-height:42px;font-weight:650;color:var(--soft)}.lang button[aria-pressed=true]{background:var(--text);color:var(--ink)}
 /* giriş sahnesi */
 .hero{position:relative;height:clamp(560px,calc(100svh - 68px),860px);overflow:hidden;background:linear-gradient(#080808,#555);isolation:isolate}
@@ -54,6 +61,11 @@ nav a:hover,nav a[aria-current]{border-color:var(--coral)}
 .card p{color:#d6d6d6;font-size:17px;font-weight:500;line-height:1.45;margin-top:5px}
 .feat{grid-template-columns:repeat(6,minmax(0,1fr))}.feat .card{grid-column:span 2}.feat .card:nth-child(-n+2){grid-column:span 3}.feat .card:nth-child(-n+2) h3{font-size:23px}
 /* gözün numaraları: ışın ve mıknatıs */
+/* efektler kapalı: süsler durur, geçişler oynamaz */
+.sade *,.sade *::before,.sade *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sade.gel::after{display:none}
+/* hassas mod: efektsiz; ayrıca parlak beyazlar ve sert kontrast yumuşar, videolar sönükleşir */
+:root.hassas{--deep:#161616;--deeper:#101010;--lift:#262626;--text:#d8d8d8;--soft:#b4b4b4;--stone:#c9c9c9;--stone2:#d2d2d2;--coral:#d2d2d2}.hassas .btn:not(.alt),.hassas body:not(.dk) :not(.dk *).chip,.hassas .tabs button[aria-selected=true]{background-color:#cfcfcf}.hassas video,.hassas iframe{filter:brightness(.8) contrast(.85) saturate(.8)}.hassas .hero .bg{filter:grayscale(1) brightness(.85)}.hassas .band.light{color:#d8d8d8}.hassas .band.coral{background:#242424;color:#d8d8d8}.hassas .coral :focus-visible{outline-color:#d8d8d8}
+@media(prefers-reduced-motion:reduce){html:not(.tam) *,html:not(.tam) *::before,html:not(.tam) *::after{animation:none!important}}
 /* göze üç kez basınca oynayan sahne */
 .farekat{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}.faresiz,.faresiz *{cursor:none!important}.gozkizgin .goz{overflow:visible}
 .damlakat{position:fixed;inset:0;width:100%;height:100%;z-index:55;cursor:default}
@@ -161,3 +173,11 @@ textarea{width:100%;min-height:110px;margin-top:20px;background:var(--deeper);co
 /* Tasarım programları: yazının altında, çerçevesiz ve küçük; motor rozetiyle yarışmaz. Satır boşken de yer tutar ve kartın dibine oturur, böylece yan yana kartların hizası bozulmaz */
 .card{display:flex;flex-direction:column}.progs{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:10px;min-height:30px}.progs img{height:16px;width:auto;opacity:.92;transition:opacity .2s}.card:hover .progs img,.card:focus-visible .progs img{opacity:1}.progs img[src*=infinite]{height:20px;opacity:1}
 @media(max-width:640px){.progs:empty{display:none}}
+/* hassas modda kalan tek ışık: üzerine gelince yavaşça açılan, kısık ve sabit bir sıcaklık. Titremez, büyümez. */
+.hassas .in .yumurta{transition:filter .9s ease!important}.hassas .in .feat .pic{transition:box-shadow .9s ease!important}.hassas .in .head>.more{transition:color .9s ease!important}
+@media(hover:hover){.hassas .yumurta:hover{filter:drop-shadow(0 0 12px #ff9a3a59)}.hassas .head:has(.yumurta:hover)>.more{color:#e0b478;text-shadow:none}}
+.hassas .feat .card:hover .pic,.hassas .feat .card:focus-visible .pic{box-shadow:0 0 0 1.5px #d99a4a80,0 0 16px #ff6a2426}
+/* alevli ok yerine düz ok; yumurta basılı tutulunca soldan sağa renklenir */
+.hassas .in .alevok{--r:linear-gradient(90deg,#ffb45e calc(var(--dol,0)*100%),#7d6547 calc(var(--dol,0)*100%));transition:opacity .9s ease!important}.hassas .alevok canvas{visibility:hidden}
+.hassas .alevok::before{content:"";position:absolute;left:14px;right:15px;top:21px;height:2px;border-radius:1px;background:var(--r)}.hassas .alevok::after{content:"";position:absolute;right:14px;top:16px;width:10px;height:10px;border:solid #7d6547;border-width:2px 2px 0 0;border-radius:1px;transform:rotate(45deg)}
+.hassas .doluyor .yumurta{filter:drop-shadow(0 0 14px #ff9a3a66)}.hassas .head.doluyor>.more{text-shadow:none}.hassas .head:not(.doluyor) .alevok{--r:#cfa673}.hassas .head:not(.doluyor) .alevok::after{border-color:#cfa673}

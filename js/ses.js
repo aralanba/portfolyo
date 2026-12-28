@@ -60,7 +60,7 @@ const SES = (() => {
     alev: (A, t, d = .75) => { his(A, t, d, [180, 700, 1900], .24, { tip: 'lowpass', on: d * .6, tane: 13 }); ton(A, t, d, [48, 95], .26, { on: d * .5 }); for (let i = 0; i < 9; i++) his(A, t + Math.random() * d, .02 + Math.random() * .03, 1800 + Math.random() * 3500, .22, { q: 2, on: .001, yer: Math.random() * 1.6 - .8 }); },
     sonme: (A, t) => his(A, t, .5, [1700, 500, 160], .34, { tip: 'lowpass', on: .03, tane: 11 }),
   };
-  let c, A, acik = true; try { acik = localStorage.getItem('ses') !== '0'; } catch {}
+  let c, A, acik = false; try { acik = localStorage.getItem('ses') === '1'; } catch {} // ses kapalı başlar, ziyaretçi açar
   return {
     SESLER, kur, get acik() { return acik; },
     // geç: saniye cinsinden gecikme; ek: sese özel ayarlar
