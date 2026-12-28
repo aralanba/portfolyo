@@ -33,6 +33,7 @@ header .in{display:flex;align-items:center;gap:8px 28px;min-height:68px}
 nav{display:flex;gap:4px 24px}nav a{text-decoration:none;display:flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--coral)}
 .lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.sesdugme{background:none;border:0;width:44px;height:44px;padding:11px;margin-left:-16px;color:var(--soft);cursor:pointer}.sesdugme:hover{color:var(--text)}.sesdugme svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.sesdugme svg path:first-child{stroke-linejoin:round}.sesdugme .carpi,.sesdugme[aria-pressed=false] .dalga{display:none}.sesdugme[aria-pressed=false] .carpi{display:inline}
 .lang button{background:none;border:0;min-width:46px;min-height:42px;font-weight:650;color:var(--soft)}.lang button[aria-pressed=true]{background:var(--text);color:var(--ink)}
 /* giriş sahnesi */
 .hero{position:relative;height:clamp(560px,calc(100svh - 68px),860px);overflow:hidden;background:linear-gradient(#080808,#555);isolation:isolate}
@@ -52,6 +53,25 @@ nav a:hover,nav a[aria-current]{border-color:var(--coral)}
 .card{text-decoration:none;display:block}.card h3{margin-top:14px}.card:hover h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:5px}
 .card p{color:#d6d6d6;font-size:17px;font-weight:500;line-height:1.45;margin-top:5px}
 .feat{grid-template-columns:repeat(6,minmax(0,1fr))}.feat .card{grid-column:span 2}.feat .card:nth-child(-n+2){grid-column:span 3}.feat .card:nth-child(-n+2) h3{font-size:23px}
+/* gözün numaraları: ışın ve mıknatıs */
+.gozkat{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:default}.gozkat .goz{overflow:visible}.dusen,.isin,.vurus,.hacim{position:absolute}
+.isin{width:100px;height:4px;border-radius:2px;transform-origin:0 50%;background:#fff;box-shadow:0 0 6px 1px #ff8df5,0 0 18px 3px #ff3df0aa}
+.vurus{width:0;height:0}.vurus::after{content:"";position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;background:radial-gradient(#fff 0 8%,#ff8df5cc 22%,#ff3df044 48%,#ff3df000 70%)}
+.serit{position:absolute;inset:0;background:#080808;overflow:hidden}.cekim{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff8df5;stroke-width:2;stroke-linecap:round;stroke-dasharray:10 20}
+.oyunkolu{position:absolute;transform-origin:50% 60%}.oyunkolu svg{display:block;overflow:visible}.hacim{transform-style:preserve-3d}.hacim>*{position:absolute;inset:0}
+.glic body{animation:glic .9s}@keyframes glic{0%,99%{opacity:0}}
+/* alevli geçiş */
+.alev{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.feat .pic{transition:box-shadow .35s}.feat .card:hover .pic,.feat .card:focus-visible .pic{box-shadow:0 0 0 1.5px #ffb13db3,0 0 24px #ff6a2459}
+.yumurta.dogus{animation:dogus .3s cubic-bezier(.3,0,.3,1) both}@keyframes dogus{35%{transform:scale(.93)}100%{transform:scale(1.1);filter:drop-shadow(0 0 26px #ff9a3a)}}
+/* yumurtadan "Bütün işler"e alevli ok: parlaklığı %60-90 arasında yavaşça gidip gelir */
+.alevok{display:none}
+@media(hover:hover) and (min-width:761px){.alevok{display:block;position:relative;flex:1 1 0;min-width:0;height:44px;pointer-events:none;opacity:0;clip-path:inset(-20px 100% -20px 0);transition:clip-path .35s ease-out,opacity .3s}.alevok canvas{position:absolute;left:0;top:-10px;width:100%;height:64px}
+.head:has(.yumurta:hover) .alevok{opacity:1;clip-path:inset(-20px -20px -20px 0)}.head:has(.yumurta:hover) .alevok canvas{animation:alevok 1.5s ease-in-out infinite alternate}}
+@keyframes alevok{0%{opacity:.6}100%{opacity:.9}}
+.head>.more{transition:color .3s,text-shadow .3s}@media(hover:hover){.head:has(.yumurta:hover)>.more{color:#fdc46d;text-shadow:0 0 14px #ff8a2a80}}
+@media(prefers-reduced-motion:reduce){.alevok{transition:none}.head:has(.yumurta:hover) .alevok canvas{animation:none;opacity:.85}}
+.gel::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:var(--alev,#cc6b3a) 0 0/100% 100%;animation:gel .4s .5s ease-out both}.gel.yandi::after{display:none}@keyframes gel{100%{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){.gel::after{display:none}}
 /* görsel ve boş alan: Unreal’ın prototip ızgarası */
 .pic{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:var(--lift)}
 .pic img,.pic video,.pic iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
