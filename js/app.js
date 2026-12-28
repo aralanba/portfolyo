@@ -91,14 +91,20 @@ const under = d => { const w = shown.find(x => x.id === d.work); return `<p>${UI
 const face = () => SITE.portrait ? pic(SITE.portrait, SITE.name, 'd3') : '';
 const award = () => L(SITE.award.name) ? `<p><strong>${e(L(SITE.award.note))}:</strong> ${e(L(SITE.award.name))}</p>` : SITE.draft ? `<p>${todo('awardTodo')}</p>` : '';
 
+/* Başlık yanındaki göz: Dream Center logosundan. Bebek fareyi izler, ara ara kırpar, tıklayınca da kırpar. */
+const GOZ = 'M125.7 195.7C137.9 187.9 149.3 184.3 163.6 184.3C179.3 185 190.7 195 198.6 213.6C186.4 217.1 172.1 212.1 157.9 207.1C146.4 203.6 136.4 200 125.7 195.7Z';
+const goz = () => `<svg class="goz" viewBox="0 0 360 360" aria-hidden="true"><defs><clipPath id="gk"><path d="${GOZ}"/></clipPath><clipPath id="gb"><circle cx="165" cy="198" r="19"/></clipPath><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8d6a55"/><stop offset=".55" stop-color="#f0cf9c"/></linearGradient></defs><image href="assets/ikonlar/goz.webp" width="360" height="360"/><g clip-path="url(#gk)"><path d="${GOZ}" fill="url(#gd)"/><g class="bebek"><circle cx="165" cy="198" r="19.500" fill="#20152a"/><g clip-path="url(#gb)"><image href="assets/ikonlar/goz.webp" width="360" height="360" clip-path="url(#gk)"/></g></g><path class="kapak" d="M115 146H210V218Q160 222 115 196Z" fill="#c79b5e" stroke="#2a1830" stroke-width="5"/></g></svg>`;
+/* Alevli Yumurta: içindeki kıvrımlar ortadan tepeye yükselir, kenarlardan basamak basamak iner; fare yaklaşınca hızlanıp parlar. Aura İksiri: sıvısı çalkalanır, tıklayınca kabarcık çıkarır. */
+const yumurta = () => '<span class="sus yumurta" aria-hidden="true"><img src="assets/ikonlar/yumurta.webp?v=3" width="266" height="290" alt=""></span>';
+const iksir = () => { const im = '<image href="assets/ikonlar/iksir.webp" width="210" height="360"/>'; return `<svg class="sus iksir" viewBox="0 0 210 360" aria-hidden="true"><defs><clipPath id="ik"><ellipse cx="105" cy="277" rx="76" ry="55"/></clipPath><clipPath id="if"><path d="M50 0H160V66H50Z"/></clipPath></defs>${im}<g clip-path="url(#ik)"><g class="sivi">${im}</g>${[[72, 5, 0], [96, 3.5, .25], [118, 6, .1], [138, 4, .4], [84, 3, .55], [126, 3, .7]].map(([x, r, d]) => `<circle class="kabarcik" cx="${x}" cy="318" r="${r}" style="animation-delay:${d}s"/>`).join('')}</g><g class="mum" clip-path="url(#if)">${im}</g></svg>`; };
 const pages = {
   home() {
     const demos = UI_DEMOS;
     return `<section class="hero"><img class="bg" src="${e(SITE.hero.src)}" alt="${e(L(SITE.hero.alt))}" fetchpriority="high"><div class="in"><div class="txt"><h1>${e(SITE.name)}</h1><p class="role">${e(L(SITE.role))}</p><p>${e(L(SITE.intro))}</p><div class="cta"><a class="btn" href="${url('isler.html')}">${t('see')}</a><a class="btn alt" href="#ui">${t('tryUi')}</a></div></div></div></section>
-${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light"><div class="in"><div class="head"><h2>${t('doors')}</h2><p>${t('doorsP')}</p></div>${GROUPS.map(g => `<div class="door"><div><h3><a href="${url('isler.html', { c: g.id })}">${e(L(g.name))}</a></h3><p>${e(L(g.line))}</p></div><ul>${Object.entries(g.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => `<li><a class="chip" href="${url('isler.html', { c: g.id, s: k })}">${e(L(n))} <small>${c}</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>
-<section class="band"><div class="in"><div class="head"><h2>${t('feat')}</h2><a class="more" href="${url('isler.html')}">${t('allWorks')} (${shown.length})</a></div><div class="grid feat">${shown.filter(w => w.featured).map(w => card(w)).join('')}</div></div></section>
+${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light"><div class="in"><div class="head"><div class="hi"><h2>${t('doors')}</h2>${goz()}</div><p>${t('doorsP')}</p></div>${GROUPS.map(g => `<div class="door"><div><h3><a href="${url('isler.html', { c: g.id })}">${e(L(g.name))}</a></h3><p>${e(L(g.line))}</p></div><ul>${Object.entries(g.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => `<li><a class="chip" href="${url('isler.html', { c: g.id, s: k })}">${e(L(n))} <small>${c}</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="band"><div class="in"><div class="head"><div class="hi"><h2>${t('feat')}</h2>${yumurta()}</div><a class="more" href="${url('isler.html')}">${t('allWorks')} (${shown.length})</a></div><div class="grid feat">${shown.filter(w => w.featured).map(w => card(w)).join('')}</div></div></section>
 <section class="band light" id="ui"><div class="in"><div class="head"><h2>UI</h2><p>${t('uiP')}</p></div><div class="stage${demos.length > 1 ? '' : ' one'}"><div id="uiframe"${demos.length > 1 ? ' role="tabpanel" aria-label="UI"' : ''}>${frame(demos[0])}</div>${demos.length > 1 ? `<div class="tabs" role="tablist" aria-label="UI">${demos.map((d, i) => `<button type="button" role="tab" id="tab-${e(d.id)}" aria-controls="uiframe" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-demo="${i}"><b>${e(d.title)}</b><span>${e(L(d.hint))}</span></button>`).join('')}</div>` : ''}</div><div class="under" id="uiunder">${under(demos[0])}</div></div></section>
-<section class="band dark2"><div class="in"><div class="head"><h2>${t('games')}</h2></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
+<section class="band dark2"><div class="in"><div class="head"><div class="hi"><h2>${t('games')}</h2>${iksir()}</div></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
 <section class="band"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h2>${t('about')}</h2>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}<p><a class="btn alt" href="${url('hakkimda.html')}">${t('moreAbout')}</a></p></div></div></section>`;
   },
   works() {
@@ -180,6 +186,58 @@ document.addEventListener('click', ev => {
   if (b) b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" title="YouTube" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 });
 
+{
+  const g = document.querySelector('.goz');
+  if (g && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const b = g.querySelector('.bebek'); let son = 0, acik = false;
+    const bak = (x, y) => { b.style.transform = `translate(${x}px,${y}px)`; g.style.setProperty('--don', x / 3 + 'deg'); };
+    const kirp = () => { g.classList.remove('kirp'); void g.getBoundingClientRect(); g.classList.add('kirp'); };
+    new IntersectionObserver(l => { acik = l[l.length - 1].isIntersecting; }).observe(g);
+    addEventListener('pointermove', ev => { if (!acik) return; son = Date.now(); const r = g.getBoundingClientRect(), x = ev.clientX - r.left - r.width * .46, y = ev.clientY - r.top - r.height * .55, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160); bak(x / d * k * 17, y / d * k * 6 + x / d * k * 3.500); }, { passive: true });
+    g.addEventListener('click', kirp);
+    setInterval(() => { if (!acik || document.hidden) return; if (Math.random() < .5) kirp(); if (Date.now() - son > 4000) { const x = Math.random() * 30 - 15; bak(x, x / 5 + Math.random() * 6 - 3); } }, 2400);
+  }
+}
+/* Akış haritası: aynı doku iki fazda akışla kaydırılır, fazlar birbirine geçerek kesintisiz akar. Kenardaki çatlaklar sabit kalır. */
+const girdap = s => {
+  const im = s.querySelector('img'), cv = document.createElement('canvas'); cv.width = 266; cv.height = 290;
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true }); if (!gl) return null;
+  const P = gl.createProgram(), sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(P, o); };
+  sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}');
+  sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 u;uniform sampler2D d;uniform float t,g;
+uniform float z;const vec2 C=vec2(.4975,.4943),R=vec2(.331,.410);
+vec2 hiz(vec2 q){float m=max(0.,1.-dot(q,q)/.9),x=q.x+.13*sin(q.y*3.2+z*.6);
+vec2 v=vec2(4.*x*q.y,1.-4.6*x*x-q.y*q.y)*m;v.y=-v.y;v.x=-v.x*.55;
+float k=smoothstep(.3,.6,abs(x));v*=mix(1.,.55+.75*sin(q.y*9.-z*2.4),k);
+float tv=smoothstep(.25,.75,-q.y)*(1.-smoothstep(.78,.96,length(q)));return v+tv*vec2(.42*sin(q.y*6.+z*1.2),.16*sin(q.x*5.-z*1.2));}
+vec4 al(vec2 q,float f){vec2 p=q;for(int n=0;n<6;n++)p-=hiz(p)*f*.15;return texture2D(d,C+p*R);}
+void main(){vec2 q=(u-C)/R;float e=length(q),o=t+.22*sin(q.x*2.6+q.y*1.7),f=fract(o),h=fract(o+.5);
+vec4 c=e<.95?mix(al(q,f-.5),al(q,h-.5),abs(f-.5)*2.):texture2D(d,u);
+float i=1.-smoothstep(.75,1.05,e),m=max(c.r,max(c.g,c.b));
+c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),i*.45);c.rgb+=c.rgb*i*(.1+g*.2)+vec3(1.,.5,.12)*i*g*.07*m;gl_FragColor=min(c,vec4(1.));}`);
+  gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return null;
+  gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const T = gl.getUniformLocation(P, 't'), G = gl.getUniformLocation(P, 'g'), Z = gl.getUniformLocation(P, 'z'); let t = 0, hiz = .26, son = 0, saat = 0, hazir = false, itme = 0;
+  const ciz = (tt, g) => { gl.uniform1f(T, tt % 1); gl.uniform1f(Z, tt * 6 % 62.8318); gl.uniform1f(G, g); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const kare = n => { saat = 0; if (!s.classList.contains('canli')) return; const dt = Math.min(.05, (n - son) / 1000); son = n; const y = s.classList.contains('yakin'); itme *= 1 - dt * 1.5; hiz += ((y ? .32 : .26) + itme - hiz) * Math.min(1, dt * 1.5); t += dt * hiz; ciz(t, Math.min(.6, (hiz - .26) * 8) + .18 + .14 * Math.sin(n / 900)); saat = requestAnimationFrame(kare); };
+  const basla = () => { if (hazir && !saat) { son = performance.now(); saat = requestAnimationFrame(kare); } };
+  im.decode().then(() => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); hazir = true; ciz(0, .2); s.append(cv); s.classList.add('gl'); basla(); }).catch(() => {});
+  cv.addEventListener('webglcontextlost', () => { hazir = false; s.classList.remove('gl'); cv.remove(); });
+  s.addEventListener('click', () => { itme = .08; });
+  return { basla, ciz };
+};
+document.querySelectorAll('.sus').forEach(s => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const calkala = () => { s.classList.remove('calka'); void s.getBoundingClientRect(); s.classList.add('calka'); };
+  const gir = s.matches('.yumurta') && girdap(s);
+  let ac = false;
+  new IntersectionObserver(l => { const i = l[l.length - 1].isIntersecting; if (i && !ac) calkala(); ac = i; s.classList.toggle('canli', i); if (i && gir) gir.basla(); }, { threshold: .6 }).observe(s);
+  s.addEventListener('pointerenter', calkala);
+  s.addEventListener('click', calkala);
+  addEventListener('pointermove', ev => { if (!ac) return; const r = s.getBoundingClientRect(); s.classList.toggle('yakin', Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2) < 170); }, { passive: true });
+});
 if (page === 'home') {
   const tabs = [...document.querySelectorAll('[data-demo]')];
   const pick = i => { tabs.forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; }); uiframe.innerHTML = frame(UI_DEMOS[i]); uiunder.innerHTML = under(UI_DEMOS[i]); watchVideos(); };
