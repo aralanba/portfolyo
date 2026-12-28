@@ -1,0 +1,1883 @@
+const SITE = {
+ "draft": false,
+ "name": "Alp Hasan Seçil",
+ "role": {
+  "tr": "Teknik Tasarımcı",
+  "en": "Technical Designer"
+ },
+ "intro": {
+  "tr": "Oyun sahnelerinde ışık, VFX, kamera ve mekan üzerine çalışıyorum. Konsept, illüstrasyon ve UI ise 2D tarafındaki uzmanlığım.",
+  "en": "I work on lighting, VFX, camera and space in game scenes. On the 2D side, my specialty is concept art, illustration and UI."
+ },
+ "about": {
+  "tr": [
+   "Merhaba, ben Alp. Dijital Oyun Tasarımı 4. (son) sınıf öğrencisiyim, teknik tasarımcıyım.",
+   "Unreal ağırlıklı çalışıyorum; kodlama ve Unity bilgim de var. Bir sahnenin ışığından VFX’ine, kamera hareketinden optimizasyonuna kadar oyun içinde görünen şeyle ilgileniyorum."
+  ],
+  "en": [
+   "Hello, I’m Alp. I’m a fourth-year (final year) Digital Game Design student and a technical designer.",
+   "I mainly work in Unreal, and I also know coding and Unity. From a scene’s lighting to its VFX, from camera movement to optimization, I care about what shows up in the game."
+  ]
+ },
+ "email": "alphsecil@gmail.com",
+ "links": [
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/alpdolin/"
+  },
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/in/alp-h-se%C3%A7il-44479a340/"
+  },
+  {
+   "name": "itch.io",
+   "url": "https://aralanba.itch.io/"
+  },
+  {
+   "name": "Behance",
+   "url": "https://www.behance.net/alpsecil"
+  }
+ ],
+ "hero": {
+  "src": "assets/works/hermes-environment/01.jpg",
+  "alt": {
+   "tr": "Hermes: meşalelerle aydınlanan yol",
+   "en": "Hermes: a path lit by torches"
+  }
+ },
+ "cv": "",
+ "portrait": "",
+ "award": {
+  "work": "rootdocia",
+  "name": {
+   "tr": "UNESCO SOILSCAPE Hackathon 2026, uluslararası birincilik (Rootdocia)",
+   "en": "UNESCO SOILSCAPE Hackathon 2026, international winner (Rootdocia)"
+  },
+  "note": {
+   "tr": "Ödül",
+   "en": "Award"
+  }
+ }
+};
+const GROUPS = [
+ {
+  "id": "tech",
+  "name": {
+   "tr": "Teknik tasarım",
+   "en": "Technical design"
+  },
+  "line": {
+   "tr": "Unreal sahnesinde ışık, efekt, kamera ve mekan",
+   "en": "Light, effects, camera and space in Unreal scenes"
+  },
+  "subs": {
+   "light": {
+    "tr": "Işıklandırma",
+    "en": "Lighting"
+   },
+   "vfx": {
+    "tr": "VFX",
+    "en": "VFX"
+   },
+   "camera": {
+    "tr": "Kamera ve sinematik",
+    "en": "Camera and cinematics"
+   },
+   "setdress": {
+    "tr": "Mekan detayı ve asset yerleştirme",
+    "en": "Set dressing and asset placement"
+   },
+   "shader": {
+    "tr": "Shader",
+    "en": "Shaders"
+   },
+   "optim": {
+    "tr": "Optimizasyon",
+    "en": "Optimization"
+   },
+   "anim": {
+    "tr": "Animasyon aktarımı",
+    "en": "Animation integration"
+   }
+  }
+ },
+ {
+  "id": "d3",
+  "name": {
+   "tr": "3D",
+   "en": "3D"
+  },
+  "line": {
+   "tr": "Blender, 3ds Max ve Nomad Sculpt ile modeller ve sahneler",
+   "en": "Models and scenes in Blender, 3ds Max and Nomad Sculpt"
+  },
+  "subs": {
+   "asset3d": {
+    "tr": "Oyun assetleri",
+    "en": "Game assets"
+   },
+   "scene3d": {
+    "tr": "Sahneler",
+    "en": "Scenes"
+   },
+   "char3d": {
+    "tr": "Karakter ve yaratık",
+    "en": "Characters and creatures"
+   }
+  }
+ },
+ {
+  "id": "d2",
+  "name": {
+   "tr": "2D",
+   "en": "2D"
+  },
+  "line": {
+   "tr": "Uzmanlık alanım: konsept, illüstrasyon, UI",
+   "en": "My specialty: concept art, illustration, UI"
+  },
+  "subs": {
+   "concept": {
+    "tr": "Konsept",
+    "en": "Concept art"
+   },
+   "illus": {
+    "tr": "İllüstrasyon ve karakter",
+    "en": "Illustration and characters"
+   },
+   "ui": {
+    "tr": "UI",
+    "en": "UI"
+   },
+   "asset2d": {
+    "tr": "2D assetler",
+    "en": "2D assets"
+   }
+  }
+ },
+ {
+  "id": "game",
+  "name": {
+   "tr": "Oyun tasarımı",
+   "en": "Game design"
+  },
+  "line": {
+   "tr": "Bölüm akışı, bulmaca ve mekanik",
+   "en": "Level flow, puzzles and mechanics"
+  },
+  "subs": {
+   "level": {
+    "tr": "Bölüm tasarımı",
+    "en": "Level design"
+   },
+   "mechanic": {
+    "tr": "Mekanik",
+    "en": "Mechanics"
+   }
+  }
+ }
+];
+const GAMES = {
+ "hermes": {
+  "name": "Hermes",
+  "url": "https://aralanba.itch.io/hermes",
+  "line": {
+   "tr": "4 tasarımcılık bir ekiple geliştirilen 3D açık dünya oyunu",
+   "en": "A 3D open-world game in development by a team of 4 designers"
+  }
+ },
+ "hallowed": {
+  "name": "Hallowed Decay",
+  "url": "https://aralanba.itch.io/hallowed-decay",
+  "line": {
+   "tr": "Arafta bir kilisede geçen korku/gerilim oyunu",
+   "en": "A horror/thriller game set in a church in limbo"
+  }
+ },
+ "maskbound": {
+  "name": "Maskbound Meow",
+  "engine": "unity",
+  "url": "https://furkna.itch.io/maskbound-meow",
+  "line": {
+   "tr": "48 saatlik game jam için yapılan maske mekanikli oyun",
+   "en": "A mask-mechanic game made for a 48-hour game jam"
+  }
+ },
+ "dreamcenter": {
+  "name": "The Dream Center",
+  "url": "",
+  "line": {
+   "tr": "Dreamcore, weirdcore ve analog korku temalı 3D oyun",
+   "en": "A 3D game with dreamcore, weirdcore and analog horror themes"
+  }
+ },
+ "redknight": {
+  "name": "The Red Knight",
+  "engine": "unity",
+  "url": "https://aralanba.itch.io/the-red-knight",
+  "line": {
+   "tr": "Işık temelli yön bulma mekaniği üzerine kurulu 3 bölümlük mikro deneyim",
+   "en": "A 3-level micro experience built around a light-based navigation mechanic"
+  }
+ },
+ "rootdocia": {
+  "name": "Rootdocia",
+  "engine": "unity",
+  "url": "https://furkna.itch.io/rootdocia",
+  "line": {
+   "tr": "Kapadokya’da bir ağacın köklerini yönlendirdiğin, toprak ve kuraklık temalı oyun",
+   "en": "A game about soil and drought where you guide a tree’s roots in Cappadocia"
+  }
+ },
+ "alprof": {
+  "name": "AlpRof",
+  "url": "https://aralanba.itch.io/alprof",
+  "line": {
+   "tr": "Zamana karşı mini oyunlarla öğrenmeyi eğlenceye katan macera ve bulmaca oyunu",
+   "en": "An adventure and puzzle game that mixes learning with timed minigames"
+  }
+ }
+};
+const UI_DEMOS = [
+ {
+  "id": "hermes",
+  "work": "hermes-party-menu",
+  "src": "ui/hermes/index.html",
+  "ratio": "2112/1161",
+  "title": "Hermes UI",
+  "hint": {
+   "tr": "Status ile karakter seç, Exit ile oyuna gir. Tuşlar: C, A/D, Z, Esc.",
+   "en": "Status picks a character, Exit enters the game. Keys: C, A/D, Z, Esc."
+  }
+ }
+];
+const WORKS = [
+ {
+  "id": "rootdocia",
+  "show": true,
+  "game": "rootdocia",
+  "tags": [
+   "illus",
+   "asset2d"
+  ],
+  "tools": "Photoshop, Infinite Painter",
+  "year": {
+   "tr": "2026, 4. sınıf (4/4)",
+   "en": "2026, 4th year (4/4)"
+  },
+  "award": {
+   "country": "tr",
+   "name": {
+    "tr": "UNESCO SOILSCAPE Hackathon 2026, uluslararası birincilik",
+    "en": "UNESCO SOILSCAPE Hackathon 2026, international winner"
+   },
+   "url": "https://www.unesco.org.tr/Home/AnnouncementDetail/6818"
+  },
+  "duo": [
+   "assets/works/rootdocia/01.jpg",
+   "assets/works/rootdocia/dongu-agac.mp4"
+  ],
+  "cover": "assets/works/rootdocia/01.jpg",
+  "images": [],
+  "title": {
+   "tr": "Rootdocia",
+   "en": "Rootdocia"
+  },
+  "role": {
+   "tr": "Art designer: logo, karakter ve at tasarımı",
+   "en": "Art designer: logo, character and horse design"
+  },
+  "line": {
+   "tr": "Kapadokya’da bir ağacın köklerini suya ve besine ulaştırdığın oyun. Logo, karakter ve at tasarımı bana ait.",
+   "en": "A game about guiding a tree’s roots to water and nutrients in Cappadocia. I designed the logo, the character and the horse."
+  },
+  "text": {
+   "tr": [
+    "Rootdocia, kuraklık tehdidi altındaki Kapadokya’da geçiyor. Oyuncu bir ağacın köklerini yönlendirerek suya ve besine ulaştırıyor, ağacı büyütmeye çalışıyor.",
+    "Art designer olarak logoyu, karakteri ve atı tasarladım.",
+    "Oyun, UNESCO ve Cologne Game Lab iş birliğiyle 16-18 Ekim 2026’da düzenlenen uluslararası SOILSCAPE Hackathon’da birinci oldu.",
+    "Rootdocia revize edilip geliştirilmeye devam edecek."
+   ],
+   "en": [
+    "Rootdocia is set in Cappadocia under the threat of drought. The player guides a tree’s roots to water and nutrients and tries to help it grow.",
+    "As the art designer, I designed the logo, the character and the horse.",
+    "The game won the international SOILSCAPE Hackathon, held on 16–18 October 2026 by UNESCO and Cologne Game Lab.",
+    "Rootdocia will be revised and developed further."
+   ]
+  },
+  "link": [
+   {
+    "name": "itch.io",
+    "url": "https://furkna.itch.io/rootdocia"
+   },
+   {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/shorts/0Y5m-qSBQBI"
+   }
+  ],
+  "credit": {
+   "tr": "Ekip: Furkan Erbilgin, Muhammed Emin Aksoy, Murat Kaşlı. Mentör: Rasime Demirel",
+   "en": "Team: Furkan Erbilgin, Muhammed Emin Aksoy, Murat Kaşlı. Mentor: Rasime Demirel"
+  }
+ },
+ {
+  "id": "rootdocia-character",
+  "show": true,
+  "parent": "rootdocia",
+  "game": "rootdocia",
+  "tags": [
+   "illus"
+  ],
+  "images": [
+   "assets/works/rootdocia/06.jpg",
+   "assets/works/rootdocia/07.jpg",
+   "assets/works/rootdocia/02.jpg"
+  ],
+  "title": {
+   "tr": "Karakter Tasarımı",
+   "en": "Character Design"
+  },
+  "text": {
+   "tr": [
+    "Solda yeni stil, sağda oyundaki hali. Altında yürüyüş kareleri ve fidan dikme pozları var."
+   ],
+   "en": [
+    "The new style on the left, the in-game version on the right. Below are the walk frames and the sapling-planting poses."
+   ]
+  }
+ },
+ {
+  "id": "rootdocia-horse",
+  "show": true,
+  "parent": "rootdocia",
+  "game": "rootdocia",
+  "tags": [
+   "asset2d"
+  ],
+  "images": [
+   "assets/works/rootdocia/08.jpg"
+  ],
+  "title": {
+   "tr": "At Tasarımı",
+   "en": "Horse Design"
+  },
+  "text": {
+   "tr": [
+    "Solda yeni stil, sağda oyundaki hali."
+   ],
+   "en": [
+    "The new style on the left, the in-game version on the right."
+   ]
+  }
+ },
+ {
+  "id": "rootdocia-logo",
+  "show": true,
+  "parent": "rootdocia",
+  "game": "rootdocia",
+  "tags": [
+   "asset2d"
+  ],
+  "images": [
+   "assets/works/rootdocia/05.jpg"
+  ],
+  "title": {
+   "tr": "Logo",
+   "en": "Logo"
+  },
+  "text": {
+   "tr": [
+    "Ortasından filiz çıkan, elle çizilmiş görünümlü oyun logosu."
+   ],
+   "en": [
+    "A hand-drawn style game logo with a sprout growing from its center."
+   ]
+  }
+ },
+ {
+  "id": "hermes-minotaur",
+  "show": true,
+  "featured": true,
+  "game": "hermes",
+  "tags": [
+   "level",
+   "light",
+   "setdress",
+   "vfx",
+   "mechanic"
+  ],
+  "tools": "Unreal Engine, Niagara System",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "youtube": [
+   "h4pbnYCM-S8",
+   "R9oYgqLFPlI"
+  ],
+  "cover": "assets/works/hermes-minotaur/08.jpg",
+  "images": [],
+  "clips": [
+   {
+    "title": {
+     "tr": "Labirentin içinden",
+     "en": "Inside the labyrinth"
+    },
+    "items": [
+     [
+      "assets/works/hermes-minotaur/ucus.mp4",
+      {
+       "tr": "Kuş bakışı labirent",
+       "en": "The labyrinth from above"
+      },
+      {
+       "tr": "Koridorlar ve mor meşaleler, kuşla uçarken.",
+       "en": "Corridors and violet torches, seen while flying as a bird."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/su.mp4",
+      {
+       "tr": "Platformlu bölüm",
+       "en": "Platform section"
+      },
+      {
+       "tr": "Havada duran platformlar ve ateş püskürten tuzak.",
+       "en": "Floating platforms and a fire-shooting trap."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/ayna.mp4",
+      {
+       "tr": "Işık ve gölge",
+       "en": "Light and shadow"
+      },
+      {
+       "tr": "Tavandan inen ışık, karanlıkta yolu gösterir.",
+       "en": "Light from the ceiling shows the way in the dark."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/kapi.mp4",
+      {
+       "tr": "Açılan kapı",
+       "en": "The opening door"
+      },
+      {
+       "tr": "Kamera, açılan kapıyı oyuncuya gösterir.",
+       "en": "The camera shows the player the door that opens."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/oda.mp4",
+      {
+       "tr": "Kapının ardındaki oda",
+       "en": "The room behind the door"
+      },
+      {
+       "tr": "İki mor alev ve tek ışık huzmesi, ortadaki kaideyi öne çıkarır.",
+       "en": "Two violet flames and a single beam draw the eye to the pedestal."
+      }
+     ]
+    ]
+   },
+   {
+    "title": {
+     "tr": "Plandan bölüme",
+     "en": "From plan to level"
+    },
+    "items": [
+     [
+      "assets/works/hermes-minotaur/02.jpg",
+      {
+       "tr": "2D plan ve bitmiş bölüm",
+       "en": "2D plan and finished level"
+      },
+      {
+       "tr": "Solda yerleşim planı, sağda oyundaki hali.",
+       "en": "The layout on the left, the in-game result on the right."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/03.jpg",
+      {
+       "tr": "Dış görünüm",
+       "en": "Exterior"
+      },
+      {
+       "tr": "Labirentin girişi ve çevresi.",
+       "en": "The entrance and its surroundings."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/04.jpg",
+      {
+       "tr": "Avlu",
+       "en": "Courtyard"
+      },
+      {
+       "tr": "Gün ışığı ile meşale ışığı bir arada.",
+       "en": "Daylight and torchlight together."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/09.jpg",
+      {
+       "tr": "Yeşil amblemler",
+       "en": "Green emblems"
+      },
+      {
+       "tr": "Karanlık bölümde parlayan taş bloklar.",
+       "en": "Glowing stone blocks in the dark section."
+      }
+     ],
+     [
+      "assets/works/hermes-minotaur/12.jpg",
+      {
+       "tr": "Duvar resmi",
+       "en": "Wall painting"
+      },
+      {
+       "tr": "İki meşalenin aydınlattığı duvar resmi.",
+       "en": "A wall painting lit by two torches."
+      }
+     ]
+    ]
+   }
+  ],
+  "title": {
+   "tr": "Minotaur’un Labirenti",
+   "en": "Minotaur’s Labyrinth"
+  },
+  "role": {
+   "tr": "Bölüm tasarımı, çevre tasarımı, mekanik",
+   "en": "Level Designer, Environment Designer, Mechanics"
+  },
+  "text": {
+   "tr": [
+    "Bölüm tasarımı: 2D yerleşim planı, 3D blockout, oynanış akışı, bulmaca/mekanik entegrasyonu, kamera yönlendirmesi, oyuncu yönlendirme.",
+    "Çevre tasarımı: asset yerleştirme, ışıklandırma, atmosferik VFX (sis, ateş, parçacıklar), mekan detayları, çevresel hikaye anlatımı."
+   ],
+   "en": [
+    "Level design: 2D layout creation, 3D blockout, gameplay flow, puzzle/mechanic integration, camera direction, player guidance.",
+    "Environment design: asset placement, lighting, atmospheric VFX (fog, fire, particles), set dressing, environmental storytelling."
+   ]
+  },
+  "credit": {
+   "tr": "3D modeller diğer ekip üyeleri tarafından yapıldı.",
+   "en": "3D models were created by other team members."
+  }
+ },
+ {
+  "id": "cursed-witch",
+  "show": true,
+  "featured": true,
+  "tags": [
+   "char3d"
+  ],
+  "pack": 2,
+  "tools": "Nomad Sculpt, Photoshop",
+  "year": {
+   "tr": "2026, 4. sınıf (4/4)",
+   "en": "2026, 4th year (4/4)"
+  },
+  "cover": "assets/works/cursed-witch/kapak.jpg",
+  "images": [
+   "assets/works/cursed-witch/05.jpg",
+   "assets/works/cursed-witch/01.jpg",
+   "assets/works/cursed-witch/02.jpg",
+   "assets/works/cursed-witch/03.jpg",
+   "assets/works/cursed-witch/04.jpg"
+  ],
+  "title": {
+   "tr": "Karakter Tasarımı: Lanetli Cadı",
+   "en": "Character Design: The Cursed Witch"
+  },
+  "role": {
+   "tr": "Karakter tasarımı ve 3D modelleme",
+   "en": "Character design and 3D sculpting"
+  },
+  "text": {
+   "tr": [
+    "Cadının başının arkasını saran metal şeritlerin ortasında bir zümrüt parlıyor. Taşın üstündeki lanetli göz, cadının iradesini kontrol ediyor.",
+    "Mobil oyun estetiğinden ilham alan bu 3D cadı karakterini, portfolyom için dört günde Nomad Sculpt’ta tasarlayıp modelledim.",
+    "Mobil oyun illüstrasyonu tarzında kişisel bir projedir, herhangi bir oyuna ait değildir."
+   ],
+   "en": [
+    "Metal bands wrap around the back of the witch’s head, holding a glowing emerald in place. Above the gem, a cursed eye controls her every move.",
+    "Inspired by the look of stylized mobile games, I designed and sculpted this 3D character in Nomad Sculpt over four days as a portfolio piece.",
+    "A personal project in the style of a mobile game illustration. It does not belong to any game."
+   ]
+  }
+ },
+ {
+  "id": "scifi-assets",
+  "show": true,
+  "featured": true,
+  "tags": [
+   "asset3d"
+  ],
+  "tools": "Blender, Substance Painter",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "role": {
+   "tr": "Art designer",
+   "en": "Art designer"
+  },
+  "cover": "assets/works/scifi-assets/03.jpg",
+  "images": [
+   "assets/works/scifi-assets/01.jpg",
+   "assets/works/scifi-assets/02.jpg",
+   "assets/works/scifi-assets/03.jpg",
+   "assets/works/scifi-assets/04.jpg"
+  ],
+  "title": {
+   "tr": "3D Bilim Kurgu Asset Paketi",
+   "en": "3D Sci-Fi Asset Pack"
+  },
+  "text": {
+   "tr": [
+    "Oyuna hazır, gerçekçi bilim kurgu asset paketi. Texture dersi için yapılmış kişisel bir projedir.",
+    "Teknolojik sandık: ön panelinde parlayan mavi enerji çekirdeği olan, savaş görmüş metal sandık. Lazer top fırlatıcı: üstünde prizmatik şarj hazneleri, arkasında portal benzeri enerji kaynağı olan ağır silah. Güç trafosu: yüksek voltaj uyarıları taşıyan, yıpranmış endüstriyel trafo."
+   ],
+   "en": [
+    "A realistic, game-ready 3D sci-fi asset pack. It is a personal project made for a texturing course.",
+    "Technological Crate: a battle-worn metal crate powered by a glowing blue energy core embedded in the front panel. Laser Ball Launcher: a heavy-duty sci-fi weapon with prismatic charge chambers on top and a pulsing portal-like energy source at the rear. Power Transformer: a weathered industrial transformer with high-voltage warning markings."
+   ]
+  }
+ },
+ {
+  "id": "hermes-party-menu",
+  "engine": "",
+  "show": true,
+  "featured": true,
+  "tags": [
+   "ui",
+   "illus"
+  ],
+  "tools": "Figma, Procreate, Unity",
+  "year": {
+   "tr": "2026, 4. sınıf, son sene (4/4)",
+   "en": "2026, 4th and final year (4/4)"
+  },
+  "role": {
+   "tr": "Art designer, arayüz tasarımı",
+   "en": "Art designer, UI design"
+  },
+  "demo": "hermes",
+  "reel": {
+   "src": "assets/works/hermes-party-menu/tanitim.mp4",
+   "chapters": [
+    [
+     0,
+     {
+      "tr": "Karakterler",
+      "en": "Characters"
+     }
+    ],
+    [
+     3,
+     {
+      "tr": "Ana menü",
+      "en": "Main menu"
+     }
+    ],
+    [
+     7.2,
+     {
+      "tr": "Karakter seçimi",
+      "en": "Character select"
+     }
+    ],
+    [
+     11,
+     {
+      "tr": "Değerler ve yetenekler",
+      "en": "Stats and crafts"
+     }
+    ],
+    [
+     18,
+     {
+      "tr": "Yükleme",
+      "en": "Loading"
+     }
+    ],
+    [
+     21.6,
+     {
+      "tr": "Diyalog",
+      "en": "Dialogue"
+     }
+    ]
+   ]
+  },
+  "loops": [
+   [
+    "assets/works/hermes-party-menu/dongu-menu.mp4",
+    {
+     "tr": "Ana menü düğmeleri",
+     "en": "Main menu buttons"
+    }
+   ],
+   [
+    "assets/works/hermes-party-menu/dongu-secim.mp4",
+    {
+     "tr": "Karakter seçimi",
+     "en": "Character select"
+    }
+   ],
+   [
+    "assets/works/hermes-party-menu/dongu-detay.mp4",
+    {
+     "tr": "Karakter detayı",
+     "en": "Character details"
+    }
+   ],
+   [
+    "assets/works/hermes-party-menu/dongu-yukleme.mp4",
+    {
+     "tr": "Yükleme ekranı",
+     "en": "Loading screen"
+    }
+   ],
+   [
+    "assets/works/hermes-party-menu/dongu-diyalog.mp4",
+    {
+     "tr": "Oyun içi diyalog",
+     "en": "In-game dialogue"
+    }
+   ]
+  ],
+  "cover": "assets/works/hermes-party-menu/02.jpg",
+  "images": [
+   "assets/works/hermes-party-menu/02.jpg",
+   "assets/works/hermes-party-menu/03.jpg",
+   "assets/works/hermes-party-menu/04.jpg",
+   "assets/works/hermes-party-menu/05.jpg",
+   "assets/works/hermes-party-menu/06.jpg",
+   "assets/works/hermes-party-menu/07.jpg",
+   "assets/works/hermes-party-menu/08.jpg"
+  ],
+  "title": {
+   "tr": "Hermes UI, RPG Arayüz Sistemi",
+   "en": "Hermes UI, RPG Interface System"
+  },
+  "text": {
+   "tr": [
+    "Yunan mitolojisinde geçen bir rol yapma oyunu için çalışan bir arayüz prototipi: ana menü, karakter seçimi, karakter detayı, yükleme ekranı ve oyun içi diyalog.",
+    "Her ekran klavye ve fareyle çalışır, kullanılan tuşlar ekranda görünür. Karakter değişince portre, seviye, HP ve MP çubukları, özellikler ve yetenekler birlikte güncellenir.",
+    "Elle boyanmış bir JRPG görünümü hedefledim; karakterleri, yükleme ekranını, kutuları ve efektleri kendim tasarladım.",
+    "Figma’da yapıldı, ilerleyen zamanda Unity’ye entegre edildi."
+   ],
+   "en": [
+    "A working interface prototype for a role-playing game set in Greek mythology: main menu, character selection, character details, loading screen and in-game dialogue.",
+    "Every screen works with keyboard and mouse, and shows its own keys. Switching character updates the portrait, level, HP and MP bars, parameters and crafts together.",
+    "I aimed for a hand-painted JRPG look and designed the characters, the loading screen, the boxes and the effects myself.",
+    "Made in Figma and later integrated into Unity."
+   ]
+  }
+ },
+ {
+  "id": "hermes-environment",
+  "show": true,
+  "game": "hermes",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "tags": [
+   "setdress",
+   "light",
+   "vfx",
+   "shader"
+  ],
+  "tools": "Unreal Engine",
+  "wide": true,
+  "cover": "assets/works/hermes-environment/02.jpg",
+  "images": [
+   "assets/works/hermes-environment/01.jpg",
+   "assets/works/hermes-environment/02.jpg",
+   "assets/works/hermes-environment/03.jpg",
+   "assets/works/hermes-environment/04.jpg",
+   "assets/works/hermes-environment/07.jpg",
+   "assets/works/hermes-environment/10.jpg",
+   "assets/works/hermes-environment/13.jpg"
+  ],
+  "title": {
+   "tr": "Çevre Tasarımı",
+   "en": "Environment Design"
+  },
+  "role": {
+   "tr": "Çevre tasarımı, asset yerleştirme, ışıklandırma, VFX, shader ve teknik art",
+   "en": "Environment design, set dressing, lighting, VFX, shaders and technical art"
+  },
+  "text": {
+   "tr": [
+    "Hermes’in açık dünyasında ışık, gölge, renk ve asset yerleştirme üzerine çalıştım. Oyundaki VFX’leri ve 3D assetlerin bir kısmını da ben yaptım.",
+    "Shader çalışmalarını yaptım, teknik art kodlarını yazdım. Haritadaki texture işlerinin çoğunu teknik artistle birlikte yaptım.",
+    "Minotaur’un Labirenti’nde hazır duvar ve texture’larla bölümün planını, akışını ve bütün oynanabilir alanı kendim tasarladım."
+   ],
+   "en": [
+    "I worked on lighting, shadows, color and set dressing across the open world of Hermes. I also made the game’s VFX and some of its 3D assets.",
+    "I worked on shaders and wrote technical art code. I did most of the map’s texturing together with the technical artist.",
+    "For Minotaur’s Labyrinth, I used ready-made walls and textures and designed the layout, the level flow and the whole playable area myself."
+   ]
+  },
+  "credit": {
+   "tr": "Landscape (arazi) ve haritanın son düzeni: ekipteki bir başka tasarımcı. Texture: teknik artistle birlikte. 3D modellerin bir kısmı diğer ekip üyelerine ait.",
+   "en": "Landscape and final map layout: another designer on the team. Texturing: together with the technical artist. Some 3D models are by other team members."
+  }
+ },
+ {
+  "id": "maskbound-background",
+  "show": true,
+  "tools": "Infinite Painter",
+  "role": {
+   "tr": "Art designer (2D)",
+   "en": "Art designer (2D)"
+  },
+  "year": {
+   "tr": "2025, 3. sınıf (3/4)",
+   "en": "2025, 3rd year (3/4)"
+  },
+  "featured": true,
+  "game": "maskbound",
+  "tags": [
+   "concept"
+  ],
+  "cover": "assets/works/maskbound-background/01.jpg",
+  "images": [
+   "assets/works/maskbound-background/01.jpg",
+   "assets/works/maskbound-background/06.jpg",
+   "assets/works/maskbound-background/03.jpg",
+   "assets/works/maskbound-background/04.jpg",
+   "assets/works/maskbound-background/05.jpg"
+  ],
+  "title": {
+   "tr": "Konsept ve Oyun Arka Planı",
+   "en": "Concept & Game Background"
+  },
+  "text": {
+   "tr": [
+    "Konsept: zindanın atmosferini, ışığını ve görsel kimliğini belirlemek için yapılmış yüksek detaylı bir çalışma.",
+    "Oyun içi arka plan: ilk atmosferi korurken okunabilirlik ve performans için sadeleştirilmiş sürüm. 48 saatlik game jam için yapıldı."
+   ],
+   "en": [
+    "Concept art: high-detail mood exploration created to define atmosphere, lighting, and the visual identity of the dungeon.",
+    "In-game background: simplified version optimized for gameplay readability and performance while preserving the original mood. Created for a 48-hour game jam."
+   ]
+  }
+ },
+ {
+  "id": "hermes-casting-circle",
+  "show": true,
+  "role": {
+   "tr": "Teknik artist, VFX artist",
+   "en": "Technical artist, VFX artist"
+  },
+  "game": "hermes",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "tags": [
+   "vfx"
+  ],
+  "tools": "Unreal Niagara",
+  "cover": "assets/works/hermes-casting-circle/02-kare.jpg",
+  "clips": [
+   {
+    "cols": 3,
+    "title": {
+     "tr": "Efektler",
+     "en": "Effects"
+    },
+    "items": [
+     [
+      "assets/works/hermes-casting-circle/02.mp4",
+      {
+       "tr": "Büyü çemberi",
+       "en": "Casting circle"
+      },
+      {
+       "tr": "Parlayan yeşil halkaların üzerinde parçacıklar yükselir.",
+       "en": "Particles rise above the glowing green rings."
+      }
+     ],
+     [
+      "assets/works/hermes-casting-circle/oyun.mp4",
+      {
+       "tr": "Oyun içinde",
+       "en": "In the game"
+      },
+      {
+       "tr": "Çember, karakterin ayaklarının altında açılır.",
+       "en": "The circle opens under the character’s feet."
+      }
+     ],
+     [
+      "assets/works/hermes-casting-circle/01.jpg",
+      {
+       "tr": "Tüy dokusu",
+       "en": "Feather texture"
+      },
+      {
+       "tr": "Çemberin çevresinde uçuşan tüylerin dokusu.",
+       "en": "The texture of the feathers drifting around the circle."
+      }
+     ],
+     [
+      "assets/works/hermes-windthrower/02.mp4",
+      {
+       "tr": "Rüzgar fırlatma",
+       "en": "Windthrower"
+      },
+      {
+       "tr": "Taş bloktaki amblemden çıkan rüzgar.",
+       "en": "Wind released from the emblem on a stone block."
+      }
+     ],
+     [
+      "assets/works/hermes-windthrower/01.jpg",
+      {
+       "tr": "Rüzgar izleri",
+       "en": "Wind trails"
+      },
+      {
+       "tr": "Işık izleri rüzgarın yönünü ve gücünü gösterir.",
+       "en": "Light trails show the wind’s direction and force."
+      }
+     ],
+     [
+      "assets/works/hermes-torch/01.mp4",
+      {
+       "tr": "Büyülü meşale",
+       "en": "Magical torch"
+      },
+      {
+       "tr": "Taş meşalede yanan mavi-mor alev.",
+       "en": "A blue-violet flame burning on a stone torch."
+      }
+     ]
+    ]
+   }
+  ],
+  "title": {
+   "tr": "Büyü Çemberi, Rüzgar ve Meşale VFX",
+   "en": "Casting Circle, Wind and Torch VFX"
+  },
+  "text": {
+   "tr": [
+    "Hermes için Unreal Engine’de yaptığım üç efekt: büyü çemberi, rüzgar fırlatma ve büyülü meşale. Büyü çemberi Niagara sistemiyle yapıldı."
+   ],
+   "en": [
+    "Three effects I made for Hermes in Unreal Engine: a casting circle, a windthrower and a magical torch. The casting circle was made with the Niagara System."
+   ]
+  }
+ },
+ {
+  "id": "hermes-cutscenes",
+  "show": true,
+  "game": "hermes",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "tags": [
+   "camera"
+  ],
+  "tools": "Unreal Engine 5, Level Sequence",
+  "role": {
+   "tr": "Teknik artist, 3D designer",
+   "en": "Technical artist, 3D designer"
+  },
+  "cover": "assets/works/hermes-cutscenes/ada-kare.jpg",
+  "video": [
+   "assets/works/hermes-cutscenes/01.mp4"
+  ],
+  "clips": [
+   {
+    "title": {
+     "tr": "Kamera hareketleri",
+     "en": "Camera moves"
+    },
+    "text": {
+     "tr": "Kamera mekanı tanıtır, hedefi gösterir ve kontrolü oyuncuya bırakır.",
+     "en": "The camera introduces the place, points to the objective and hands control to the player."
+    },
+    "items": [
+     [
+      "assets/works/hermes-cutscenes/ada.mp4",
+      {
+       "tr": "Ada üzerinde uçuş",
+       "en": "Flight over the island"
+      },
+      {
+       "tr": "Kamera taş çemberden yükselip bütün adayı gösterir.",
+       "en": "The camera rises from the stone circle and reveals the whole island."
+      }
+     ],
+     [
+      "assets/works/hermes-cutscenes/giris.mp4",
+      {
+       "tr": "Girişten oyuna geçiş",
+       "en": "From intro to gameplay"
+      },
+      {
+       "tr": "Hermes’in önünden arkasına geçer, oyun buradan başlar.",
+       "en": "It moves from in front of Hermes to behind him, where play begins."
+      }
+     ],
+     [
+      "assets/works/hermes-cutscenes/hedef.mp4",
+      {
+       "tr": "Hedefleri tanıtma",
+       "en": "Objective reveal"
+      },
+      {
+       "tr": "Toplanacak üç sembole tek tek yaklaşır.",
+       "en": "It closes in on the three symbols to collect, one by one."
+      }
+     ]
+    ]
+   },
+   {
+    "title": {
+     "tr": "Level Sequence ile tetiklenen sahneler",
+     "en": "Scenes triggered with Level Sequence"
+    },
+    "text": {
+     "tr": "Oyuncu bir şey başardığında dünya kısa bir sahneyle karşılık verir.",
+     "en": "When the player achieves something, the world answers with a short scene."
+    },
+    "items": [
+     [
+      "assets/works/hermes-cutscenes/odul.mp4",
+      {
+       "tr": "Ödül geri bildirimi",
+       "en": "Reward feedback"
+      },
+      {
+       "tr": "Sembol alınınca dünyadaki karşılığı gösterilir.",
+       "en": "Taking a symbol shows its effect in the world."
+      }
+     ],
+     [
+      "assets/works/hermes-cutscenes/kapi.mp4",
+      {
+       "tr": "Açılan kapı",
+       "en": "Opening door"
+      },
+      {
+       "tr": "Koridorun sonunda kapı kayarak açılır.",
+       "en": "The door at the end of the corridor slides open."
+      }
+     ],
+     [
+      "assets/works/hermes-cutscenes/tepki.mp4",
+      {
+       "tr": "Son parçanın etkisi",
+       "en": "The final piece"
+      },
+      {
+       "tr": "Toplama tamamlanınca büyük taş ışıldar.",
+       "en": "When the collection is complete, the great stone lights up."
+      }
+     ],
+     [
+      "assets/works/hermes-cutscenes/yol.mp4",
+      {
+       "tr": "Son yolun açılması",
+       "en": "The final path opens"
+      },
+      {
+       "tr": "Sarmaşıklar çekilir, gizli geçit ortaya çıkar.",
+       "en": "The vines pull back and a hidden passage appears."
+      }
+     ]
+    ]
+   }
+  ],
+  "title": {
+   "tr": "Dinamik Oyun İçi Ara Sahne Sistemi",
+   "en": "Dynamic In-Game Cutscene System"
+  },
+  "text": {
+   "tr": [
+    "Unreal Engine 5’te Blueprint ve Level Sequence ile yapılmış oyun içi sinematikler; oynanış olaylarını, çevresel tepkileri ve kamera odaklı geri bildirimi birleştirir."
+   ],
+   "en": [
+    "A collection of in-game cinematic sequences created using Blueprint and Level Sequence in Unreal Engine 5, combining gameplay events, environmental reactions, and camera-driven feedback."
+   ]
+  }
+ },
+ {
+  "id": "hallowed-ghost-chase",
+  "show": true,
+  "featured": true,
+  "game": "hallowed",
+  "tools": "Unreal Engine",
+  "year": {
+   "tr": "2025, 2. sınıf (2/4)",
+   "en": "2025, 2nd year (2/4)"
+  },
+  "award": {
+   "name": {
+    "tr": "Game Development dersi birincisi oyun",
+    "en": "First-place game in the Game Development course"
+   }
+  },
+  "tags": [
+   "level",
+   "mechanic"
+  ],
+  "youtube": [
+   "P1VmvLXpA0E"
+  ],
+  "cover": "assets/works/hallowed-ghost-chase/01.jpg",
+  "images": [
+   "assets/works/hallowed-ghost-chase/04.jpg",
+   "assets/works/hallowed-ghost-chase/01.jpg",
+   "assets/works/hallowed-ghost-chase/02.jpg",
+   "assets/works/hallowed-ghost-chase/05.jpg"
+  ],
+  "title": {
+   "tr": "Hayalet Kovalamacası",
+   "en": "Ghost Chasing Core Level"
+  },
+  "role": {
+   "tr": "Oyun tasarımı, bölüm tasarımı, programlama",
+   "en": "Game Design, Level Design, Programming"
+  },
+  "text": {
+   "tr": [
+    "Oyuncu, oyuna arafta bir kilisede başlayan Blake’i yönetir. Kilisenin koruyucu hayaleti günahkar ruhları avlar; oyuncu masaların altına girerek, nesnelerin arkasına saklanarak ve hayaletin geçemediği büyülü sınırı aşarak kaçar.",
+    "Asıl amaç, hayaletin giremediği güvenli odalara ulaşıp iksir ve buton bulmacalarını çözmek, kazanılan vitray anahtar parçalarını hayalet yakalamadan vitray kapıya yerleştirmek."
+   ],
+   "en": [
+    "The player takes control of Blake, who begins the game in a church located in limbo. The church’s guardian ghost hunts sinful souls; the player hides under tables, takes cover behind environmental assets, and crosses a magical boundary line that the ghost cannot pass.",
+    "The main objective is to reach safe rooms that are inaccessible to the ghost, complete the Potion and Button puzzle rooms, and place the stained-glass key fragments into the door before the ghost catches Blake."
+   ]
+  }
+ },
+ {
+  "id": "hallowed-potion",
+  "show": true,
+  "parent": "hallowed-ghost-chase",
+  "game": "hallowed",
+  "tags": [
+   "level"
+  ],
+  "images": [
+   "assets/works/hallowed-potion/01.jpg",
+   "assets/works/hallowed-potion/03.jpg"
+  ],
+  "title": {
+   "tr": "İksir Bulmaca Odası",
+   "en": "Potion Puzzle Room"
+  },
+  "text": {
+   "tr": [
+    "Oyuncu, alevlerin arkasındaki vitray anahtar parçasına ulaşmak için masadaki bilmeceleri okur ve iksirler arasından doğru iki tanesini bulur.",
+    "Odanın ilk eskizi ve oyun içindeki hali birlikte yer alır."
+   ],
+   "en": [
+    "To reach the stained-glass key fragment behind the flames, the player reads the riddles on the table and finds the two correct potions.",
+    "The first sketch of the room is shown with its in-game version."
+   ]
+  }
+ },
+ {
+  "id": "hallowed-jumpscare",
+  "show": true,
+  "parent": "hallowed-ghost-chase",
+  "game": "hallowed",
+  "tags": [
+   "vfx",
+   "camera"
+  ],
+  "tools": "Premiere Pro",
+  "video": [
+   "assets/works/hallowed-jumpscare/01.mp4"
+  ],
+  "title": {
+   "tr": "Hayalet Jumpscare",
+   "en": "Ghost Jumpscare"
+  },
+  "text": {
+   "tr": [
+    "Geçiş efektini, ışık patlamasını, sarsıntı efektini, çığlık sesini (değiştirilmiş kendi sesim) ve jumpscare atmosferini Premiere Pro ile ben yaptım."
+   ],
+   "en": [
+    "The transition effect, light burst, Lumetri shake effect, the haunting scream sound (which is my modified voice), and the overall jumpscare atmosphere were created by me using Premiere Pro."
+   ]
+  },
+  "credit": {
+   "tr": "Çizim: Selinay Can",
+   "en": "Art by Selinay Can"
+  }
+ },
+ {
+  "id": "hallowed-help-video",
+  "show": true,
+  "parent": "hallowed-ghost-chase",
+  "game": "hallowed",
+  "tags": [
+   "asset2d"
+  ],
+  "video": [
+   "assets/works/hallowed-help-video/01.mp4"
+  ],
+  "title": {
+   "tr": "Buton Bulmacası Yardım Videosu",
+   "en": "In-Game Help, Button Puzzle Video"
+  },
+  "text": {
+   "tr": [
+    "Butonlar belirli bir sırayla basılıp bırakılır; oyuncu bu sırayı hatırlayıp haritadaki gerçek butonlarla tekrarlar. Çizim ve animasyon bana ait."
+   ],
+   "en": [
+    "The buttons are pressed down and released in a specific sequence. The player must remember this sequence and replicate it using the real buttons found in the map. Art and animation by me."
+   ]
+  }
+ },
+ {
+  "id": "dream-center-posters",
+  "show": true,
+  "game": "dreamcenter",
+  "tags": [
+   "asset2d",
+   "illus"
+  ],
+  "pack": 3,
+  "tools": "Infinite Painter, Photoshop, Unity",
+  "year": {
+   "tr": "2026, 4. sınıf (4/4)",
+   "en": "2026, 4th year (4/4)"
+  },
+  "cover": "assets/works/dream-center-posters/08.jpg",
+  "images": [
+   "assets/works/dream-center-posters/08.jpg",
+   "assets/works/dream-center-posters/01.jpg",
+   "assets/works/dream-center-posters/02.jpg",
+   "assets/works/dream-center-posters/03.jpg",
+   "assets/works/dream-center-posters/04.jpg",
+   "assets/works/dream-center-posters/05.jpg",
+   "assets/works/dream-center-posters/06.jpg",
+   "assets/works/dream-center-posters/07.jpg",
+   "assets/works/dream-center-posters/09.jpg"
+  ],
+  "title": {
+   "tr": "Dreamcore Poster / Wallpaper",
+   "en": "Dreamcore Poster / Wallpaper"
+  },
+  "role": {
+   "tr": "Game artist, teknik artist",
+   "en": "Game artist, technical artist"
+  },
+  "text": {
+   "tr": [
+    "3D oyunumuz The Dream Center için yaptığım dreamcore, weirdcore ve analog korku temalı posterler.",
+    "Paket altı poster ve bir çizimden oluşuyor. İlk ve son görsel, işlerin oyun içindeki halini gösteriyor."
+   ],
+   "en": [
+    "Dreamcore, weirdcore and analog horror themed posters I made for our 3D game The Dream Center.",
+    "The pack has six posters and one drawing. The first and last images show the pieces inside the game."
+   ]
+  }
+ },
+ {
+  "id": "dream-center-logo",
+  "parent": "dream-center-posters",
+  "show": true,
+  "game": "dreamcenter",
+  "tags": [
+   "asset2d"
+  ],
+  "cover": "assets/works/dream-center-posters/logo.jpg",
+  "images": [
+   "assets/works/dream-center-posters/logo.jpg"
+  ],
+  "title": {
+   "tr": "Logo",
+   "en": "Logo"
+  },
+  "text": {
+   "tr": [
+    "The Dream Center’ın logosu: karanlıkta parlayan, tek gözlü bir küre."
+   ],
+   "en": [
+    "The logo of The Dream Center: a one-eyed orb glowing in the dark."
+   ]
+  }
+ },
+ {
+  "id": "anima-spellbook",
+  "show": true,
+  "tags": [
+   "ui",
+   "concept"
+  ],
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2025, 3. sınıf (3/4)",
+   "en": "2025, 3rd year (3/4)"
+  },
+  "role": {
+   "tr": "Concept artist",
+   "en": "Concept artist"
+  },
+  "cover": "assets/works/anima-spellbook/01.jpg",
+  "images": [
+   "assets/works/anima-spellbook/01.jpg"
+  ],
+  "title": {
+   "tr": "Anima Spellbook, Ritüel Büyü Arayüzü",
+   "en": "Anima Spellbook, Ritual Casting UI"
+  },
+  "text": {
+   "tr": [
+    "Estetik amaçlı bir konsept çizimi: anında etkinleştirme yerine ritüel fikri etrafında kurulmuş fantastik bir büyü arayüzü.",
+    "Parşömen tarzı yerleşim, gizemli semboller ve katmanlı görsel durumlar hazırlığı, zamanlamayı ve büyülü akışı hissettirmeyi amaçlar.",
+    "Kişisel bir projedir."
+   ],
+   "en": [
+    "An aesthetic concept piece: a fantasy spellcasting interface built around the idea of ritual rather than instant activation.",
+    "The parchment-style layout, arcane symbols, and layered visual states are intended to suggest preparation, timing, and magical flow.",
+    "This is a personal project."
+   ]
+  }
+ },
+ {
+  "id": "maskbound-masks",
+  "show": true,
+  "game": "maskbound",
+  "tools": "Infinite Painter, Unity",
+  "year": {
+   "tr": "2025, 3. sınıf (3/4)",
+   "en": "2025, 3rd year (3/4)"
+  },
+  "tags": [
+   "ui",
+   "asset2d"
+  ],
+  "cover": "assets/works/maskbound-masks/03.jpg",
+  "images": [
+   "assets/works/maskbound-masks/03.jpg",
+   "assets/works/maskbound-masks/04.jpg",
+   "assets/works/maskbound-masks/01.jpg"
+  ],
+  "title": {
+   "tr": "Büyülü Kedi Maskeleri ve UI",
+   "en": "Magical Cat Masks & UI Design"
+  },
+  "role": {
+   "tr": "Maske ve UI tasarımı",
+   "en": "Mask and UI design"
+  },
+  "text": {
+   "tr": [
+    "Her maske oyuncunun bölümü algılayışını değiştirir; görünmez yolları, tehditleri ya da etkileşimli öğeleri açığa çıkarır. Sistem keşfi, bulmaca çözmeyi ve stratejik platform oynanışını destekler.",
+    "Maskeler ve arayüz, 48 saatlik bir game jam sürecinde yapıldı ve sonrasında polish edilmedi."
+   ],
+   "en": [
+    "Each mask changes the player’s perception of the level, revealing invisible paths, threats, or interactable elements. This system encourages exploration, puzzle-solving, and strategic platforming.",
+    "The masks and the UI were made during a 48-hour game jam and have not been polished since."
+   ]
+  }
+ },
+ {
+  "id": "red-knight",
+  "show": true,
+  "game": "redknight",
+  "tools": "Unity",
+  "year": {
+   "tr": "2025, 2. sınıf (2/4)",
+   "en": "2025, 2nd year (2/4)"
+  },
+  "role": {
+   "tr": "Level designer",
+   "en": "Level designer"
+  },
+  "tags": [
+   "level",
+   "mechanic",
+   "light"
+  ],
+  "youtube": [
+   "e6oPXaLVyD4"
+  ],
+  "cover": "assets/works/red-knight/01.jpg",
+  "images": [
+   "assets/works/red-knight/01.jpg",
+   "assets/works/red-knight/02.jpg"
+  ],
+  "title": {
+   "tr": "The Red Knight, Işıkla Hayatta Kalma",
+   "en": "The Red Knight, Light Survival"
+  },
+  "text": {
+   "tr": [
+    "Işık temelli yön bulma mekaniği etrafında kurulmuş 3 bölümlük mikro deneyim. Her bölüm yeni ışık kaynakları ekleyerek ve mekansal kararları zorlaştırarak karmaşıklığı kontrollü biçimde artırır.",
+    "Tasarım tek bir ana mekaniği öğretip ustalığı adım adım ileri taşımaya odaklanır."
+   ],
+   "en": [
+    "The Red Knight is a 3-level micro experience built around a light-based navigation mechanic. Each level introduces a controlled increase in complexity by adding new light sources and altering spatial decision-making pressure.",
+    "The design focuses on teaching a single core mechanic and progressively pushing mastery through environmental escalation."
+   ]
+  }
+ },
+ {
+  "id": "obsidian-sword",
+  "show": true,
+  "role": {
+   "tr": "Concept artist",
+   "en": "Concept artist"
+  },
+  "tags": [
+   "concept",
+   "asset2d"
+  ],
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2026, 4. sınıf (4/4)",
+   "en": "2026, 4th year (4/4)"
+  },
+  "cover": "assets/works/obsidian-sword/01.jpg",
+  "images": [
+   "assets/works/obsidian-sword/01.jpg"
+  ],
+  "title": {
+   "tr": "Büyülü Obsidyen Kılıç",
+   "en": "Magic Obsidian Sword"
+  },
+  "text": {
+   "tr": [
+    "Alevler, koyu obsidyen namluya dolanarak ucuna kadar tırmanıyor. Kılıç içten içe kor gibi yanıyor; kabzaya yakın yerde ısı o kadar yüksek ki kızıllık beyaza dönüyor.",
+    "Oyun ikonu olarak tasarladığım kişisel bir proje. Infinite Painter ile çizdim."
+   ],
+   "en": [
+    "Flames coil around the dark obsidian blade and climb to its tip. The sword smolders from within, and near the hilt the heat is so intense that the red glow turns white.",
+    "A personal project designed as a game icon, painted in Infinite Painter."
+   ]
+  }
+ },
+ {
+  "id": "flaming-egg",
+  "show": true,
+  "role": {
+   "tr": "Concept artist",
+   "en": "Concept artist"
+  },
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2026, 4. sınıf (4/4)",
+   "en": "2026, 4th year (4/4)"
+  },
+  "tags": [
+   "concept"
+  ],
+  "cover": "assets/works/flaming-egg/01.jpg",
+  "images": [
+   "assets/works/flaming-egg/01.jpg",
+   "assets/works/flaming-egg/02.jpg"
+  ],
+  "title": {
+   "tr": "Alevli Yumurta",
+   "en": "Flaming Egg"
+  },
+  "text": {
+   "tr": [
+    "Alevler yumurtanın içinde girdap gibi dönüyor, tepesinden dışarı taşıyor. Kabuğu ince, parlak çatlaklar sarıyor; ısının en yüksek olduğu yerlerde turuncu, açık sarıya dönüyor.",
+    "Oyun ikonu olarak tasarladığım kişisel bir proje. Büyülü Obsidyen Kılıç ile aynı fikirden türedi. İkinci resimde bu yumurtadan türeyen yavru var: iki yanına kanat gibi alevler açılan, simetrik ve daha küçük bir form."
+   ],
+   "en": [
+    "Flames swirl inside the egg and spill out from its top. Thin, glowing cracks wrap the shell, and where the heat is strongest the orange turns pale yellow.",
+    "A personal project designed as a game icon. It grew out of the same idea as the Magic Obsidian Sword. The second image shows the hatchling that came from this egg: a smaller, symmetrical form with flames opening like wings on both sides."
+   ]
+  }
+ },
+ {
+  "id": "hermes-flying-rocks",
+  "show": true,
+  "game": "hermes",
+  "role": {
+   "tr": "Level designer",
+   "en": "Level designer"
+  },
+  "tools": "Unreal Engine",
+  "year": {
+   "tr": "2026, 3. sınıf (3/4)",
+   "en": "2026, 3rd year (3/4)"
+  },
+  "tags": [
+   "level",
+   "setdress"
+  ],
+  "cover": "assets/works/hermes-flying-rocks/03.jpg",
+  "images": [
+   "assets/works/hermes-flying-rocks/03.jpg",
+   "assets/works/hermes-flying-rocks/01.jpg",
+   "assets/works/hermes-flying-rocks/02.jpg",
+   "assets/works/hermes-flying-rocks/04.jpg"
+  ],
+  "video": [
+   "assets/works/hermes-flying-rocks/05.mp4"
+  ],
+  "title": {
+   "tr": "Uçan Kayalar Platform Bölümü",
+   "en": "Flying Rocks Platforming"
+  },
+  "text": {
+   "tr": [
+    "Hermes, denizin üzerinde asılı kayalar ve çimenli adacıklar arasında zıplayarak ilerler. Yol, açık platformlardan kayalık geçitlere uzanır.",
+    "Kayalar Blueprint ile hareket eder. Bazıları kendi ekseni etrafında döner, bazıları asansör gibi yükselip alçalır. Karşılıklı iki kaya ise biri yukarıdan, diğeri aşağıdan gelerek pres gibi kapanır ve geri açılır; oyuncu ezilmeden geçmek için doğru anı kollar.",
+    "Bölüm kolay başlar, ilerledikçe zorlaşır. Yol boyunca görünmez checkpoint’ler var; suya düşen karakter bu noktalarda yeniden canlanır.",
+    "Bölümde mor ışıklı alevlerle aydınlanan bir tapınak da yer alır."
+   ],
+   "en": [
+    "Hermes jumps between floating rocks and grassy islets suspended above the sea. The route leads from open platforms into rocky passages.",
+    "The rocks move through Blueprint. Some spin around their own axis, others rise and sink like elevators. Two facing rocks, one from above and one from below, close like a press and pull apart again, so the player has to time the crossing to avoid being crushed.",
+    "The level starts easy and gets harder as it goes on. Invisible checkpoints are placed along the route, and a character who falls into the water respawns there.",
+    "The level also includes a temple lit by glowing purple flames."
+   ]
+  }
+ },
+ {
+  "id": "maskbound-cinematic",
+  "show": true,
+  "role": {
+   "tr": "Art designer (2D)",
+   "en": "Art designer (2D)"
+  },
+  "game": "maskbound",
+  "tags": [
+   "camera",
+   "illus"
+  ],
+  "youtube": [
+   "0Kag0XVPhtk"
+  ],
+  "tools": "Infinite Painter, Premiere Pro, Soundtrap",
+  "year": {
+   "tr": "2025, 3. sınıf (3/4)",
+   "en": "2025, 3rd year (3/4)"
+  },
+  "cover": "assets/works/maskbound-cinematic/01.jpg",
+  "images": [
+   "assets/works/maskbound-cinematic/01.jpg",
+   "assets/works/maskbound-cinematic/02.jpg"
+  ],
+  "title": {
+   "tr": "Oyun İçi Sinematik",
+   "en": "In-Game Cinematic"
+  },
+  "text": {
+   "tr": [
+    "48 saatlik bir game jam için hazırlanan oyun giriş sinematiği. 3–4 planda oyunun hikayesini atmosferik bir tonla tanıtır. Kurgu ve ritim Premiere Pro’da, ses tasarımı Soundtrap’te yapıldı."
+   ],
+   "en": [
+    "The game’s opening cinematic, made for a 48-hour game jam. In 3–4 shots, it introduces the story with an atmospheric tone. Editing and pacing were done in Adobe Premiere Pro, while the sound design was produced using Soundtrap."
+   ]
+  }
+ },
+ {
+  "id": "ancient-ruins",
+  "show": true,
+  "year": {
+   "tr": "2025, 2. sınıf (2/4)",
+   "en": "2025, 2nd year (2/4)"
+  },
+  "role": {
+   "tr": "Level designer",
+   "en": "Level designer"
+  },
+  "tags": [
+   "level",
+   "setdress"
+  ],
+  "tools": "Unreal Engine",
+  "link": {
+   "name": "Behance",
+   "url": "https://www.behance.net/gallery/229314881/Ancient-Ruins-Level-Design"
+  },
+  "cover": "assets/works/ancient-ruins/03.jpg",
+  "video": [
+   "assets/works/ancient-ruins/tam.mp4"
+  ],
+  "images": [
+   "assets/works/ancient-ruins/03.jpg",
+   "assets/works/ancient-ruins/02.jpg"
+  ],
+  "title": {
+   "tr": "Antik Harabe: Blockout’tan Finale",
+   "en": "Ancient Ruin: Blockout to Final"
+  },
+  "reel": {
+   "src": "assets/works/ancient-ruins/kesit.mp4",
+   "chapters": [
+    [
+     0,
+     {
+      "tr": "Giriş",
+      "en": "Entrance"
+     }
+    ],
+    [
+     2.4,
+     {
+      "tr": "Sembol bulmacası",
+      "en": "Symbol puzzle"
+     }
+    ],
+    [
+     7.8,
+     {
+      "tr": "Süreli su platformları",
+      "en": "Timed water platforms"
+     }
+    ],
+    [
+     13.8,
+     {
+      "tr": "Dikenli geçit",
+      "en": "Spike passage"
+     }
+    ],
+    [
+     19.6,
+     {
+      "tr": "Kristal",
+      "en": "Crystal"
+     }
+    ],
+    [
+     23.6,
+     {
+      "tr": "Kaçış ve portal",
+      "en": "Escape and portal"
+     }
+    ]
+   ]
+  },
+  "text": {
+   "tr": [
+    "Merkez-kol (hub and spoke) yapısında bir bölüm. Oyuncu, köyünü kurtaracak kristali almak için terk edilmiş tapınağa girer. Merkez salondan son geçide ulaşmak için iki yan koldaki anahtar parçalarını bulmalıdır.",
+    "Batı kolu gözleme dayanır: sembol dizisi dışarıdaki panoda okunur, içerideki düğmelerle uygulanır. Doğu kolu zaman baskısı kurar: su üstündeki platformlarda renk sırası bir dakikada tamamlanır. Son geçitte platformlar ve dikenler birleşir; kristal alındıktan sonra aynı yol, dikenli küre tuzağıyla bir kaçışa dönüşür ve oyuncu başladığı portala döner.",
+    "2. sınıfta seviye tasarımı dersi (Game Level Design) için yaptığım eski bir prototip. Ayrıntılı mekanik eklenmedi; amaç, bölümün mekanını ve akışını görsel olarak anlatmaktı. Yerleşim eskizi, Unreal Engine’de assetlerle geliştirilen son haliyle birlikte yer alır."
+   ],
+   "en": [
+    "A hub-and-spoke level. The player enters an abandoned temple to retrieve the crystal that will save their village. To get from the central hall to the final passage, they must find the key pieces in the two side wings.",
+    "The west wing relies on observation: the symbol sequence is read on a board outside and entered with buttons inside. The east wing adds time pressure: a color sequence has to be completed across water platforms within one minute. The final passage combines platforms and spikes. Once the crystal is taken, the same route turns into an escape with a spiked ball trap, leading back to the portal where the player started.",
+    "An early prototype from my 2nd year, made for the Game Level Design course. Detailed mechanics were left out; the goal was to communicate the space and flow of the level visually. The layout sketch is shown with the final version, developed in Unreal Engine using assets."
+   ]
+  }
+ },
+ {
+  "id": "pentagram",
+  "show": true,
+  "role": {
+   "tr": "Concept artist",
+   "en": "Concept artist"
+  },
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2024, 2. sınıf (2/4)",
+   "en": "2024, 2nd year (2/4)"
+  },
+  "tags": [
+   "asset2d",
+   "illus"
+  ],
+  "cover": "assets/works/pentagram/01.jpg",
+  "images": [
+   "assets/works/pentagram/01.jpg"
+  ],
+  "title": {
+   "tr": "Kart Tasarımı: Element",
+   "en": "Card Design: Elemental"
+  },
+  "text": {
+   "tr": [
+    "Buz ve ateş içeren, sarmal rüzgarlarla çevrili mistik bir pentagram formuyla enerjik bir kart görseli tasarladım. Oyun VFX’lerinden ilham alan, 2D çizilmiş kişisel bir projedir."
+   ],
+   "en": [
+    "I designed an energetic card visual using a mystic pentagram form that contains frost and fire and is surrounded by spiral winds. It is a personal 2D piece inspired by game VFX."
+   ]
+  }
+ },
+ {
+  "id": "maskbound-cat",
+  "show": true,
+  "role": {
+   "tr": "Art designer (2D)",
+   "en": "Art designer (2D)"
+  },
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2025, 3. sınıf (3/4)",
+   "en": "2025, 3rd year (3/4)"
+  },
+  "game": "maskbound",
+  "tags": [
+   "illus"
+  ],
+  "cover": "assets/works/maskbound-cat/01.jpg",
+  "images": [
+   "assets/works/maskbound-cat/01.jpg",
+   "assets/works/maskbound-cat/04.jpg"
+  ],
+  "title": {
+   "tr": "Kedi Karakter Tasarımı",
+   "en": "Cat Design"
+  },
+  "text": {
+   "tr": [
+    "Parlayan gözlü, gri tutamlı dalgalı saçları olan siyah bir kedi. 48 saatlik game jam için hazırlanan koşu animasyon sheet’i."
+   ],
+   "en": [
+    "A black cat with glowing eyes and wavy, gray-streaked hair. A run animation sheet made for a 48-hour game jam."
+   ]
+  }
+ },
+ {
+  "id": "isometric-cafe",
+  "show": true,
+  "role": {
+   "tr": "Art designer (3D)",
+   "en": "Art designer (3D)"
+  },
+  "year": {
+   "tr": "2024, 2. sınıf (2/4)",
+   "en": "2024, 2nd year (2/4)"
+  },
+  "tags": [
+   "scene3d"
+  ],
+  "tools": "Blender",
+  "cover": "assets/works/isometric-cafe/01.jpg",
+  "images": [
+   "assets/works/isometric-cafe/01.jpg",
+   "assets/works/isometric-cafe/02.jpg",
+   "assets/works/isometric-cafe/03.jpg",
+   "assets/works/isometric-cafe/04.jpg"
+  ],
+  "title": {
+   "tr": "İzometrik Kafe",
+   "en": "Isometric Cafe Room"
+  },
+  "text": {
+   "tr": [
+    "Blender’da yaptığım ilk 3D çalışma: izometrik bir kafe odası."
+   ],
+   "en": [
+    "My first 3D work in Blender: an isometric cafe room."
+   ]
+  }
+ },
+ {
+  "id": "alprof-ice",
+  "show": true,
+  "tools": "RPG Maker MV",
+  "year": {
+   "tr": "2015, çocukluk dönemi",
+   "en": "2015, childhood project"
+  },
+  "game": "alprof",
+  "tags": [
+   "level"
+  ],
+  "role": {
+   "tr": "Oyun geliştirme, hikaye yazımı, ses",
+   "en": "Game Developer, Storywriter, Audio"
+  },
+  "cover": "assets/works/alprof-ice/01.jpg",
+  "images": [
+   "assets/works/alprof-ice/01.jpg",
+   "assets/works/alprof-ice/03.jpg",
+   "assets/works/alprof-ice/02.jpg"
+  ],
+  "title": {
+   "tr": "Buzda Kayma Bölümü",
+   "en": "Ice Sliding Level Design"
+  },
+  "text": {
+   "tr": [
+    "AlpRof’un buzda kayma bulmacası. Buz karolar oyuncuyu tek yönde, düz bir çizgide kaydırır; pembe karolar yön değiştirmeyi sağlar.",
+    "Yeşil kayalar yolu kapatır ya da yön değiştirmeye yarar. Çıkışı kapatan geçit butonla açılır, bu yüzden oyuncu hamle sırasını önceden planlar. Bölüm şablonu ve oyun içi hali birlikte yer alır."
+   ],
+   "en": [
+    "An ice-sliding puzzle from AlpRof. Ice tiles force the player to slide in a straight line in one direction, while pink tiles let them change direction.",
+    "Green rocks either block the path or help the player turn. The gate in the way is opened by a button, so the order of moves has to be planned. The level template is shown with the in-game version."
+   ]
+  }
+ },
+ {
+  "id": "aura-potion",
+  "show": true,
+  "role": {
+   "tr": "Concept art designer",
+   "en": "Concept art designer"
+  },
+  "tools": "Infinite Painter",
+  "year": {
+   "tr": "2025, 2. sınıf (2/4)",
+   "en": "2025, 2nd year (2/4)"
+  },
+  "tags": [
+   "asset2d"
+  ],
+  "cover": "assets/works/aura-potion/01.jpg",
+  "images": [
+   "assets/works/aura-potion/01.jpg"
+  ],
+  "title": {
+   "tr": "Kart Tasarımı: Aura İksiri",
+   "en": "Card Design: Aura Potion"
+  },
+  "text": {
+   "tr": [
+    "Işık huzmelerinin altında, koyu kırmızı bir sahnede parlayan iksir şişesi. Sinematik ışıkla sunulan 2D oyun asseti. Kişisel bir çalışmadır."
+   ],
+   "en": [
+    "A potion bottle glowing in a deep red scene under shafts of light. A 2D game asset presented with cinematic lighting. This is a personal work."
+   ]
+  }
+ },
+ {
+  "id": "emerald-temple",
+  "show": true,
+  "role": {
+   "tr": "Art designer (3D)",
+   "en": "Art designer (3D)"
+  },
+  "year": {
+   "tr": "2024, 2. sınıf (2/4)",
+   "en": "2024, 2nd year (2/4)"
+  },
+  "tags": [
+   "scene3d",
+   "light"
+  ],
+  "tools": "Blender, Photoshop",
+  "cover": "assets/works/emerald-temple/01.jpg",
+  "images": [
+   "assets/works/emerald-temple/01.jpg"
+  ],
+  "title": {
+   "tr": "Zümrüt Tapınağı",
+   "en": "Emerald Temple"
+  },
+  "text": {
+   "tr": [
+    "Blender’da yapılmış 3D sahne. Kayalık çevre ve parlayan zümrüt var; son ışık düzenlemeleri Photoshop’ta yapıldı. Kişisel bir projedir."
+   ],
+   "en": [
+    "3D environment made in Blender. The scene features rocky surroundings and a glowing emerald, with final lighting adjustments done in Photoshop. This is a personal project."
+   ]
+  }
+ }
+];
