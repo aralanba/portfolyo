@@ -1187,7 +1187,7 @@ const WORKS = [
   ],
   "cover": "assets/works/hallowed-ghost-chase/01.jpg",
   "images": [
-   "assets/works/hallowed-ghost-chase/04.jpg",
+   "assets/works/hallowed-ghost-chase/06.jpg",
    "assets/works/hallowed-ghost-chase/01.jpg",
    "assets/works/hallowed-ghost-chase/02.jpg",
    "assets/works/hallowed-ghost-chase/05.jpg"
