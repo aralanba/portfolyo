@@ -3,7 +3,14 @@
 const Q = new URLSearchParams(location.search);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const ok = l => l === 'tr' || l === 'en';
-const lang = [Q.get('lang'), store.get('lang'), (navigator.language || '').startsWith('tr') ? 'tr' : 'en'].find(ok);
+// Yayın kopyasında (yayinla.mjs) her sayfa ve dil ayrı, hazır bir dosyadır; dili ve işi body üzerindeki data- alanları söyler.
+const B = document.body.dataset, fixed = B.lang, workId = B.id || Q.get('id');
+const lang = [fixed, Q.get('lang'), store.get('lang'), (navigator.language || '').startsWith('tr') ? 'tr' : 'en'].find(ok);
+const file = (p, id, l = lang) => (p === 'is.html' ? id : p.replace('.html', '')) + (l === 'en' ? '-en' : '') + '.html';
+if (fixed) {
+  const o = Q.get('lang') || (B.root && !/bot|crawl|spider/i.test(navigator.userAgent) && (store.get('lang') || ((navigator.language || '').startsWith('tr') ? 'tr' : 'en')));
+  if (ok(o) && o !== fixed) { Q.delete('lang'); store.set('lang', o); location.replace(file(B.page === 'work' ? 'is.html' : B.file, workId, o) + (Q.size ? '?' + Q : '') + location.hash); }
+}
 store.set('lang', lang); document.documentElement.lang = lang;
 
 const T = {
@@ -17,12 +24,12 @@ const T = {
   order: ['Sıralama', 'Sort by'], byDate: ['Yeniden eskiye', 'Newest first'], byBest: ['Öne çıkanlar önce', 'Highlights first'], allOf: n => { const s = n[0].toLocaleLowerCase(lang) + n.slice(1); return [`Tüm ${s}`, `All ${s}`]; }, allGames: ['Bütün oyunlar', 'All games'], game: ['Oyun', 'Game'], area: ['Alan', 'Area'], sub: ['Alt kategori', 'Subcategory'], none: ['Bu seçimde iş yok.', 'No work matches this selection.'], clear: ['Seçimi temizle', 'Clear selection'],
   role: ['Rolüm', 'My role'], tools: ['Araçlar', 'Tools'], year: ['Yıl', 'Year'], areas: ['Alanlar', 'Areas'], credit: ['Katkılar', 'Credits'], link: ['Bağlantı', 'Link'], toAdd: ['Eklenecek', 'To be added'], noText: ['Proje açıklaması eklenecek', 'Project description to be added'],
   img: ['Görsel gelecek', 'Image to come'], vid: ['Video gelecek', 'Video to come'], photo: ['Fotoğraf gelecek', 'Photo to come'], watch: ['Videoyu oynat (YouTube)', 'Play video (YouTube)'], onYt: ['YouTube’da aç', 'Open on YouTube'], tryIt: ['Etkileşimli sürüm', 'Interactive version'], reel: ['Kısa tanıtım', 'Quick tour'], chapters: ['Bölümler', 'Chapters'], whole: ['Tüm sahneleri tek videoda izle', 'Watch all scenes in one video'], fullv: ['Tam videoyu izle', 'Watch the full video'], sped: ['hızlandırılmış oynanış', 'sped-up gameplay'], news: ['UNESCO duyurusu', 'UNESCO announcement'], loops: ['Tıklamadan izle', 'Watch without clicking'], stop: ['Döngüleri durdur', 'Pause the loops'], start: ['Döngüleri oynat', 'Play the loops'],
-  prev: ['Önceki', 'Previous'], next: ['Sonraki', 'Next'], missing: ['Bu iş bulunamadı.', 'Project not found.'], skills: ['Neler yapıyorum', 'What I do'], award: ['Ödül', 'Award'], awardTodo: ['Hackathon ödülü: doğru adı eklenecek', 'Hackathon award: exact name to be added'], cv: ['CV indir', 'Download CV']
+  prev: ['Önceki', 'Previous'], next: ['Sonraki', 'Next'], missing: ['Bu iş bulunamadı.', 'Project not found.'], skills: ['Neler yapıyorum', 'What I do'], toolkit: ['Kullandığım araçlar', 'Tools I use'], award: ['Ödül', 'Award'], awardTodo: ['Hackathon ödülü: doğru adı eklenecek', 'Hackathon award: exact name to be added'], cv: ['CV indir', 'Download CV']
 };
 const t = (k, n) => { const v = typeof T[k] === 'function' ? T[k](n) : T[k]; return v[lang === 'tr' ? 0 : 1]; };
 const L = o => o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.tr || o.en || '');
 const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const url = (p, o = {}, h = '') => { const q = new URLSearchParams(Object.entries(o).filter(x => x[1])); q.set('lang', lang); return e(p + '?' + q + h); };
+const url = (p, o = {}, h = '') => { if (fixed) { const { id, ...r } = o, q = new URLSearchParams(Object.entries(r).filter(x => x[1])); return e(file(p, id) + (q.size ? '?' + q : '') + h); } const q = new URLSearchParams(Object.entries(o).filter(x => x[1])); q.set('lang', lang); return e(p + '?' + q + h); };
 const ext = (u, label, c = '') => `<a class="${c}" href="${e(u)}" target="_blank" rel="noopener" aria-label="${e(label)} (${t('newTab')})">${e(label)}</a>`;
 const todo = k => SITE.draft ? `<span class="todo">${t(k)}</span>` : '';
 
@@ -89,18 +96,18 @@ ${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light">
 <section class="band"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h2>${t('about')}</h2>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}<p><a class="btn alt" href="${url('hakkimda.html')}">${t('moreAbout')}</a></p></div></div></section>`;
   },
   works() {
-    return `<section class="band top dk"><div class="in"><h1>${t('works')}</h1><div class="filters" id="filters"></div><div class="grid" id="list" aria-live="polite"></div></div></section>`;
+    return `<section class="band top dk"><div class="in"><h1>${t('works')}</h1><div class="filters" id="filters"></div><div class="grid" id="list" aria-live="polite">${cards(filter({}), {})}</div></div></section>`;
   },
   work() {
-    const part = on.find(x => x.id === Q.get('id') && isPart(x));
+    const part = on.find(x => x.id === workId && isPart(x));
     if (part) { location.replace('is.html?id=' + part.parent + '&lang=' + lang + '#' + part.id); return ''; }
-    const w = shown.find(x => x.id === Q.get('id'));
+    const w = shown.find(x => x.id === workId);
     if (!w) return `<section class="band top"><div class="in"><h1>${t('missing')}</h1><p><a class="more" href="${url('isler.html')}">${t('allWorks')}</a></p></div></section>`;
     const f = { c: Q.get('c'), s: Q.get('s'), g: Q.get('g'), o: Q.get('o') }, list = filter(f), i = list.indexOf(w), near = d => list.length > 1 && i >= 0 ? list[(i + d + list.length) % list.length] : null;
     const text = L(w.text), demo = UI_DEMOS.find(d => d.id === w.demo), g = w.game && GAMES[w.game];
     const row = (k, v) => v ? `<div><dt>${t(k)}</dt><dd>${v}</dd></div>` : SITE.draft ? `<div><dt>${t(k)}</dt><dd>${todo('toAdd')}</dd></div>` : '';
     const media = w => {
-      const imgs = w.images && w.images.length ? w.images.map((s, n) => `<a class="shot" href="${e(s)}" target="_blank" rel="noopener">${pic(s, `${full(w)} (${n + 1}/${w.images.length})`, tone(w))}</a>`) : SITE.draft && w.slots ? Array.from({ length: Math.min(w.slots, 4) }, (_, n) => pic('', '', tone(w), `${t('img')} (${n + 1}/${w.slots})`)) : [];
+      const imgs = w.images && w.images.length ? w.images.map((s, n) => `<a class="shot" href="${e(s)}" target="_blank" rel="noopener">${pic(s, `${[full(w), ...subNames(w).slice(0, 2), w.tools].filter(Boolean).join(', ')} (${n + 1}/${w.images.length})`, tone(w))}</a>`) : SITE.draft && w.slots ? Array.from({ length: Math.min(w.slots, 4) }, (_, n) => pic('', '', tone(w), `${t('img')} (${n + 1}/${w.slots})`)) : [];
       const local = [].concat(w.video || []);
       const vids = (w.youtube || []).map(y => `<div class="vid"><div class="pic"><button type="button" class="play" data-yt="${e(y)}"><span>${t('watch')}</span></button></div>${ext('https://www.youtube.com/watch?v=' + y, t('onYt'), 'more')}</div>`).join('')
         + (local.length ? local.map(v => `<div class="vid pic"><video src="${e(v)}" poster="${e(v.replace(/\.\w+$/, '-kare.jpg'))}" controls playsinline preload="none" aria-label="${e(full(w))}"></video></div>`).join('') : SITE.draft ? `<div class="vid">${pic('', '', tone(w), t('vid'))}</div>`.repeat(+w.needsVideo || 0) : '');
@@ -108,12 +115,13 @@ ${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light">
     };
     const section = p => `<section class="part" id="${e(p.id)}"><h2>${e(L(p.title))}</h2><div class="body">${(L(p.text) || []).map(x => `<p>${e(x)}</p>`).join('') || `<p>${todo('noText')}</p>`}${[['tools', p.tools], ['credit', L(p.credit)]].filter(x => x[1]).map(([k, v]) => `<p class="meta">${t(k)}: ${e(v)}</p>`).join('')}</div>${media(p)}</section>`;
     return `<article class="band top"><div class="in"><a class="back" href="${url('isler.html', f)}">← ${t('works')}</a><h1>${e(L(w.title))}</h1>${prize(w)}<div class="work"><div class="body">${text ? text.map(p => `<p>${e(p)}</p>`).join('') : `<p>${todo('noText')}</p>`}</div>
-<dl>${g ? row('game', g.url ? ext(g.url, g.name) : e(g.name)) : ''}${row('role', e(L(w.role)))}${row('tools', e(w.tools || ''))}${row('year', e((w.year && w.year.tr ? L(w.year) : w.year) || ''))}<div><dt>${t('areas')}</dt><dd>${w.tags.map(x => `<a href="${url('isler.html', { c: groupOf(x).id, s: x })}">${e(L(groupOf(x).subs[x]))}</a>`).join(', ')}</dd></div>${w.credit ? row('credit', e(L(w.credit))) : ''}${w.link || (w.award && w.award.url) ? row('link', [].concat(w.link || [], w.award && w.award.url ? { url: w.award.url, name: t('news') } : []).map(l => ext(l.url, l.name)).join(', ')) : ''}</dl></div>
+<dl>${g ? row('game', (g.url ? ext(g.url, g.name) : e(g.name)) + (L(g.line) ? `<small>${e(L(g.line))}</small>` : '')) : ''}${row('role', e(L(w.role)))}${row('tools', e(w.tools || ''))}${row('year', e((w.year && w.year.tr ? L(w.year) : w.year) || ''))}<div><dt>${t('areas')}</dt><dd>${w.tags.map(x => `<a href="${url('isler.html', { c: groupOf(x).id, s: x })}">${e(L(groupOf(x).subs[x]))}</a>`).join(', ')}</dd></div>${w.credit ? row('credit', e(L(w.credit))) : ''}${w.link || (w.award && w.award.url) ? row('link', [].concat(w.link || [], w.award && w.award.url ? { url: w.award.url, name: t('news') } : []).map(l => ext(l.url, l.name)).join(', ')) : ''}</dl></div>
 ${duo(w)}${w.duo ? `<button type="button" class="more" data-loops>${t('stop')}</button>` : ''}${reel(w)}${demo ? `<h2 class="sub">${t('tryIt')}</h2><div class="stage" style="display:block;margin-bottom:12px">${frame(demo)}</div><p style="margin-bottom:40px">${demo.sample ? todo('sample') : ''}</p>` : ''}${loops(w)}${clips(w)}${w.clips && w.youtube ? `<details class="whole"><summary>${t('fullv')}</summary>${media({ ...w, images: [], slots: 0 })}</details>` : w.clips && w.video ? `<details class="whole"><summary>${t('whole')}</summary>${media(w)}</details>` : w.reel && w.video ? `<details class="whole"><summary>${t('fullv')}</summary>${media({ ...w, images: [], slots: 0 })}</details>${media({ ...w, video: 0, youtube: 0, needsVideo: 0 })}` : media(w)}${parts(w).map(section).join('')}
 <div class="step">${near(-1) ? `<a class="more" href="${url('is.html', { id: near(-1).id, ...f })}">${t('prev')}: ${e(L(near(-1).title))}</a><a class="more" style="text-align:right" href="${url('is.html', { id: near(1).id, ...f })}">${t('next')}: ${e(L(near(1).title))}</a>` : ''}</div></div></article>`;
   },
   about() {
     return `<section class="band top"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h1>${t('about')}</h1>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}${SITE.cv ? `<p><a class="btn" href="${e(SITE.cv)}" download>${t('cv')}</a></p>` : ''}</div></div></section>
+<section class="band dark2"><div class="in"><div class="head"><h2>${t('toolkit')}</h2></div><div class="skills">${SITE.tools.map(g => `<div><h3>${e(L(g.name))}</h3><ul>${g.list.map(n => `<li>${e(n)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section class="band light"><div class="in"><div class="head"><h2>${t('skills')}</h2></div><div class="skills">${GROUPS.map(g => `<div><h3>${e(L(g.name))}</h3><ul>${Object.values(g.subs).map(n => `<li>${e(L(n))}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
   },
   pick() { // yalnızca Alp için, yayına girmez
@@ -126,21 +134,28 @@ function yearText(w) { return typeof w.year === 'string' ? w.year : (w.year && w
 function yearOf(w) { return (yearText(w).match(/\d{4}/) || [''])[0]; }
 function when(w) { return +yearOf(w) * 10 + +(yearText(w).match(/(\d)\/4/) || [0, 5])[1]; }
 function filter(f) { const r = pick(f); return f.o === 'best' ? r : [...r].sort((x, y) => when(y) - when(x)); }
+function cards(r, st) { return r.map((w, i) => (!st.o && (!i || yearOf(w) !== yearOf(r[i - 1])) ? `<h2 class="yr">${yearOf(w) || '–'}</h2>` : '') + card(w, st)).join(''); }
 function pick({ c, s, g }) {
   const G = GROUPS.find(x => x.id === c);
   return shown.filter(w => (!G || inGroup(w, G)) && (!s || w.tags.includes(s)) && (!g || w.game === g));
 }
-document.body.insertAdjacentHTML('beforeend', top() + `<main id="main" tabindex="-1" style="outline:0">${pages[page]()}</main>` + bottom());
-
 const names = { home: L(SITE.role), works: t('works'), about: t('about'), pick: 'Seçim' };
-const cur = page === 'work' && shown.find(w => w.id === Q.get('id'));
+const cur = page === 'work' && shown.find(w => w.id === workId);
 document.title = (cur ? full(cur) : names[page] || t('missing')) + ' | ' + SITE.name;
-document.querySelector('meta[name=description]').content = cur && L(cur.text) ? L(cur.text)[0] : L(SITE.intro);
+document.querySelector('meta[name=description]').content = cur && L(cur.text) ? [L(cur.role), cur.tools].filter(Boolean).join(', ') + '. ' + L(cur.text)[0] : `${SITE.name}, ${L(SITE.role)}. ${L(SITE.intro)}`;
+
+// Hazır sayfada içerik zaten HTML'de durur; yalnızca filtreyle gelinen iş sayfası yeniden kurulur (önceki/sonraki değişir).
+const ready = document.getElementById('hazir');
+if (!ready || (page === 'work' && ['c', 's', 'g', 'o'].some(k => Q.get(k)))) {
+  const html = top() + `<main id="main" tabindex="-1" style="outline:0">${pages[page]()}</main>` + bottom();
+  if (ready) ready.innerHTML = html; else document.body.insertAdjacentHTML('beforeend', html);
+}
 
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
   if (b.dataset.lang === lang) return;
   store.set('lang', b.dataset.lang);
-  const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); u.hash = '';
+  const u = new URL(location.href); u.hash = '';
+  if (fixed) { u.pathname = u.pathname.replace(/[^/]*$/, '') + file(page === 'work' ? 'is.html' : B.file, workId, b.dataset.lang); u.searchParams.delete('lang'); } else u.searchParams.set('lang', b.dataset.lang);
   try { sessionStorage.setItem('y', scrollY); } catch {}
   location.replace(u);
 });
@@ -178,7 +193,7 @@ if (page === 'works') {
     bar.innerHTML = `<div class="frow main" role="group" aria-label="${t('area')}">${b('c', '', t('all'))}${GROUPS.map(g => b('c', g.id, L(g.name))).join('')}</div>`
       + (G ? `<div class="frow subs" role="group" aria-label="${t('sub')}">${b('s', '', t('allOf', L(G.name)))}${Object.entries(G.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => b('s', k, L(n), c)).join('')}</div>` : '')
       + `<div class="frow"><select id="fg" aria-label="${t('game')}"><option value="">${t('allGames')}</option>${Object.entries(GAMES).filter(([k]) => shown.some(w => w.game === k)).map(([k, g]) => `<option value="${k}"${st.g === k ? ' selected' : ''}>${e(g.name)}</option>`).join('')}</select><select id="fo" aria-label="${t('order')}"><option value="">${t('byDate')}</option><option value="best"${st.o ? ' selected' : ''}>${t('byBest')}</option></select><span class="count">${t('gameWorks', r.length)}</span></div>`;
-    list.innerHTML = r.map((w, i) => (!st.o && (!i || yearOf(w) !== yearOf(r[i - 1])) ? `<h2 class="yr">${yearOf(w) || '–'}</h2>` : '') + card(w, st)).join('') || `<div><p>${t('none')}</p><p style="margin-top:16px"><button type="button" class="btn" data-k="reset">${t('clear')}</button></p></div>`;
+    list.innerHTML = cards(r, st) || `<div><p>${t('none')}</p><p style="margin-top:16px"><button type="button" class="btn" data-k="reset">${t('clear')}</button></p></div>`;
     if (focus) document.getElementById(focus)?.focus();
     const u = new URL(location.href); for (const k in st) st[k] ? u.searchParams.set(k, st[k]) : u.searchParams.delete(k);
     history.replaceState(null, '', u);

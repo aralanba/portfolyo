@@ -2,8 +2,8 @@ const SITE = {
  "draft": false,
  "name": "Alp Hasan Seçil",
  "role": {
-  "tr": "Teknik Tasarımcı",
-  "en": "Technical Designer"
+  "tr": "Teknik Tasarımcı ve Teknik Artist",
+  "en": "Technical Designer and Technical Artist"
  },
  "intro": {
   "tr": "Oyun sahnelerinde ışık, VFX, kamera ve mekan üzerine çalışıyorum. Konsept, illüstrasyon ve UI ise 2D tarafındaki uzmanlığım.",
@@ -11,12 +11,14 @@ const SITE = {
  },
  "about": {
   "tr": [
-   "Merhaba, ben Alp. Dijital Oyun Tasarımı 4. (son) sınıf öğrencisiyim, teknik tasarımcıyım.",
-   "Unreal ağırlıklı çalışıyorum; kodlama ve Unity bilgim de var. Bir sahnenin ışığından VFX’ine, kamera hareketinden optimizasyonuna kadar oyun içinde görünen şeyle ilgileniyorum."
+   "Merhaba, ben Alp Hasan Seçil. Dijital Oyun Tasarımı 4. (son) sınıf öğrencisiyim; teknik tasarımcı ve teknik artistim.",
+   "Unreal Engine ağırlıklı çalışıyorum: Niagara ile VFX, Level Sequence ile oyun içi sinematik, ışıklandırma ve bölüm tasarımı. Kodlama ve Unity bilgim de var. 2D tarafında konsept, illüstrasyon ve oyun arayüzü (UI) tasarlıyorum.",
+   "Bir sahnenin ışığından VFX’ine, kamera hareketinden optimizasyonuna kadar oyun içinde görünen şeyle ilgileniyorum."
   ],
   "en": [
-   "Hello, I’m Alp. I’m a fourth-year (final year) Digital Game Design student and a technical designer.",
-   "I mainly work in Unreal, and I also know coding and Unity. From a scene’s lighting to its VFX, from camera movement to optimization, I care about what shows up in the game."
+   "Hello, I’m Alp Hasan Seçil. I’m a fourth-year (final year) Digital Game Design student, technical designer and technical artist.",
+   "I mainly work in Unreal Engine: VFX with Niagara, in-game cinematics with Level Sequence, lighting and level design. I also know coding and Unity. On the 2D side, I do concept art, illustration and game UI design.",
+   "From a scene’s lighting to its VFX, from camera movement to optimization, I care about what shows up in the game."
   ]
  },
  "email": "alphsecil@gmail.com",
@@ -45,6 +47,55 @@ const SITE = {
    "en": "Hermes: a path lit by torches"
   }
  },
+ "tools": [
+  {
+   "name": {
+    "tr": "Oyun motorları",
+    "en": "Game engines"
+   },
+   "list": [
+    "Unreal Engine 5",
+    "Unity",
+    "RPG Maker MV"
+   ]
+  },
+  {
+   "name": {
+    "tr": "Unreal Engine içinde",
+    "en": "Inside Unreal Engine"
+   },
+   "list": [
+    "Niagara (VFX)",
+    "Blueprint",
+    "Level Sequence"
+   ]
+  },
+  {
+   "name": {
+    "tr": "3D",
+    "en": "3D"
+   },
+   "list": [
+    "Blender",
+    "Substance Painter",
+    "Nomad Sculpt",
+    "3ds Max"
+   ]
+  },
+  {
+   "name": {
+    "tr": "2D, UI ve video",
+    "en": "2D, UI and video"
+   },
+   "list": [
+    "Figma",
+    "Adobe Photoshop",
+    "Infinite Painter",
+    "Procreate",
+    "Adobe Premiere Pro"
+   ]
+  }
+ ],
  "cv": "",
  "portrait": "",
  "award": {
@@ -260,7 +311,7 @@ const WORKS = [
    "illus",
    "asset2d"
   ],
-  "tools": "Photoshop, Infinite Painter",
+  "tools": "Adobe Photoshop, Infinite Painter",
   "year": {
    "tr": "2026, 4. sınıf (4/4)",
    "en": "2026, 4th year (4/4)"
@@ -406,7 +457,7 @@ const WORKS = [
    "vfx",
    "mechanic"
   ],
-  "tools": "Unreal Engine, Niagara System",
+  "tools": "Unreal Engine, Niagara",
   "year": {
    "tr": "2026, 3. sınıf (3/4)",
    "en": "2026, 3rd year (3/4)"
@@ -576,7 +627,7 @@ const WORKS = [
    "char3d"
   ],
   "pack": 2,
-  "tools": "Nomad Sculpt, Photoshop",
+  "tools": "Nomad Sculpt, Adobe Photoshop",
   "year": {
    "tr": "2026, 4. sınıf (4/4)",
    "en": "2026, 4th year (4/4)"
@@ -886,7 +937,7 @@ const WORKS = [
   "tags": [
    "vfx"
   ],
-  "tools": "Unreal Niagara",
+  "tools": "Unreal Engine, Niagara",
   "cover": "assets/works/hermes-casting-circle/02-kare.jpg",
   "clips": [
    {
@@ -1199,7 +1250,7 @@ const WORKS = [
    "vfx",
    "camera"
   ],
-  "tools": "Premiere Pro",
+  "tools": "Adobe Premiere Pro",
   "video": [
    "assets/works/hallowed-jumpscare/01.mp4"
   ],
@@ -1253,7 +1304,7 @@ const WORKS = [
    "illus"
   ],
   "pack": 3,
-  "tools": "Infinite Painter, Photoshop, Unity",
+  "tools": "Infinite Painter, Adobe Photoshop, Unity",
   "year": {
    "tr": "2026, 4. sınıf (4/4)",
    "en": "2026, 4th year (4/4)"
@@ -1561,7 +1612,7 @@ const WORKS = [
   "youtube": [
    "0Kag0XVPhtk"
   ],
-  "tools": "Infinite Painter, Premiere Pro, Soundtrap",
+  "tools": "Infinite Painter, Adobe Premiere Pro, Soundtrap",
   "year": {
    "tr": "2025, 3. sınıf (3/4)",
    "en": "2025, 3rd year (3/4)"
@@ -1862,7 +1913,7 @@ const WORKS = [
    "scene3d",
    "light"
   ],
-  "tools": "Blender, Photoshop",
+  "tools": "Blender, Adobe Photoshop",
   "cover": "assets/works/emerald-temple/01.jpg",
   "images": [
    "assets/works/emerald-temple/01.jpg"
