@@ -1,6 +1,7 @@
 const SITE = {
  "draft": false,
  "name": "Alp Hasan Seçil",
+ "tab": "Alp’s Portfolio",
  "role": {
   "tr": "Teknik Tasarımcı ve Teknik Artist",
   "en": "Technical Designer and Technical Artist"

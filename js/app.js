@@ -147,7 +147,7 @@ function pick({ c, s, g }) {
 }
 const names = { home: L(SITE.role), works: t('works'), about: t('about'), pick: 'Seçim' };
 const cur = page === 'work' && shown.find(w => w.id === workId);
-document.title = (cur ? full(cur) : names[page] || t('missing')) + ' | ' + SITE.name;
+document.title = page === 'home' ? SITE.tab : (cur ? full(cur) : names[page] || t('missing')) + ' | ' + SITE.name;
 document.querySelector('meta[name=description]').content = cur && L(cur.text) ? [L(cur.role), cur.tools].filter(Boolean).join(', ') + '. ' + L(cur.text)[0] : `${SITE.name}, ${L(SITE.role)}. ${L(SITE.intro)}`;
 
 // Hazır sayfada içerik zaten HTML'de durur; yalnızca filtreyle gelinen iş sayfası yeniden kurulur (önceki/sonraki değişir).
