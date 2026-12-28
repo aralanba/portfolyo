@@ -61,7 +61,13 @@ const page = document.body.dataset.page;
 const top = () => `<a class="skip" href="#main">${t('skip')}</a><header><div class="in"><a class="logo" href="${url('index.html')}" aria-label="${e(SITE.name)}">AHS</a>
 <nav aria-label="${t('menu')}">${[['isler.html', 'works', ['works', 'work']], ['index.html', 'UI', [], '#ui'], ['hakkimda.html', 'about', ['about']], ['', 'contact', [], '#contact']].map(([p, k, on, h = '']) => `<a href="${p ? url(p, {}, h) : h}"${on.includes(page) ? ' aria-current="page"' : ''}>${k === 'UI' ? 'UI' : t(k)}</a>`).join('')}</nav>
 <div class="lang" role="group" aria-label="${t('language')}">${['tr', 'en'].map(l => `<button type="button" data-lang="${l}" lang="${l}" aria-label="${l === 'tr' ? 'Türkçe' : 'English'}" aria-pressed="${l === lang}">${l === 'tr' ? 'TR' : 'ENG'}</button>`).join('')}</div></div></header>`;
-const bottom = () => `<section class="band coral end" id="contact"><div class="in"><div><h2>${t('talk')}</h2><a class="mail" href="mailto:${e(SITE.email)}">${e(SITE.email)}</a></div><div class="soc">${SITE.links.map(l => ext(l.url, l.name)).join('')}</div></div></section><footer><div class="in">${e(SITE.name)}, ${new Date().getFullYear()}</div></footer>`;
+const ikon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const SOC = {
+  LinkedIn: ikon('<path d="M5.5 10v9M10.5 19v-9M10.5 14c0-5 8-5.500 8 0v5"/><circle cx="5.500" cy="5.500" r="1" fill="currentColor"/>'),
+  'itch.io': ikon('<path d="M7 7h10a5 5 0 0 1 4.900 4l.8 4.500a2.500 2.500 0 0 1-4.400 2L16 15H8l-2.300 2.500a2.500 2.500 0 0 1-4.400-2l.8-4.500A5 5 0 0 1 7 7ZM8 9.500v3M6.500 11h3"/><circle cx="16" cy="11" r="1" fill="currentColor"/>'),
+  Instagram: ikon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6" fill="currentColor"/>')
+};
+const bottom = () => `<section class="band coral end" id="contact"><div class="in"><div><h2>${t('talk')}</h2><a class="mail" href="mailto:${e(SITE.email)}">${e(SITE.email)}</a></div><div class="soc">${SITE.links.map(l => `<a href="${e(l.url)}" target="_blank" rel="me noopener" aria-label="${e(l.name)} (${t('newTab')})">${SOC[l.name] || ''}<span>${e(l.name)}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`).join('')}</div></div></section><footer><div class="in">${e(SITE.name)}, ${new Date().getFullYear()}</div></footer>`;
 
 /* Ödül satırı ve görsel + dikey video ikilisi */
 const FLAG = { tr: '<svg class="flag" viewBox="0 0 1200 800" role="img" aria-label="' + (lang === 'tr' ? 'Türkiye' : 'Türkiye') + '"><path fill="#e30a17" d="M0 0h1200v800H0z"/><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#e30a17"/><path fill="#fff" d="M583.334 400l180.901 58.778-111.804-153.884v190.212l111.804-153.884z"/></svg>' };

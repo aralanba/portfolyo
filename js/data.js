@@ -24,20 +24,16 @@ const SITE = {
  "email": "alphsecil@gmail.com",
  "links": [
   {
-   "name": "Instagram",
-   "url": "https://www.instagram.com/alpdolin/"
-  },
-  {
    "name": "LinkedIn",
-   "url": "https://www.linkedin.com/in/alp-h-se%C3%A7il-44479a340/"
+   "url": "https://www.linkedin.com/in/alp-hasan-se%C3%A7il-44479a340/"
   },
   {
    "name": "itch.io",
    "url": "https://aralanba.itch.io/"
   },
   {
-   "name": "Behance",
-   "url": "https://www.behance.net/alpsecil"
+   "name": "Instagram",
+   "url": "https://www.instagram.com/alpdolin/"
   }
  ],
  "hero": {
@@ -1651,10 +1647,6 @@ const WORKS = [
    "setdress"
   ],
   "tools": "Unreal Engine",
-  "link": {
-   "name": "Behance",
-   "url": "https://www.behance.net/gallery/229314881/Ancient-Ruins-Level-Design"
-  },
   "cover": "assets/works/ancient-ruins/03.jpg",
   "video": [
    "assets/works/ancient-ruins/tam.mp4"
