@@ -94,7 +94,7 @@ const SITE = {
   }
  ],
  "cv": "",
- "portrait": "",
+ "portrait": "assets/alp.jpg",
  "award": {
   "work": "rootdocia",
   "name": {
