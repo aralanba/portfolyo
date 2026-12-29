@@ -579,11 +579,11 @@ document.querySelectorAll('.kedi').forEach(s => {
   if (efekt === '0') return; // hassas modda koşmaz, yalnızca gizli sürpriz çalışır
   const kk = s.firstElementChild, HIZ = 560; let mesgul = false, geldi = false;
   if (!efektsiz) s.classList.add('bekle');
-  const kos = (a, b, ters) => { kk.style.setProperty('--yon', ters ? -1 : 1); s.classList.add('kosu'); return s.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], { duration: Math.abs(b - a) / HIZ * 1000, fill: 'forwards' }); };
+  const kos = (a, b, ters, gecis = 'linear') => { kk.style.setProperty('--yon', ters ? -1 : 1); s.classList.add('kosu'); return s.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], { duration: Math.abs(b - a) / HIZ * (gecis === 'linear' ? 1000 : 1250), fill: 'forwards', easing: gecis }); };
   const tur = async gelis => {
     if (mesgul) return; mesgul = true;
-    const r = s.getBoundingClientRect(), uz = Math.max(innerWidth - r.left + 30, r.width);
-    try { let k; if (!gelis) { k = kos(0, uz); await k.finished; } const d = kos(uz, 0, true); s.classList.remove('bekle'); await d.finished; k?.cancel(); d.cancel(); } catch {}
+    const r = s.getBoundingClientRect(), yer = (document.documentElement.clientWidth - r.right) * .75, kisa = !gelis && yer > r.width, uz = kisa ? yer : Math.max(innerWidth - r.left + 30, r.width); // kısa tur: sayfanın sonuna varmadan döner; yer yoksa (telefon) ekrandan çıkıp gelir
+    try { let k; if (!gelis) { k = kos(0, uz, false, kisa ? 'cubic-bezier(.4,.3,.5,1)' : undefined); await k.finished; } const d = kos(uz, 0, true, kisa ? 'cubic-bezier(.5,0,.6,.7)' : undefined); s.classList.remove('bekle'); await d.finished; k?.cancel(); d.cancel(); } catch {}
     s.classList.remove('bekle', 'kosu'); kk.style.setProperty('--yon', 1); mesgul = false;
   };
   const kalp = (sol, ust) => { const h = document.createElement('span'); h.className = 'kalp'; h.innerHTML = '<svg viewBox="0 0 24 22" width="100%"><path d="M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14Z"/></svg>'; h.style.left = sol; h.style.top = ust; s.append(h); void h.offsetWidth; h.classList.add('gor'); setTimeout(() => h.remove(), 1900); };
@@ -612,7 +612,7 @@ document.querySelectorAll('.kedi').forEach(s => {
     const bekle = ms => new Promise(r => setTimeout(r, ms)), ses = Promise.resolve(SES.cal('kedi')).then(() => bekle(80)).catch(() => {}); // aynı sekmede açılıyorsa miyav bitsin, yoksa sayfa değişince kesilir
     Promise.all([bekle(900), a.target ? 0 : Promise.race([ses, bekle(2400)])]).then(() => { s.classList.remove('mutlu'); mesgul = sevinc = false; gec = true; a.click(); gec = false; });
   }, true);
-  if (!efektsiz) s.addEventListener('click', () => { if (mesgul) return; SES.cal('kedi'); Math.random() < .5 ? tur() : surtun(); });
+  if (!efektsiz) s.addEventListener('click', () => { if (mesgul) return; SES.cal('kedi'); Math.random() < .7 ? surtun() : tur(); });
 });
 document.querySelectorAll('.sus:not(.kedi)').forEach(s => {
   if (efektsiz) return;
