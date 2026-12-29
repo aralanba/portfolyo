@@ -669,7 +669,7 @@ const ates = () => {
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true }); if (!gl) return null;
   const P = gl.createProgram(), sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(P, o); };
   sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
-  sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S,c,h,o;uniform vec2 T,yc;uniform sampler2D yz;uniform float kr;uniform float k,t,b,ov,tur,ac,ic,uz,acl,yn,hf;
+  sh(gl.FRAGMENT_SHADER, `precision highp float;uniform vec2 S,c,h,o;uniform vec2 T,yc;uniform sampler2D yz;uniform float kr,ort,kap,son;uniform vec3 zem;uniform float k,t,b,ov,tur,ac,ic,uz,acl,yn,hf;
 vec2 harf(vec2 v){return v.x<0.||v.y<0.||v.x>1.||v.y>1.?vec2(0.):texture2D(yz,v).rg;}
 float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}
@@ -678,7 +678,12 @@ vec3 renk(float x){vec3 q=mix(vec3(.23,.05,.08),vec3(.72,.18,.09),smoothstep(0.,
 // renkler yumurta görselinden ölçüldü: altın, bal, turuncu, bakır, kızıl kahve
 vec3 yum(float x){vec3 q=mix(vec3(.988,.79,.45),vec3(.984,.729,.42),smoothstep(0.,.22,x));q=mix(q,vec3(.925,.565,.31),smoothstep(.15,.48,x));q=mix(q,vec3(.80,.42,.227),smoothstep(.42,.78,x));return mix(q,vec3(.67,.31,.165),smoothstep(.72,1.1,x));}
 vec3 sicak(vec2 p,float D){vec2 y=p*.0024;y+=vec2(n(y*1.3+vec2(0.,t*.5)),n(y*1.3+vec2(4.,-t*.4)))*.9;return yum(D*.95+(n(y*1.5+vec2(0.,t*.6))-.5)*.34);}
+// ort: ekran dolunca ortası gözü yormasın diye saydamlaşır (en çok %72), kenarlar alev kalır
+float orta(vec2 p,vec2 q){return 1.-ort*.72*(1.-smoothstep(.3,1.,max(abs(q.x)/S.x,abs(q.y)/S.y)*2.+(n(p*.005+vec2(0.,t*.5))-.5)*.35));}
+// kap: açılan ortanın altına sayfanın zemin rengi gelir; sayfa değişimi görünmez. son: alev tonu değişmeden söner
+vec4 cik(vec4 a,float o){a*=o*(1.-son);return a+vec4(zem,1.)*(1.-a.a)*kap;}
 void main(){vec2 p=vec2(gl_FragCoord.x,S.y*k-gl_FragCoord.y)/k,q=p-c,H=h+b*step(.5,ov);float D=length(q)/uz;vec3 F=sicak(p,D);
+if(acl>=0.&&ort>0.){gl_FragColor=cik(vec4(F,1.),orta(p,q));return;}
 if(acl>=0.){float v=mix(D,max(abs(q.x)/S.x,abs(q.y)/S.y)*2.,kr)+(n(p*.0045+vec2(0.,t*.6))*.75+n(p*.012+vec2(5.,t))*.25-.5)*.5,on=acl*2.05-.5,a=smoothstep(on-.5,on+.25,v)*(1.-smoothstep(.2,1.,acl)*.55);
 F=mix(F,vec3(.984,.729,.42),smoothstep(0.,.5,a)*(1.-smoothstep(.5,1.,a))*.55);gl_FragColor=vec4(F*a,pow(a,1.7));return;}
 float e=length(q/H),d=ov>.5?(e-1.)*min(H.x,H.y):length(max(abs(q)-H+4.,0.))+min(max(abs(q).x-H.x+4.,abs(q).y-H.y+4.),0.)-4.;
@@ -691,13 +696,14 @@ if(ov<.5){dolu=max(dolu,ici*(1.-smoothstep(-2.,mix(0.,14.,w),d)));float ka=kor*(
 float tn=0.;if(hf>.5){float ay=smoothstep(4.,40.,b);al*=ay;dolu*=ay;if(b<200.){vec2 v=(p-yc)/T+.5;float yv=yn*1.5-v.x-(z2-.5)*.3,tt=smoothstep(0.,.18,yv),M=harf(v).x,al2=0.;
 for(int i=0;i<10;i++){float j=float(i);al2=max(al2,harf(v+vec2((f(p*vec2(.05,.03)+vec2(0.,t*3.5))-.5)*j*4.,j*3.2*(.25+1.5*f(vec2(p.x*.07,p.y*.03+t*3.))))/T).y*(1.-j*.085));}al2=smoothstep(.06,.75,al2);
 float ya=max(M,al2*(.55+.8*z2))*tt*(1.-smoothstep(10.,70.,b));if(ya>max(al,dolu)){al=min(1.,ya);x=clamp(M*.85+al2*.55*z2+.3,0.,1.);tn=.7*(1.-M);}}}
-vec3 R=mix(renk(x),yum(1.05-x*.9),max(tn,w*.85));gl_FragColor=vec4(mix(F*dolu,R,al),max(al,dolu));}`);
+vec3 R=mix(renk(x),yum(1.05-x*.9),max(tn,w*.85));gl_FragColor=cik(vec4(mix(F*dolu,R,al),max(al,dolu)),orta(p,q));}`);
   gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return null;
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
   const U = (ad, ...v) => gl['uniform' + v.length + 'f'](gl.getUniformLocation(P, ad), ...v);
   cv.className = 'alev'; document.body.append(cv);
   const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(devicePixelRatio || 1, 1.5);
   cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); U('S', w, cv.height / k); U('k', k);
+  U('zem', ...(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(v => v / 255));
   const merkez = (cx, cy) => { const uz = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)); U('c', cx, cy); U('uz', uz); return uz; };
   const doku = c => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); for (const o of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + o], gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); };
   return { cv, U, w, h, merkez, doku, ciz: () => gl.drawArrays(gl.TRIANGLES, 0, 3) };
@@ -716,22 +722,22 @@ const alev = (a, kutu, oval, nokta, harf) => {
     A.doku(c); U('T', W, Y); U('yc', r.x + r.width / 2, r.y + r.height / 2); U('hf', 1);
   }
   // kenarın ekranın en uzak köşesini de geçmesi için gereken büyüme
-  const son = A.merkez(cx, cy) * 1.25 + 260, yan = oval ? 180 : 400, bit = yan + (oval ? 640 : 740), PAY = 60;
+  const son = A.merkez(cx, cy) * 1.25 + 260, yan = oval ? 180 : 400, var_ = yan + (oval ? 640 : 740), bit = var_ + (oval ? 0 : 260), PAY = 60; // var_: ekran dolar; dikdörtgende kalan sürede ortası açılır
   // dikdörtgen: dört kenar ayrı ayrı ekranın kenarlarına yürür; sürenin son onda birinde ekran tam doludur
   const yay = e => { const s = kutu.x + (-PAY - kutu.x) * e, u = kutu.y + (-PAY - kutu.y) * e, g = kutu.x + kutu.w + (w + PAY - kutu.x - kutu.w) * e, l = kutu.y + kutu.h + (h + PAY - kutu.y - kutu.h) * e; A.merkez((s + g) / 2, (u + l) / 2); U('h', (g - s) / 2, (l - u) / 2); U('b', e * 500); };
   let bas = 0, sure = 0, gitti = false;
   // son karenin küçük bir kopyası yeni sayfanın ilk zemini olur; arada karanlık görünmez
-  const git = () => { if (gitti) return; gitti = true; try { A.ciz(); const m = document.createElement('canvas'); m.width = 320; m.height = Math.round(320 * h / w); m.getContext('2d').drawImage(cv, 0, 0, m.width, m.height); sessionStorage.setItem('alev', JSON.stringify({ z: Date.now(), t: sure, ...(oval ? { x: cx / w, y: cy / h } : { x: .5, y: .5, kr: 1 }), r: m.toDataURL('image/jpeg', .85) })); } catch {} location.href = a.href; };
-  const kare = n => { bas ||= n; const m = n - bas, x = Math.min(1, Math.max(0, (m - yan) / (bit - yan))); if (!gitti) sure = m / 1000; U('t', sure); U('tur', yumusak(m / (yan * .8))); U('yn', Math.min(1, m / yan) ** 1.35); U('ac', yumusak(m / 110)); if (oval) U('b', son * x * x * (1.6 - .6 * x)); else yay(yumusak(x / .9)); U('ic', oval ? yumusak(x * 4) : 0); if (m > yan) cv.style.zIndex = 50; A.ciz(); if (m >= bit) git(); else if (cv.isConnected) requestAnimationFrame(kare); };
+  const git = () => { if (gitti) return; gitti = true; try { if (!oval) { U('ort', 1); U('kap', 1); } A.ciz(); const m = document.createElement('canvas'); m.width = 320; m.height = Math.round(320 * h / w); m.getContext('2d').drawImage(cv, 0, 0, m.width, m.height); sessionStorage.setItem('alev', JSON.stringify({ z: Date.now(), t: sure, ...(oval ? { x: cx / w, y: cy / h } : { x: .5, y: .5, kr: 1, ort: 1 }), r: m.toDataURL('image/jpeg', .85) })); } catch {} location.href = a.href; };
+  const kare = n => { bas ||= n; const m = n - bas, x = Math.min(1, Math.max(0, (m - yan) / (var_ - yan))); if (!gitti) sure = m / 1000; U('t', sure); U('tur', yumusak(m / (yan * .8))); U('yn', Math.min(1, m / yan) ** 1.35); U('ac', yumusak(m / 110)); if (oval) U('b', son * x * x * (1.6 - .6 * x)); else yay(yumusak(x / .9)); U('ic', oval ? yumusak(x * 4) : 0); if (!oval) { const dolu = m - var_ + 74; U('kap', dolu >= 0 ? 1 : 0); U('ort', yumusak(dolu / 334)); /* ekran dolduğu an zemin kapanır, eski sayfa bir daha görünmez */ } if (m > yan) cv.style.zIndex = 50; A.ciz(); if (m >= bit) git(); else if (cv.isConnected) requestAnimationFrame(kare); };
   if (!oval) SES.cal('tutus'); SES.cal('alev', oval ? 0 : .12, bit / 1000 + (oval ? .12 : 0)); requestAnimationFrame(kare); setTimeout(git, bit + 500);
   const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.append(l);
   return true;
 };
 const acil = I => {
   const H = document.documentElement, A = ates(), bitir = () => { A?.cv.remove(); H.classList.remove('gel', 'yandi'); H.style.removeProperty('--alev'); }; if (!A) return; // WebGL yoksa zemini CSS söndürür
-  const { cv, U, w, h } = A; cv.style.zIndex = 50; A.merkez(I.x * w, I.y * h); U('t', I.t); U('acl', 0); U('kr', I.kr || 0); A.ciz(); H.classList.add('yandi');
+  const { cv, U, w, h } = A; cv.style.zIndex = 50; A.merkez(I.x * w, I.y * h); U('t', I.t); U('acl', 0); U('kr', I.kr || 0); U('ort', I.ort || 0); U('kap', I.ort || 0); A.ciz(); H.classList.add('yandi');
   SES.varis(() => SES.cal('sonme'));
-  let bas = 0; const kare = n => { bas ||= n; const x = (n - bas) / 720; if (x >= 1 || !cv.isConnected) return bitir(); U('t', I.t + x * .72); U('acl', x * (.55 + .45 * x)); A.ciz(); requestAnimationFrame(kare); };
+  let bas = 0; const kare = n => { bas ||= n; const x = (n - bas) / (I.ort ? 850 : 720); if (x >= 1 || !cv.isConnected) return bitir(); U('t', I.t + x * .72); U('acl', x * (.55 + .45 * x)); if (I.ort) { U('kap', 1 - yumusak(x / .8)); U('son', yumusak(x)); } A.ciz(); requestAnimationFrame(kare); };
   requestAnimationFrame(kare); setTimeout(bitir, 2500);
 };
 if (window.ALEV) (window.ALEV.tip ? sahneAcil : acil)(window.ALEV);
