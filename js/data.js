@@ -1633,6 +1633,356 @@ const WORKS = [
   }
  },
  {
+  "id": "portal-2",
+  "show": true,
+  "year": {
+   "tr": "2024, 2. sınıf (2/4)",
+   "en": "2024, 2nd year (2/4)"
+  },
+  "role": {
+   "tr": "Level designer",
+   "en": "Level designer"
+  },
+  "tags": [
+   "level",
+   "mechanic"
+  ],
+  "tools": "Portal 2 Puzzle Maker",
+  "zorluk": {
+   "tr": "Orta",
+   "en": "Medium"
+  },
+  "zorlukNot": {
+   "tr": "Oyuncu testlerine göre",
+   "en": "Based on playtests"
+  },
+  "cover": "assets/works/portal-2/01.jpg",
+  "images": [],
+  "title": {
+   "tr": "Portal 2 Bölüm Tasarımı",
+   "en": "Portal 2 Level Design"
+  },
+  "text": {
+   "tr": [
+    "Dört portal noktası, altı aşama, 25 saniyelik bir final. Oyuncu portal noktalarını bulur, aralarındaki ilişkiyi çözer ve çıkışa ulaşır.",
+    "Deneyim hedefi: önce merak ettirmek, sonra baskı altında çözüm ürettirmek. Bulmaca zihni, taret ve süre ise sakin kalmayı sınar.",
+    "2. sınıfta seviye tasarımı dersi için yaptım."
+   ],
+   "en": [
+    "Four portal spots, six stages and a 25-second finale. The player finds the portal spots, works out how they connect and reaches the exit.",
+    "Experience goal: spark curiosity first, then ask for solutions under pressure. The puzzle tests the mind; the turret and the timer test composure.",
+    "Made in my 2nd year for the level design course."
+   ]
+  },
+  "pace": {
+   "src": "assets/works/portal-2/oynanis.mp4",
+   "map": "assets/works/portal-2/harita.webp",
+   "size": [
+    1025,
+    815
+   ],
+   "son": 98,
+   "giris": [
+    57.5,
+    26
+   ],
+   "cikis": [
+    7.3,
+    52.5
+   ],
+   "portallar": [
+    [
+     45.9,
+     33.1
+    ],
+    [
+     74.7,
+     32.6
+    ],
+    [
+     12.5,
+     69.3
+    ],
+    [
+     78.8,
+     74.8
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.16
+    ],
+    [
+     0.45,
+     0.34
+    ],
+    [
+     0.95,
+     0.26
+    ],
+    [
+     1.55,
+     0.8
+    ],
+    [
+     1.95,
+     0.5
+    ],
+    [
+     2.5,
+     0.7
+    ],
+    [
+     2.95,
+     0.42
+    ],
+    [
+     3.4,
+     0.66
+    ],
+    [
+     3.9,
+     0.2
+    ],
+    [
+     4.4,
+     0.32
+    ],
+    [
+     4.9,
+     0.62
+    ],
+    [
+     5.65,
+     1
+    ],
+    [
+     6,
+     0.12
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      80,
+      32
+     ],
+     "portal": [
+      [
+       706,
+       400
+      ],
+      [
+       900,
+       235
+      ],
+      [
+       1149,
+       385
+      ]
+     ],
+     "his": {
+      "tr": "Merak",
+      "en": "Curiosity"
+     },
+     "ad": {
+      "tr": "İlk portal",
+      "en": "First portal"
+     },
+     "ne": {
+      "tr": "Oyuncu lazerli kapıyı, arkasındaki tareti ve ilk portal noktasını görür. Portalla kutuya ulaşır.",
+      "en": "The player sees the laser gate, the turret behind it and the first portal spot, then portals to the cube."
+     },
+     "neden": {
+      "tr": "Sorun ve ilk araç aynı bakışta durur.",
+      "en": "The problem and the first tool share one view."
+     }
+    },
+    {
+     "t": 16,
+     "yer": [
+      54.8,
+      36.6
+     ],
+     "portal": [
+      [
+       1190,
+       420
+      ],
+      [
+       960,
+       330
+      ],
+      [
+       716,
+       412
+      ]
+     ],
+     "his": {
+      "tr": "Baskı",
+      "en": "Pressure"
+     },
+     "ad": {
+      "tr": "Kutu ve taret",
+      "en": "Cube and turret"
+     },
+     "ne": {
+      "tr": "Kutuyu rampadan yukarı, butona taşırken taretin ateşi altında kalır.",
+      "en": "Carrying the cube up the ramp to the button, the player comes under turret fire."
+     },
+     "neden": {
+      "tr": "Basit bir iş, tehdit altında hızlı karara dönüşür.",
+      "en": "Under threat, a simple task becomes a quick decision."
+     }
+    },
+    {
+     "t": 27,
+     "yer": [
+      59.8,
+      62
+     ],
+     "his": {
+      "tr": "Dikkat",
+      "en": "Focus"
+     },
+     "ad": {
+      "tr": "İkinci buton",
+      "en": "Second button"
+     },
+     "ne": {
+      "tr": "Lazerleri ve boğulma bölgesini mavi jelle zıplayarak aşar, ikinci butona basar.",
+      "en": "The player clears the lasers and the drowning pool with blue gel jumps and presses the second button."
+     },
+     "neden": {
+      "tr": "Hata öldürür; acele yerine doğru zıplama ister.",
+      "en": "Mistakes are deadly, so it asks for accuracy, not speed."
+     }
+    },
+    {
+     "t": 41,
+     "yer": [
+      20.2,
+      44.8
+     ],
+     "his": {
+      "tr": "Rahatlama",
+      "en": "Relief"
+     },
+     "ad": {
+      "tr": "Taretten kurtuluş",
+      "en": "Turret down"
+     },
+     "ne": {
+      "tr": "Lazer kapısı açılır. Oyuncu tareti fırlatıp devre dışı bırakır, camın altındaki portal noktasını bulur.",
+      "en": "The laser gate opens. The player throws the turret out of action and finds the portal spot under the glass."
+     },
+     "neden": {
+      "tr": "Baştan beri süren tehdit biter, finalden önce nefes alınır.",
+      "en": "The threat present from the start ends: a breath before the finale."
+     }
+    },
+    {
+     "t": 59,
+     "yer": [
+      31.9,
+      86.7
+     ],
+     "his": {
+      "tr": "Beklenti",
+      "en": "Anticipation"
+     },
+     "ad": {
+      "tr": "Yer altı",
+      "en": "Underground"
+     },
+     "ne": {
+      "tr": "Karanlık koridora iner ve çıkış kapısını 25 saniye açık tutan butona basar.",
+      "en": "The player drops into a dark corridor and presses the button that holds the exit open for 25 seconds."
+     },
+     "neden": {
+      "tr": "Alan daralır, ışık azalır; bir şeyin yaklaştığı hissedilir.",
+      "en": "Space tightens and light fades; something is coming."
+     }
+    },
+    {
+     "t": 83,
+     "yer": [
+      7.3,
+      61.7
+     ],
+     "portal": [
+      [
+       1215,
+       905
+      ],
+      [
+       720,
+       868
+      ],
+      [
+       220,
+       838
+      ]
+     ],
+     "his": {
+      "tr": "Yarış",
+      "en": "Urgency"
+     },
+     "ad": {
+      "tr": "25 saniye",
+      "en": "25 seconds"
+     },
+     "ne": {
+      "tr": "Süre işlerken koridorun diğer ucundaki beyaz jele koşar, portaldan geçip çıkışa yetişir.",
+      "en": "With the clock running, the player rushes to the white gel at the far end and portals to the exit."
+     },
+     "neden": {
+      "tr": "Öğrenilen her şey bir kez de hız altında kullanılır.",
+      "en": "Everything learned is used once more, at speed."
+     }
+    }
+   ],
+   "test": [
+    [
+     {
+      "tr": "Oyuncular yönlerini bulamadı.",
+      "en": "Players could not find their way."
+     },
+     {
+      "tr": "İpuçları eklendi. Her portal noktasının üstündeki ışık yolu gösteriyor.",
+      "en": "Hints were added. A light above each portal spot now points the way."
+     }
+    ],
+    [
+     {
+      "tr": "İlk portalı bulmak zordu ve karmaşa yarattı.",
+      "en": "The first portal was hard to find and caused confusion."
+     },
+     {
+      "tr": "Açılış kapısı ilk portalın yanına taşındı.",
+      "en": "The entrance was moved next to the first portal."
+     }
+    ],
+    [
+     {
+      "tr": "En çok, taret ateşi altında kutu taşımak ve portalların ilişkisini kurmak zorladı.",
+      "en": "Carrying the cube under fire and linking the portals were the hardest parts."
+     },
+     {
+      "tr": "Zorluk orta düzeyde bulundu; birkaç denemeden sonra çözüm kolaylaştı.",
+      "en": "Difficulty was rated medium; the solution got easier after a few tries."
+     }
+    ]
+   ]
+  },
+  "credit": {
+   "tr": "Portal 2 bir Valve oyunudur. Bölüm, oyunun kendi bölüm editöründe yapıldı.",
+   "en": "Portal 2 is a game by Valve. The level was built in the game’s own puzzle editor."
+  }
+ },
+ {
   "id": "ancient-ruins",
   "show": true,
   "year": {
