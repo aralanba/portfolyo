@@ -1635,6 +1635,7 @@ const WORKS = [
  {
   "id": "portal-2",
   "show": true,
+  "disOyun": true,
   "year": {
    "tr": "2024, 2. sınıf (2/4)",
    "en": "2024, 2nd year (2/4)"
@@ -1985,6 +1986,7 @@ const WORKS = [
  {
   "id": "doom",
   "show": true,
+  "disOyun": true,
   "year": {
    "tr": "2024, 2. sınıf (2/4)",
    "en": "2024, 2nd year (2/4)"

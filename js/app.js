@@ -26,7 +26,7 @@ const T = {
   uiP: ['Bakmak yerine dene. Tasarım burada çalışıyor.', 'Try it instead of just looking. The design runs right here.'], sample: ['Taslak etkileşim: gerçek tasarımın gelince değişecek', 'Draft interaction: to be replaced with the final design'], details: ['Projeyi incele', 'View the project'], moreUi: ['Bütün UI işleri', 'All UI work'],
   games: ['Üzerinde çalıştığım oyunlar', 'Games I’ve worked on'], play: ['itch.io’da aç', 'Open on itch.io'], gameWorks: n => [`${n} iş`, n === 1 ? '1 project' : `${n} projects`], noLine: ['Oyun açıklaması eklenecek', 'Game description to be added'],
   talk: ['Birlikte çalışalım', 'Let’s work together'], moreAbout: ['Hakkımda daha fazla', 'More about me'], newTab: ['yeni sekmede açılır', 'opens in a new tab'],
-  order: ['Sıralama', 'Sort by'], byDate: ['Yeniden eskiye', 'Newest first'], byBest: ['Öne çıkanlar önce', 'Highlights first'], allOf: n => { const s = n[0].toLocaleLowerCase(lang) + n.slice(1); return [`Tüm ${s}`, `All ${s}`]; }, allGames: ['Bütün oyunlar', 'All games'], game: ['Oyun', 'Game'], area: ['Alan', 'Area'], sub: ['Alt kategori', 'Subcategory'], none: ['Bu seçimde iş yok.', 'No work matches this selection.'], clear: ['Seçimi temizle', 'Clear selection'],
+  order: ['Sıralama', 'Sort by'], byDate: ['Yeniden eskiye', 'Newest first'], byBest: ['Öne çıkanlar önce', 'Highlights first'], allOf: n => { const s = n[0].toLocaleLowerCase(lang) + n.slice(1); return [`Tüm ${s}`, `All ${s}`]; }, others: ['Başka oyunlar için bölümler', 'Levels for other games'], allGames: ['Bütün oyunlar', 'All games'], game: ['Oyun', 'Game'], area: ['Alan', 'Area'], sub: ['Alt kategori', 'Subcategory'], none: ['Bu seçimde iş yok.', 'No work matches this selection.'], clear: ['Seçimi temizle', 'Clear selection'],
   role: ['Rolüm', 'My role'], tools: ['Araçlar', 'Tools'], year: ['Yıl', 'Year'], areas: ['Alanlar', 'Areas'], credit: ['Katkılar', 'Credits'], link: ['Bağlantı', 'Link'], toAdd: ['Eklenecek', 'To be added'], noText: ['Proje açıklaması eklenecek', 'Project description to be added'],
   img: ['Görsel gelecek', 'Image to come'], vid: ['Video gelecek', 'Video to come'], photo: ['Fotoğraf gelecek', 'Photo to come'], watch: ['Videoyu oynat (YouTube)', 'Play video (YouTube)'], onYt: ['YouTube’da aç', 'Open on YouTube'], tryIt: ['Etkileşimli sürüm', 'Interactive version'], reel: ['Kısa tanıtım', 'Quick tour'], chapters: ['Bölümler', 'Chapters'], whole: ['Tüm sahneleri tek videoda izle', 'Watch all scenes in one video'], fullv: ['Tam videoyu izle', 'Watch the full video'], sped: ['hızlandırılmış oynanış', 'sped-up gameplay'], news: ['UNESCO duyurusu', 'UNESCO announcement'], loops: ['Tıklamadan izle', 'Watch without clicking'], stop: ['Döngüleri durdur', 'Pause the loops'], start: ['Döngüleri oynat', 'Play the loops'],
   homeP: ['Ana sayfa', 'Home'], back: ['Geri', 'Back'],
@@ -181,8 +181,9 @@ ${duo(w)}${w.duo ? `<button type="button" class="more" data-loops>${t('stop')}</
 function yearText(w) { return typeof w.year === 'string' ? w.year : (w.year && w.year.tr) || ''; }
 function yearOf(w) { return (yearText(w).match(/\d{4}/) || [''])[0]; }
 function when(w) { return +yearOf(w) * 10 + +(yearText(w).match(/(\d)\/4/) || [0, 5])[1]; }
-function filter(f) { const r = pick(f); return f.o === 'best' ? r : [...r].sort((x, y) => when(y) - when(x)); }
-function cards(r, st) { return r.map((w, i) => (!st.o && (!i || yearOf(w) !== yearOf(r[i - 1])) ? `<h2 class="yr">${yearOf(w) || '–'}</h2>` : '') + card(w, st)).join(''); }
+const dis = w => +!!w.disOyun;
+function filter(f) { const r = [...pick(f)], son = f.o === 'best' || f.c === 'game'; return r.sort((x, y) => (son ? dis(x) - dis(y) : 0) || (f.o === 'best' ? 0 : when(y) - when(x)) || dis(x) - dis(y)); }
+function cards(r, st) { const bas = w => st.c === 'game' && w.disOyun ? t('others') : yearOf(w) || '–'; return r.map((w, i) => (!st.o && (!i || bas(w) !== bas(r[i - 1])) ? `<h2 class="yr">${bas(w)}</h2>` : '') + card(w, st)).join(''); }
 function pick({ c, s, g }) {
   const G = GROUPS.find(x => x.id === c);
   return shown.filter(w => (!G || inGroup(w, G)) && (!s || w.tags.includes(s)) && (!g || w.game === g));
