@@ -1983,6 +1983,392 @@ const WORKS = [
   }
  },
  {
+  "id": "doom",
+  "show": true,
+  "year": {
+   "tr": "2024, 2. sınıf (2/4)",
+   "en": "2024, 2nd year (2/4)"
+  },
+  "role": {
+   "tr": "Level designer",
+   "en": "Level designer"
+  },
+  "tags": [
+   "level"
+  ],
+  "tools": "Doom Builder",
+  "sure": {
+   "tr": "Yaklaşık 3 dakika",
+   "en": "About 3 minutes"
+  },
+  "cover": "assets/works/doom/01.jpg",
+  "images": [],
+  "title": {
+   "tr": "Doom Bölüm Tasarımı: Cehennem Yolu",
+   "en": "Doom Level Design: Road to Hell"
+  },
+  "text": {
+   "tr": [
+    "Üç anahtar, üç kapı ve bir gizli oda. Oyuncu anahtarları toplar, başladığı odadaki kapıları açar ve bölümü bitirir.",
+    "Deneyim hedefi: dar ve karanlık duvarlarla klostrofobi hissettirmek. Lavların üstünden zıplamak yeni bir mekanik öğretir, silah değiştirmek saldırıya seçenek katar.",
+    "2. sınıfta seviye tasarımı dersi için yaptım."
+   ],
+   "en": [
+    "Three keys, three doors and one secret room. The player collects the keys, opens the doors in the starting room and finishes the level.",
+    "Experience goal: a claustrophobic feel through narrow, dark walls. Jumping over lava teaches a new mechanic, and switching weapons adds options to combat.",
+    "Made in my 2nd year for the level design course."
+   ]
+  },
+  "pace": {
+   "src": "assets/works/doom/oynanis.mp4",
+   "map": "assets/works/doom/harita.webp",
+   "size": [
+    1020,
+    1104
+   ],
+   "son": 112,
+   "giris": [
+    76.5,
+    85.1
+   ],
+   "cikis": [
+    72,
+    94.8
+   ],
+   "anahtarlar": [
+    [
+     75.7,
+     6.1,
+     "kirmizi"
+    ],
+    [
+     42.3,
+     89.7,
+     "mavi"
+    ],
+    [
+     4.7,
+     65.6,
+     "sari"
+    ]
+   ],
+   "notlar": [
+    [
+     1,
+     8,
+     {
+      "tr": "Önce üzerimize gelen düşmanları öldürüyoruz.",
+      "en": "First, we take out the enemies rushing at us."
+     }
+    ],
+    [
+     23,
+     30,
+     {
+      "tr": "Sonra mavi ya da kırmızı anahtarın yolunu arıyoruz.",
+      "en": "Then we look for the way to the blue or red key."
+     }
+    ],
+    [
+     30.5,
+     38.5,
+     {
+      "tr": "Kırmızı anahtar: lavlara düşmeden almaya çalışıyoruz, yoksa canımız gider.",
+      "en": "Red key: reach it without falling into the lava, or lose health."
+     }
+    ],
+    [
+     46,
+     54.5,
+     {
+      "tr": "Mavi anahtar: başlangıç noktasına yakın diğer yolda.",
+      "en": "Blue key: down the other path, close to the start."
+     }
+    ],
+    [
+     55.5,
+     65.5,
+     {
+      "tr": "Easter egg: kırmızı anahtarla açılan bonus odası.",
+      "en": "Easter egg: a bonus room opened with the red key."
+     }
+    ],
+    [
+     67,
+     77,
+     {
+      "tr": "Sarı anahtar: kırmızı anahtarla kapıyı açınca üzerimize gelen düşmanları öldürüyoruz.",
+      "en": "Yellow key: the red key opens the door, and we fight the enemies that rush out."
+     }
+    ],
+    [
+     102,
+     110,
+     {
+      "tr": "Son olarak baştaki üç kapıyı art arda açıyoruz ve bölüm tamamlanıyor.",
+      "en": "Finally, we open the three doors from the start one after another and finish the level."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.25,
+     0.76
+    ],
+    [
+     0.5,
+     0.62
+    ],
+    [
+     0.85,
+     0.92
+    ],
+    [
+     1.1,
+     0.5
+    ],
+    [
+     1.35,
+     0.46
+    ],
+    [
+     1.72,
+     0.74
+    ],
+    [
+     2.1,
+     0.44
+    ],
+    [
+     2.5,
+     0.5
+    ],
+    [
+     3,
+     0.32
+    ],
+    [
+     3.65,
+     0.1
+    ],
+    [
+     4,
+     0.24
+    ],
+    [
+     4.6,
+     1
+    ],
+    [
+     5,
+     0.42
+    ],
+    [
+     5.5,
+     0.3
+    ],
+    [
+     6,
+     0.06
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      65.4,
+      85.1
+     ],
+     "his": {
+      "tr": "Panik",
+      "en": "Panic"
+     },
+     "ad": {
+      "tr": "Baskın",
+      "en": "Ambush"
+     },
+     "ne": {
+      "tr": "Oyuncu daha silahını alırken düşmanlar üzerine gelir.",
+      "en": "Enemies rush in while the player is still picking up a weapon."
+     },
+     "neden": {
+      "tr": "Bölüm tehlikeyi ilk saniyede öğretir. Üç kilitli kapı da aynı odadadır: hedef baştan bellidir.",
+      "en": "The level teaches danger in the first second. The three locked doors share the room, so the goal is clear from the start."
+     }
+    },
+    {
+     "t": 23,
+     "yer": [
+      77.8,
+      15.7
+     ],
+     "his": {
+      "tr": "Temkin",
+      "en": "Caution"
+     },
+     "ad": {
+      "tr": "Kırmızı anahtar",
+      "en": "Red key"
+     },
+     "ne": {
+      "tr": "Lavların üstündeki platformlarda zıplayarak kırmızı anahtara ulaşır.",
+      "en": "The player jumps across platforms over lava to reach the red key."
+     },
+     "neden": {
+      "tr": "Savaş durur, hareket başlar. Bu kez düşman zeminin kendisidir.",
+      "en": "Combat stops and movement takes over. This time the floor is the enemy."
+     }
+    },
+    {
+     "t": 45.9,
+     "yer": [
+      48,
+      84.6
+     ],
+     "his": {
+      "tr": "Güven",
+      "en": "Confidence"
+     },
+     "ad": {
+      "tr": "Mavi anahtar",
+      "en": "Blue key"
+     },
+     "ne": {
+      "tr": "Başlangıca yakın koridorda testereyi ve mavi anahtarı alır.",
+      "en": "In a corridor near the start, the player finds the chainsaw and the blue key."
+     },
+     "neden": {
+      "tr": "Lavlar burada küçük ölçekte tekrar eder; yeni öğrenilen hareket pekişir.",
+      "en": "Lava returns on a smaller scale, reinforcing the newly learned movement."
+     }
+    },
+    {
+     "t": 55.3,
+     "yer": [
+      46.5,
+      72.1
+     ],
+     "his": {
+      "tr": "Keşif",
+      "en": "Discovery"
+     },
+     "ad": {
+      "tr": "Gizli oda",
+      "en": "Secret room"
+     },
+     "ne": {
+      "tr": "Kırmızı anahtarla duvardaki gizli kapıyı açar, can ve zırh bulur.",
+      "en": "The red key opens a door hidden in the wall, with health and armor inside."
+     },
+     "neden": {
+      "tr": "Merak eden ödüllendirilir ve son savaşa hazırlanır.",
+      "en": "Curiosity is rewarded and prepares the player for the last fight."
+     }
+    },
+    {
+     "t": 66.7,
+     "yer": [
+      21.5,
+      53.3
+     ],
+     "his": {
+      "tr": "Adrenalin",
+      "en": "Adrenaline"
+     },
+     "ad": {
+      "tr": "Sarı anahtar",
+      "en": "Yellow key"
+     },
+     "ne": {
+      "tr": "Kapı açılınca düşmanlar dar koridordan saldırır. Oyuncu hepsini yenip sarı anahtarı alır.",
+      "en": "The door opens and enemies attack down a narrow hallway. The player beats them and takes the yellow key."
+     },
+     "neden": {
+      "tr": "Dar alan kaçışı zorlaştırır; bölümün en gergin anı.",
+      "en": "The tight space makes escape hard: the most intense moment of the level."
+     }
+    },
+    {
+     "t": 99.5,
+     "yer": [
+      62,
+      94.8
+     ],
+     "his": {
+      "tr": "Zafer",
+      "en": "Triumph"
+     },
+     "ad": {
+      "tr": "Üç kapı",
+      "en": "Three doors"
+     },
+     "ne": {
+      "tr": "Başladığı odaya döner, üç kapıyı art arda açar ve bölümü bitirir.",
+      "en": "Back in the starting room, the player opens the three doors in a row and finishes the level."
+     },
+     "neden": {
+      "tr": "İlk görülen engel son ödüle dönüşür.",
+      "en": "The first obstacle seen becomes the final reward."
+     }
+    }
+   ],
+   "testAd": {
+    "tr": "Oyuncular ne yaşadı",
+    "en": "What players experienced"
+   },
+   "testK": [
+    {
+     "tr": "Gözlem",
+     "en": "Observation"
+    },
+    {
+     "tr": "Etkisi",
+     "en": "Effect"
+    }
+   ],
+   "test": [
+    [
+     {
+      "tr": "Oyuncular başta birkaç kez ölüp yeniden deneyebiliyor.",
+      "en": "Players may die and retry a few times at the start."
+     },
+     {
+      "tr": "Bölüme alıştıkça önceki hatalarını aşıp ilerliyorlar.",
+      "en": "As they get used to the level, they overcome earlier mistakes and move on."
+     }
+    ],
+    [
+     {
+      "tr": "Oyuncuların yarısı gizli odayı buldu.",
+      "en": "Half of the players found the secret room."
+     },
+     {
+      "tr": "Can ve zırhla son savaşı genellikle daha kolay kazandılar.",
+      "en": "With the extra health and armor, they usually won the last fight more easily."
+     }
+    ],
+    [
+     {
+      "tr": "Diğer yarısı odayı bulamadı.",
+      "en": "The other half missed it."
+     },
+     {
+      "tr": "Son savaş onlar için çok daha zordu, çoğu kazanamadı.",
+      "en": "The last fight was much harder for them, and most did not win it."
+     }
+    ]
+   ]
+  },
+  "credit": {
+   "tr": "Doom bir id Software oyunudur.",
+   "en": "Doom is a game by id Software."
+  }
+ },
+ {
   "id": "ancient-ruins",
   "show": true,
   "year": {
