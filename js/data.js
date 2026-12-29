@@ -465,134 +465,6 @@ const WORKS = [
   ],
   "cover": "assets/works/hermes-minotaur/08.jpg",
   "images": [],
-  "clips": [
-   {
-    "title": {
-     "tr": "Labirentin içinden",
-     "en": "Inside the labyrinth"
-    },
-    "items": [
-     [
-      "assets/works/hermes-minotaur/ucus.mp4",
-      {
-       "tr": "Kuş bakışı labirent",
-       "en": "The labyrinth from above"
-      },
-      {
-       "tr": "Koridorlar ve mor meşaleler, kuşla uçarken.",
-       "en": "Corridors and violet torches, seen while flying as a bird."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/su.mp4",
-      {
-       "tr": "Platformlu bölüm",
-       "en": "Platform section"
-      },
-      {
-       "tr": "Havada duran platformlar ve ateş püskürten tuzak.",
-       "en": "Floating platforms and a fire-shooting trap."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/ayna.mp4",
-      {
-       "tr": "Işık ve gölge",
-       "en": "Light and shadow"
-      },
-      {
-       "tr": "Tavandan inen ışık, karanlıkta yolu gösterir.",
-       "en": "Light from the ceiling shows the way in the dark."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/kapi.mp4",
-      {
-       "tr": "Açılan kapı",
-       "en": "The opening door"
-      },
-      {
-       "tr": "Kamera, açılan kapıyı oyuncuya gösterir.",
-       "en": "The camera shows the player the door that opens."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/oda.mp4",
-      {
-       "tr": "Kapının ardındaki oda",
-       "en": "The room behind the door"
-      },
-      {
-       "tr": "İki mor alev ve tek ışık huzmesi, ortadaki kaideyi öne çıkarır.",
-       "en": "Two violet flames and a single beam draw the eye to the pedestal."
-      }
-     ]
-    ]
-   },
-   {
-    "title": {
-     "tr": "Plandan bölüme",
-     "en": "From plan to level"
-    },
-    "items": [
-     [
-      "assets/works/hermes-minotaur/02.jpg",
-      {
-       "tr": "2D plan ve bitmiş bölüm",
-       "en": "2D plan and finished level"
-      },
-      {
-       "tr": "Solda yerleşim planı, sağda oyundaki hali.",
-       "en": "The layout on the left, the in-game result on the right."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/03.jpg",
-      {
-       "tr": "Dış görünüm",
-       "en": "Exterior"
-      },
-      {
-       "tr": "Labirentin girişi ve çevresi.",
-       "en": "The entrance and its surroundings."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/04.jpg",
-      {
-       "tr": "Avlu",
-       "en": "Courtyard"
-      },
-      {
-       "tr": "Gün ışığı ile meşale ışığı bir arada.",
-       "en": "Daylight and torchlight together."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/09.jpg",
-      {
-       "tr": "Yeşil amblemler",
-       "en": "Green emblems"
-      },
-      {
-       "tr": "Karanlık bölümde parlayan taş bloklar.",
-       "en": "Glowing stone blocks in the dark section."
-      }
-     ],
-     [
-      "assets/works/hermes-minotaur/12.jpg",
-      {
-       "tr": "Duvar resmi",
-       "en": "Wall painting"
-      },
-      {
-       "tr": "İki meşalenin aydınlattığı duvar resmi.",
-       "en": "A wall painting lit by two torches."
-      }
-     ]
-    ]
-   }
-  ],
   "title": {
    "tr": "Minotaur’un Labirenti",
    "en": "Minotaur’s Labyrinth"
@@ -603,17 +475,962 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Bölüm tasarımı: 2D yerleşim planı, 3D blockout, oynanış akışı, bulmaca/mekanik entegrasyonu, kamera yönlendirmesi, oyuncu yönlendirme.",
-    "Çevre tasarımı: asset yerleştirme, ışıklandırma, atmosferik VFX (sis, ateş, parçacıklar), mekan detayları, çevresel hikaye anlatımı."
+    "Oyunun kutsal parçalarından biri, labirentin sonundaki odada saklı. Oyuncu, Hermes ve büyüyle kontrol ettiği kuş ile o odaya ulaşır."
    ],
    "en": [
-    "Level design: 2D layout creation, 3D blockout, gameplay flow, puzzle/mechanic integration, camera direction, player guidance.",
-    "Environment design: asset placement, lighting, atmospheric VFX (fog, fire, particles), set dressing, environmental storytelling."
+    "One of the game’s sacred pieces is hidden in the room at the end of the labyrinth. The player reaches it as Hermes, with a bird controlled by magic."
+   ]
+  },
+  "sekmeler": [
+   {
+    "id": "level",
+    "kat": [],
+    "ad": "Level Design",
+    "alt": {
+     "tr": "Plan, mekanikler, tempo",
+     "en": "Layout, mechanics, pacing"
+    },
+    "tempo": true,
+    "anlati": [
+     [
+      {
+       "tr": "Levelın amacı",
+       "en": "Level goal"
+      },
+      {
+       "tr": "Labirentin sonundaki kutsal parçaya, oyunun genelinde toplanması gereken rüzgar sembolüne ulaşmak.",
+       "en": "Reach the sacred piece at the end of the labyrinth: the wind symbol, which the player must collect in the overall game."
+      }
+     ],
+     [
+      {
+       "tr": "Başlangıç",
+       "en": "Beginning"
+      },
+      {
+       "tr": "Hermes, Minotaur’un Labirenti’ne varır. Engelleri kuş heykelleri ve çevikliğiyle aşmak zorundadır.",
+       "en": "Hermes arrives at the Minotaur’s Labyrinth. He must overcome its obstacles with the bird statues and his own agility."
+      }
+     ],
+     [
+      {
+       "tr": "Gelişme",
+       "en": "Development"
+      },
+      {
+       "tr": "Lanetli mühürler, kilitli kapılar, tehlikeli kayalar ve tuzaklarla karşılaşır. Bunları aşarak labirentin sonundaki rüzgar sembolünü arar.",
+       "en": "He faces cursed seals, locked doors, dangerous rocks and traps, and works past them in search of the wind symbol at the end of the labyrinth."
+      }
+     ],
+     [
+      {
+       "tr": "Zorluk",
+       "en": "Difficulty"
+      },
+      {
+       "tr": "Platform bölümü: orta üzeri. Çerçeve resimlerini bulma ve çözme: orta.",
+       "en": "Platforming: above medium. Finding the paintings and solving the frames: medium."
+      }
+     ]
+    ],
+    "text": {
+     "tr": [
+      "2D yerleşim planını ve 3D blockout’u hazırladım. Oynanış akışını, bulmacaları, kamera yönlendirmesini ve oyuncunun yolunu nasıl bulacağını tasarladım."
+     ],
+     "en": [
+      "I made the 2D layout and the 3D blockout, and designed the gameplay flow, puzzles, camera direction and how players find their way."
+     ]
+    },
+    "clips": [
+     {
+      "title": {
+       "tr": "Oyuncuyu yönlendirmek",
+       "en": "Guiding the player"
+      },
+      "items": [
+       [
+        "assets/works/hermes-minotaur/kapi.mp4",
+        {
+         "tr": "Açılan kapı",
+         "en": "The opening door"
+        },
+        {
+         "tr": "Kamera, açılan kapıyı oyuncuya gösterir.",
+         "en": "The camera shows the player the door that opens."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/su.mp4",
+        {
+         "tr": "Platformlu bölüm",
+         "en": "Platform section"
+        },
+        {
+         "tr": "Havada duran platformlar ve ateş püskürten tuzak.",
+         "en": "Floating platforms and a fire-shooting trap."
+        }
+       ]
+      ]
+     },
+     {
+      "title": {
+       "tr": "Hata yapınca",
+       "en": "When the player slips"
+      },
+      "text": {
+       "tr": "Düşen oyuncu bölümün başına dönmez. Kapıların ve kuş heykellerinin yakınındaki doğuş noktalarında, yarım canla devam eder. Az can, alevin yanından geçmeyi daha riskli yapar.",
+       "en": "A fall does not send the player back to the start. They continue with half health from respawn points near the doors and bird statues. With less health, passing the fire becomes riskier."
+      },
+      "items": [
+       [
+        "assets/works/hermes-minotaur/ruzgar-dusus.mp4",
+        {
+         "tr": "Rüzgar ve düşüş",
+         "en": "Wind and fall"
+        },
+        {
+         "tr": "Rüzgar Hermes’i platformdan iter. Düşünce yakındaki bir noktada yarım canla doğar.",
+         "en": "The wind pushes Hermes off the platform. He respawns nearby with half health."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/alev-hasar.mp4",
+        {
+         "tr": "Alev teması",
+         "en": "Touching the fire"
+        },
+        {
+         "tr": "Alev değince Hermes kızarır ve canı azalır.",
+         "en": "When the fire touches Hermes, he turns red and loses health."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "environment",
+    "kat": [
+     "light",
+     "setdress",
+     "vfx",
+     "tech"
+    ],
+    "ad": "Environment Design",
+    "alt": {
+     "tr": "Işık, atmosfer, mekan",
+     "en": "Light, atmosphere, space"
+    },
+    "anlati": [
+     [
+      {
+       "tr": "Işıklandırma",
+       "en": "Lighting"
+      },
+      {
+       "tr": "Işıkları Unreal’da optimizasyon için bake aldım. Tavandan inen ışık süzmelerini (god ray) gerçek ışık yerine PNG dokuyla yaptım. Bu ışıklar karanlıkta yolu da gösterir.",
+       "en": "I baked the lights in Unreal for optimization. The light shafts coming from the ceiling (god rays) are PNG textures instead of real lights. They also show the way in the dark."
+      }
+     ],
+     [
+      {
+       "tr": "VFX",
+       "en": "VFX"
+      },
+      {
+       "tr": "Meşale ve tuzaklardaki tüm alev efektlerini, rüzgar efektlerini ve kuş canlandırılırken açılan büyü çemberini ben yaptım. Işık süzmelerinden süzülen karahindiba tohumlarını da canlandırdım.",
+       "en": "I made all the fire effects on the torches and traps, the wind effects, and the casting circle that opens when the bird is brought to life. I also animated the dandelion seeds that drift out of the light shafts."
+      },
+      [
+       "hermes-casting-circle",
+       {
+        "tr": "VFX’leri yakından gör",
+        "en": "See the VFX up close"
+       }
+      ]
+     ],
+     [
+      {
+       "tr": "Renk ve stil",
+       "en": "Color and style"
+      },
+      {
+       "tr": "Işığı ve genel renkleri, fantastik sanat tasvirlerinden ilham alarak yumuşak ve stilize seçtim.",
+       "en": "I kept the light and overall colors soft and stylized, inspired by fantasy art."
+      }
+     ],
+     [
+      {
+       "tr": "Derinlik",
+       "en": "Depth"
+      },
+      {
+       "tr": "Platformların altındaki kayaları sculpt ettim, boşluk hissini Volumetric Fog ile güçlendirdim.",
+       "en": "I sculpted the rocks below the platforms and used Volumetric Fog to strengthen the sense of depth."
+      }
+     ],
+     [
+      {
+       "tr": "Okunabilirlik",
+       "en": "Readability"
+      },
+      {
+       "tr": "Kutuların üzerindeki alev ve rüzgar ikonlarına emissive verdim. Oyuncu tuzağın türünü daha kolay kavrar.",
+       "en": "I made the fire and wind icons on the boxes emissive, so players can recognize the type of trap more easily."
+      }
+     ]
+    ],
+    "text": {
+     "tr": [
+      "Asset yerleştirme, mekan detayları ve çevresel hikaye anlatımı da bana ait."
+     ],
+     "en": [
+      "I also did the asset placement, set dressing and environmental storytelling."
+     ]
+    },
+    "clips": [
+     {
+      "title": {
+       "tr": "Labirentin içinden",
+       "en": "Inside the labyrinth"
+      },
+      "items": [
+       [
+        "assets/works/hermes-minotaur/ucus.mp4",
+        {
+         "tr": "Kuş bakışı labirent",
+         "en": "The labyrinth from above"
+        },
+        {
+         "tr": "Koridorlar ve mor meşaleler, kuşla uçarken.",
+         "en": "Corridors and violet torches, seen while flying as a bird."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/ayna.mp4",
+        {
+         "tr": "Işık ve gölge",
+         "en": "Light and shadow"
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/oda.mp4",
+        {
+         "tr": "Kapının ardındaki oda",
+         "en": "The room behind the door"
+        },
+        {
+         "tr": "İki mor alev ve tek ışık huzmesi, ortadaki kaideyi öne çıkarır.",
+         "en": "Two violet flames and a single beam draw the eye to the pedestal."
+        }
+       ]
+      ]
+     },
+     {
+      "title": {
+       "tr": "Işık ve detay",
+       "en": "Light and detail"
+      },
+      "items": [
+       [
+        "assets/works/hermes-minotaur/03.jpg",
+        {
+         "tr": "Dış görünüm",
+         "en": "Exterior"
+        },
+        {
+         "tr": "Labirentin girişi ve çevresi.",
+         "en": "The entrance and its surroundings."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/04.jpg",
+        {
+         "tr": "Avlu",
+         "en": "Courtyard"
+        },
+        {
+         "tr": "Gün ışığı ile meşale ışığı bir arada.",
+         "en": "Daylight and torchlight together."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/09.jpg",
+        {
+         "tr": "Yeşil amblemler",
+         "en": "Green emblems"
+        },
+        {
+         "tr": "Karanlık bölümde parlayan taş bloklar.",
+         "en": "Glowing stone blocks in the dark section."
+        }
+       ],
+       [
+        "assets/works/hermes-minotaur/12.jpg",
+        {
+         "tr": "Duvar resmi",
+         "en": "Wall painting"
+        },
+        {
+         "tr": "İki meşalenin aydınlattığı duvar resmi.",
+         "en": "A wall painting lit by two torches."
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "pace": {
+   "src": "assets/works/hermes-minotaur/oynanis.mp4",
+   "altyazi": 16,
+   "map": "assets/works/hermes-minotaur/harita.webp",
+   "size": [
+    1080,
+    1384
+   ],
+   "son": 232.9,
+   "giris": [
+    49.5,
+    94
+   ],
+   "ad": {
+    "tr": "3D bölüm",
+    "en": "3D level"
+   },
+   "simgeler": [
+    [
+     60.2,
+     77.9,
+     "heykel",
+     9
+    ],
+    [
+     53.7,
+     47.4,
+     "heykel",
+     101.5
+    ],
+    [
+     66.2,
+     8.7,
+     "heykel",
+     157.5
+    ],
+    [
+     23.4,
+     61.6,
+     "kus",
+     20
+    ],
+    [
+     74.1,
+     68.4,
+     "kus",
+     113
+    ],
+    [
+     64.8,
+     46.7,
+     "ruzgarb",
+     61
+    ],
+    [
+     52,
+     63.2,
+     "ruzgarb",
+     90
+    ],
+    [
+     46.8,
+     50.7,
+     "alev",
+     48
+    ],
+    [
+     41.7,
+     62,
+     "alev",
+     43
+    ],
+    [
+     52,
+     70.7,
+     "alev",
+     86
+    ],
+    [
+     56.7,
+     53.5,
+     "ruzgar",
+     72
+    ],
+    [
+     40.7,
+     53.9,
+     "ruzgar",
+     47
+    ],
+    [
+     44.4,
+     74.5,
+     "kapi",
+     23
+    ],
+    [
+     65.4,
+     56.2,
+     "kapi",
+     117
+    ],
+    [
+     52.8,
+     21.7,
+     "kapi",
+     206
+    ],
+    [
+     73.1,
+     4.9,
+     "cerceve",
+     150
+    ],
+    [
+     75.5,
+     27.5,
+     "ipucu",
+     170
+    ],
+    [
+     85.9,
+     88.7,
+     "ipucu",
+     184
+    ],
+    [
+     25.5,
+     85.3,
+     "ipucu",
+     198
+    ],
+    [
+     52.5,
+     13.6,
+     "parca",
+     216
+    ]
+   ],
+   "plan": {
+    "map": "assets/works/hermes-minotaur/plan.webp",
+    "ad": {
+     "tr": "2D plan",
+     "en": "2D layout"
+    },
+    "giris": [
+     50.8,
+     93
+    ],
+    "yerler": [
+     [
+      50.8,
+      87.2
+     ],
+     [
+      44.3,
+      65.7
+     ],
+     [
+      56.1,
+      59.7
+     ],
+     [
+      79.7,
+      63.5
+     ],
+     [
+      84.5,
+      8.4
+     ],
+     [
+      36.6,
+      7
+     ]
+    ],
+    "simgeler": [
+     [
+      59.3,
+      87,
+      "heykel",
+      9
+     ],
+     [
+      37,
+      55.2,
+      "heykel",
+      101.5
+     ],
+     [
+      79.3,
+      2.9,
+      "heykel",
+      157.5
+     ],
+     [
+      18.9,
+      64,
+      "kus",
+      20
+     ],
+     [
+      62.6,
+      74,
+      "kus",
+      113
+     ],
+     [
+      58.5,
+      80.6,
+      "ruzgarb",
+      61
+     ],
+     [
+      50,
+      70.8,
+      "alev",
+      43
+     ],
+     [
+      41.1,
+      76.2,
+      "kapi",
+      23
+     ],
+     [
+      68.1,
+      63.5,
+      "kapi",
+      117
+     ],
+     [
+      49.2,
+      21.3,
+      "kapi",
+      206
+     ],
+     [
+      88.3,
+      2.8,
+      "cerceve",
+      150
+     ],
+     [
+      79.3,
+      74,
+      "ipucu",
+      170
+     ],
+     [
+      91.9,
+      85.7,
+      "ipucu",
+      184
+     ],
+     [
+      16.7,
+      85.4,
+      "ipucu",
+      198
+     ],
+     [
+      48.8,
+      7.1,
+      "parca",
+      216
+     ]
+    ]
+   },
+   "mekanikler": [
+    [
+     "heykel",
+     9,
+     {
+      "tr": "Kuşu kontrol etme",
+      "en": "Controlling the bird"
+     },
+     {
+      "tr": "Heykelin yanında büyüyle kuşa geçilir, labirent yukarıdan gözlenir.",
+      "en": "Next to a statue, magic puts the player in the bird to scout from above."
+     }
+    ],
+    [
+     "kus",
+     20,
+     {
+      "tr": "Kuş butonu",
+      "en": "Bird button"
+     },
+     {
+      "tr": "Yalnızca kuşun ulaşabildiği butonlar kapıları açar.",
+      "en": "Buttons only the bird can reach open the doors."
+     }
+    ],
+    [
+     "platform",
+     41,
+     {
+      "tr": "Hareketli platformlar",
+      "en": "Moving platforms"
+     },
+     {
+      "tr": "Hermes kısalan zıplayışıyla boşluğun üstünden geçer.",
+      "en": "Hermes crosses the void with a shortened jump."
+     }
+    ],
+    [
+     "alev",
+     44,
+     {
+      "tr": "Alev tuzağı",
+      "en": "Flamethrower"
+     },
+     {
+      "tr": "Alevin yönünü okuyup doğru anda geçmek gerekir.",
+      "en": "Read the direction of the flame and pass at the right moment."
+     }
+    ],
+    [
+     "ruzgar",
+     48,
+     {
+      "tr": "Rüzgar tuzağı",
+      "en": "Wind thrower"
+     },
+     {
+      "tr": "Rüzgar, oyuncuyu platformdan iter.",
+      "en": "The wind pushes the player off the platform."
+     }
+    ],
+    [
+     "ruzgarb",
+     61,
+     {
+      "tr": "Rüzgar butonu",
+      "en": "Wind button"
+     },
+     {
+      "tr": "Hermes üzerine basınca yeni bir yol açılır.",
+      "en": "Stepping on it opens a new way."
+     }
+    ],
+    [
+     "cerceve",
+     175.8,
+     {
+      "tr": "Çerçeve çevirme",
+      "en": "Rotating frames"
+     },
+     {
+      "tr": "Çerçeveler, gizli resimlerdeki yöne çevrilir.",
+      "en": "Frames are turned to match the hidden paintings."
+     }
+    ]
+   ],
+   "notlar": [
+    [
+     9,
+     16,
+     {
+      "tr": "Hermes kuşu büyüyle kontrol eder ve çevreyi yukarıdan görür.",
+      "en": "Hermes controls the bird with magic and sees the area from above."
+     }
+    ],
+    [
+     19.5,
+     26.5,
+     {
+      "tr": "Kuş butona konar, ilk kapı açılır.",
+      "en": "The bird lands on the button and the first door opens."
+     }
+    ],
+    [
+     42,
+     50,
+     {
+      "tr": "Hareketli platformlarda alevden ve rüzgardan kaçılır.",
+      "en": "Dodging fire and wind on moving platforms."
+     }
+    ],
+    [
+     62,
+     70,
+     {
+      "tr": "İlk rüzgar butonu kapalı geçidi açar.",
+      "en": "The first wind button opens a closed passage."
+     }
+    ],
+    [
+     91.5,
+     101,
+     {
+      "tr": "İkinci rüzgar butonu gizli kuş butonunu ortaya çıkarır.",
+      "en": "The second wind button reveals the hidden bird button."
+     }
+    ],
+    [
+     107,
+     118.5,
+     {
+      "tr": "Kuş delikten geçip butona konar, çıkış açılır.",
+      "en": "The bird flies through the hole, lands on the button and the exit opens."
+     }
+    ],
+    [
+     140,
+     145,
+     {
+      "tr": "Hedef kapı burada kilitli görülür.",
+      "en": "The goal door is seen here, still locked."
+     }
+    ],
+    [
+     150,
+     157,
+     {
+      "tr": "Üç çerçevenin doğru yönünü bulmak gerekir.",
+      "en": "The right direction for three frames must be found."
+     }
+    ],
+    [
+     170,
+     175.5,
+     {
+      "tr": "İpucu, labirentte saklı resimlerdedir.",
+      "en": "The clue is in paintings hidden in the labyrinth."
+     }
+    ],
+    [
+     205,
+     212,
+     {
+      "tr": "Üçüncü çerçeve de doğru yönde: büyük kapı açılır.",
+      "en": "The third frame is right too: the big door opens."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.16
+    ],
+    [
+     0.35,
+     0.1
+    ],
+    [
+     0.8,
+     0.3
+    ],
+    [
+     1.15,
+     0.52
+    ],
+    [
+     1.5,
+     0.84
+    ],
+    [
+     1.75,
+     0.72
+    ],
+    [
+     2,
+     0.5
+    ],
+    [
+     2.4,
+     0.74
+    ],
+    [
+     2.7,
+     0.94
+    ],
+    [
+     3,
+     0.4
+    ],
+    [
+     3.4,
+     0.12
+    ],
+    [
+     4,
+     0.28
+    ],
+    [
+     4.5,
+     0.5
+    ],
+    [
+     5,
+     0.62
+    ],
+    [
+     5.25,
+     0.8
+    ],
+    [
+     5.6,
+     0.36
+    ],
+    [
+     6,
+     0.06
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      55.6,
+      86.1
+     ],
+     "his": {
+      "tr": "Merak",
+      "en": "Curiosity"
+     },
+     "ad": {
+      "tr": "Kuşla keşif",
+      "en": "Scouting as a bird"
+     },
+     "ne": {
+      "tr": "Hermes girişte kuş heykelini bulur, kuşu büyüyle kontrol eder ve tepedeki butona konarak ilk kapıyı açar.",
+      "en": "At the entrance, Hermes finds a bird statue, takes control of the bird with magic and lands on a hilltop button to open the first door."
+     },
+     "neden": {
+      "tr": "Ana mekanik tehlikesiz bir yerde öğrenilir. Yukarıdan bakış, labirentin büyüklüğünü de gösterir.",
+      "en": "The core mechanic is learned in a safe spot. The view from above also shows how big the labyrinth is."
+     }
+    },
+    {
+     "t": 30,
+     "yer": [
+      44.3,
+      68.1
+     ],
+     "his": {
+      "tr": "Baskı",
+      "en": "Pressure"
+     },
+     "ad": {
+      "tr": "Lanetli mühür",
+      "en": "The cursed seal"
+     },
+     "ne": {
+      "tr": "Mühür zıplamayı kısaltır. Oyuncu hareketli platformlarda alevden ve rüzgardan kaçar.",
+      "en": "The seal shortens the jump. The player crosses moving platforms while dodging fire and wind."
+     },
+     "neden": {
+      "tr": "Oyuncunun en güvendiği yetenek zayıflar, her zıplayış bir karara dönüşür.",
+      "en": "The ability the player trusts most gets weaker, so every jump becomes a decision."
+     }
+    },
+    {
+     "t": 58.5,
+     "yer": [
+      60.4,
+      62.2
+     ],
+     "his": {
+      "tr": "Odak",
+      "en": "Focus"
+     },
+     "ad": {
+      "tr": "Gizli kuş butonu",
+      "en": "The hidden bird button"
+     },
+     "ne": {
+      "tr": "İki rüzgar butonu yolu açar ve duvarın arkasındaki kuş butonunu ortaya çıkarır. Kuş delikten geçip butona konar.",
+      "en": "Two wind buttons open the way and reveal a bird button behind the wall. The bird flies through a hole to land on it."
+     },
+     "neden": {
+      "tr": "Hermes ve kuş tek bulmacada birleşir. Kamera, her butonun neyi açtığını gösterir.",
+      "en": "Hermes and the bird come together in one puzzle. The camera shows what each button opens."
+     }
+    },
+    {
+     "t": 127.3,
+     "yer": [
+      74.1,
+      59
+     ],
+     "his": {
+      "tr": "Rahatlama",
+      "en": "Relief"
+     },
+     "ad": {
+      "tr": "Lanet kalkar",
+      "en": "The curse lifts"
+     },
+     "ne": {
+      "tr": "İkinci mühür zıplamayı geri verir. Oyuncu açık havadaki koridorlarda koşar ve büyük kilitli kapıyı görür.",
+      "en": "A second seal restores the jump. The player runs through open-air corridors and sees the big locked door."
+     },
+     "neden": {
+      "tr": "Yoğun bölümden sonra nefes payı. Hedef, çözümden önce görünür.",
+      "en": "Room to breathe after the intense section. The goal is seen before its solution."
+     }
+    },
+    {
+     "t": 145.3,
+     "yer": [
+      74.1,
+      13.4
+     ],
+     "his": {
+      "tr": "Keşif",
+      "en": "Discovery"
+     },
+     "ad": {
+      "tr": "Çerçeve bulmacası",
+      "en": "The frame puzzle"
+     },
+     "ne": {
+      "tr": "Üç çerçevenin doğru yönü, labirentte saklı üç resimdedir. Oyuncu kuşla resimleri arar, dönüp çerçeveleri çevirir.",
+      "en": "Three paintings hidden in the labyrinth show how the three frames should be turned. The player finds them as a bird, then rotates the frames."
+     },
+     "neden": {
+      "tr": "Kuş bu kez kapı açmak için değil, bilgi toplamak için uçar. Labirent bir arama alanına dönüşür.",
+      "en": "This time the bird flies for information, not to open a door. The labyrinth becomes a place to search."
+     }
+    },
+    {
+     "t": 204.9,
+     "yer": [
+      45.4,
+      17.1
+     ],
+     "his": {
+      "tr": "Zafer",
+      "en": "Triumph"
+     },
+     "ad": {
+      "tr": "Kutsal parça",
+      "en": "The sacred piece"
+     },
+     "ne": {
+      "tr": "Üç resim doğru yöne gelince büyük kapı açılır. Oyuncu ışığın altındaki kutsal parçayı alır.",
+      "en": "When all three frames are right, the big door opens. The player takes the sacred piece from under the light."
+     },
+     "neden": {
+      "tr": "Daha önce kilitli görülen kapı ödüle açılır. Oda sakindir, bütün dikkat parçadadır.",
+      "en": "The door seen locked earlier now opens to the reward. The room is calm, so all attention goes to the piece."
+     }
+    }
    ]
   },
   "credit": {
-   "tr": "3D modeller diğer ekip üyeleri tarafından yapıldı.",
-   "en": "3D models were created by other team members."
+   "tr": "Kayalar dışındaki 3D modeller diğer ekip üyeleri tarafından yapıldı.",
+   "en": "All 3D models except the rocks were created by other team members."
   }
  },
  {
