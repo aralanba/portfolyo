@@ -141,9 +141,10 @@ const award = () => L(SITE.award.name) ? `<p><strong>${e(L(SITE.award.note))}:</
 /* Başlık yanındaki göz: Dream Center logosundan. Bebek fareyi izler, ara ara kırpar, tıklayınca da kırpar. */
 const GOZ = 'M125.7 195.7C137.9 187.9 149.3 184.3 163.6 184.3C179.3 185 190.7 195 198.6 213.6C186.4 217.1 172.1 212.1 157.9 207.1C146.4 203.6 136.4 200 125.7 195.7Z';
 const goz = () => `<svg class="goz" viewBox="0 0 360 360" aria-hidden="true"><defs><clipPath id="gk"><path d="${GOZ}"/></clipPath><clipPath id="gb"><circle cx="165" cy="198" r="19"/></clipPath><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8d6a55"/><stop offset=".55" stop-color="#f0cf9c"/></linearGradient></defs><image href="assets/ikonlar/goz.webp" width="360" height="360"/><g clip-path="url(#gk)"><path d="${GOZ}" fill="url(#gd)"/><g class="bebek"><circle cx="165" cy="198" r="19.500" fill="#20152a"/><g clip-path="url(#gb)"><image href="assets/ikonlar/goz.webp" width="360" height="360" clip-path="url(#gk)"/></g></g><path class="kapak" d="M115 146H210V218Q160 222 115 196Z" fill="#c79b5e" stroke="#2a1830" stroke-width="5"/></g></svg>`;
-/* Alevli Yumurta: içindeki kıvrımlar ortadan tepeye yükselir, kenarlardan basamak basamak iner; fare yaklaşınca hızlanıp parlar. Aura İksiri: sıvısı çalkalanır, tıklayınca kabarcık çıkarır. */
+/* Alevli Yumurta: içindeki kıvrımlar ortadan tepeye yükselir, kenarlardan basamak basamak iner; fare yaklaşınca hızlanıp parlar. */
 const yumurta = () => '<span class="sus yumurta" aria-hidden="true"><img src="assets/ikonlar/yumurta.webp?v=3" width="266" height="290" alt=""></span>';
-const iksir = () => { const im = '<image href="assets/ikonlar/iksir.webp" width="210" height="360"/>'; return `<svg class="sus iksir" viewBox="0 0 210 360" aria-hidden="true"><defs><clipPath id="ik"><ellipse cx="105" cy="277" rx="76" ry="55"/></clipPath><clipPath id="if"><path d="M50 0H160V66H50Z"/></clipPath></defs>${im}<g clip-path="url(#ik)"><g class="sivi">${im}</g>${[[72, 5, 0], [96, 3.5, .25], [118, 6, .1], [138, 4, .4], [84, 3, .55], [126, 3, .7]].map(([x, r, d]) => `<circle class="kabarcik" cx="${x}" cy="318" r="${r}" style="animation-delay:${d}s"/>`).join('')}</g><g class="mum" clip-path="url(#if)">${im}</g></svg>`; };
+/* Koşan kedi: Alp'in çizdiği altı koşu karesi (kedi.webp, yan yana). Bölüm görününce sağdan koşup gelir, durunca göz kırpar. Tıklayınca yarı yarıya olasılıkla ya bir tur atar ya da başlığın son harfine sürtünür, kalp çıkar ve yerine döner. */
+const kedi = () => '<span class="sus kedi" aria-hidden="true"><span class="kk"></span></span>';
 const geri = (u, ad) => `<a class="back" href="${u}">${OK}<span>${ad}</span></a>`;
 const home = () => geri(url('index.html'), t('homeP'));
 const OK = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 8h-11M7 3.500 2.500 8 7 12.500"/></svg>';
@@ -154,7 +155,7 @@ const pages = {
 ${winner(shown.find(w => w.id === SITE.award.work))}<section class="band light" id="alanlar"><div class="in"><div class="head"><div class="hi"><h2>${t('doors')}</h2>${goz()}</div><p>${t('doorsP')}</p></div>${GROUPS.map(g => `<div class="door" data-g="${g.id}"><div><h3><a href="${url('isler.html', { c: g.id })}">${e(L(g.name))}</a></h3><p>${e(L(g.line))}</p></div><ul>${Object.entries(g.subs).map(([k, n]) => [k, n, shown.filter(w => w.tags.includes(k)).length]).filter(x => x[2]).map(([k, n, c]) => `<li><a class="chip" href="${url('isler.html', { c: g.id, s: k })}">${e(L(n))} <small>${c}</small></a></li>`).join('')}</ul></div>`).join('')}</div></section>
 <section class="band" id="one-cikan"><div class="in"><div class="head"><div class="hi"><h2>${t('feat')}</h2>${yumurta()}</div><span class="alevok" aria-hidden="true"></span><a class="more" href="${url('isler.html')}">${t('allWorks')} (${shown.length})</a></div><div class="grid feat">${shown.filter(w => w.featured).map(w => card(w)).join('')}</div></div></section>
 <section class="band light" id="ui"><div class="in"><div class="head"><h2>UI</h2><p>${t('uiP')}</p></div><div class="stage${demos.length > 1 ? '' : ' one'}"><div id="uiframe"${demos.length > 1 ? ' role="tabpanel" aria-label="UI"' : ''}>${frame(demos[0])}</div>${demos.length > 1 ? `<div class="tabs" role="tablist" aria-label="UI">${demos.map((d, i) => `<button type="button" role="tab" id="tab-${e(d.id)}" aria-controls="uiframe" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-demo="${i}"><b>${e(d.title)}</b><span>${e(L(d.hint))}</span></button>`).join('')}</div>` : ''}</div><div class="under" id="uiunder">${under(demos[0])}</div></div></section>
-<section class="band dark2" id="oyunlar"><div class="in"><div class="head"><div class="hi"><h2>${t('games')}</h2>${iksir()}</div></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
+<section class="band dark2" id="oyunlar"><div class="in"><div class="head"><div class="hi"><h2>${t('games')}</h2>${kedi()}</div></div><div class="games">${Object.entries(GAMES).map(([k, g]) => { const n = shown.filter(w => w.game === k).length; return n || g.url || SITE.draft ? `<div><h3>${e(g.name)}</h3><p>${L(g.line) ? e(L(g.line)) : todo('noLine')}</p><span>${n ? `<a class="more" href="${url('isler.html', { g: k })}">${t('gameWorks', n)}</a>` : ''}${g.url ? ext(g.url, t('play'), 'more') : ''}</span></div>` : ''; }).join('')}</div></div></section>
 <section class="band"><div class="in me${SITE.portrait ? '' : ' solo'}">${face()}<div class="body"><h2>${t('about')}</h2>${L(SITE.about).map(p => `<p>${e(p)}</p>`).join('')}${award()}<p><a class="btn alt" href="${url('hakkimda.html')}">${t('moreAbout')}</a></p></div></div></section>`;
   },
   works() {
@@ -574,7 +575,46 @@ c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),i*.45);c.rgb+=c.rgb*i*(.1+g*.2)+vec3(1
   s.addEventListener('click', () => { itme = .08; });
   return { basla, ciz };
 };
-document.querySelectorAll('.sus').forEach(s => {
+document.querySelectorAll('.kedi').forEach(s => {
+  if (efekt === '0') return; // hassas modda koşmaz, yalnızca gizli sürpriz çalışır
+  const kk = s.firstElementChild, HIZ = 560; let mesgul = false, geldi = false;
+  if (!efektsiz) s.classList.add('bekle');
+  const kos = (a, b, ters) => { kk.style.setProperty('--yon', ters ? -1 : 1); s.classList.add('kosu'); return s.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], { duration: Math.abs(b - a) / HIZ * 1000, fill: 'forwards' }); };
+  const tur = async gelis => {
+    if (mesgul) return; mesgul = true;
+    const r = s.getBoundingClientRect(), uz = Math.max(innerWidth - r.left + 30, r.width);
+    try { let k; if (!gelis) { k = kos(0, uz); await k.finished; } const d = kos(uz, 0, true); s.classList.remove('bekle'); await d.finished; k?.cancel(); d.cancel(); } catch {}
+    s.classList.remove('bekle', 'kosu'); kk.style.setProperty('--yon', 1); mesgul = false;
+  };
+  const kalp = (sol, ust) => { const h = document.createElement('span'); h.className = 'kalp'; h.innerHTML = '<svg viewBox="0 0 24 22" width="100%"><path d="M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14Z"/></svg>'; h.style.left = sol; h.style.top = ust; s.append(h); void h.offsetWidth; h.classList.add('gor'); setTimeout(() => h.remove(), 1900); };
+  const surtun = async () => {
+    if (mesgul) return; mesgul = true;
+    const h = s.previousElementSibling, m = document.createRange(), n = h.firstChild; m.setStart(n, n.length - 1); m.setEnd(n, n.length);
+    const o = m.getBoundingClientRect(), r = s.getBoundingClientRect(), x = o.right + 6 - r.width * .04 - r.left, dy = o.top + o.height * .56 - r.top - r.height * .6, L = [];
+    const git = (a, b, sure, gecis = 'ease-in-out') => { const k = s.animate(Array.isArray(a) ? a : [{ transform: a }, { transform: b }], { duration: sure, fill: 'forwards', easing: gecis }); L.push(k); return k.finished; }, yer = (ek = '') => `translate(${x}px,${dy}px)${ek}`, sure = Math.max(420, Math.hypot(x, dy) / 190 * 1000);
+    try {
+      kk.style.setProperty('--yon', -1); s.classList.add('kosu'); await git('translate(0,0)', yer(), sure);
+      s.classList.remove('kosu'); s.classList.add('mutlu');
+      kalp('4%', '4%');
+      await git([[0, 1], [4, .97], [5, 1.035], [4, .965], [5, 1.03], [0, 1]].map(([egim, boy]) => ({ transform: yer(` skewX(${egim}deg) scaleY(${boy})`), easing: 'ease-in-out' })), 0, 2300, 'linear'); // ayaklar yerde, baş harfe yaslanıp yukarı aşağı sürter
+      s.classList.remove('mutlu'); kk.style.setProperty('--yon', 1); s.classList.add('kosu'); await git(yer(), 'translate(0,0)', sure);
+    } catch {}
+    L.forEach(k => k.cancel()); s.classList.remove('kosu', 'mutlu'); kk.style.setProperty('--yon', 1); mesgul = false;
+  };
+  if (!efektsiz) new IntersectionObserver(l => { const i = l[l.length - 1].isIntersecting; s.classList.toggle('canli', i); if (i && !geldi) { geldi = true; tur(true); if (SES.acik) SES.miyavAl(); } }, { threshold: .6 }).observe(s.parentElement);
+  /* Gizli sürpriz: kedi ekrandayken Maskbound Meow'a giden bir bağlantıya basılınca yerinde sevinir, sayfa ondan sonra açılır. */
+  let gec = false, sevinc = false;
+  addEventListener('click', ev => {
+    const a = ev.target.closest?.('a[href*="maskbound"]'), r = s.getBoundingClientRect();
+    if (gec || !a || (mesgul && !sevinc) || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || r.bottom < 70 || r.top > innerHeight - r.height / 2) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); if (sevinc) return;
+    mesgul = sevinc = true; s.classList.add('mutlu'); kalp('66%', '-4%');
+    const bekle = ms => new Promise(r => setTimeout(r, ms)), ses = Promise.resolve(SES.cal('kedi')).then(() => bekle(80)).catch(() => {}); // aynı sekmede açılıyorsa miyav bitsin, yoksa sayfa değişince kesilir
+    Promise.all([bekle(900), a.target ? 0 : Promise.race([ses, bekle(2400)])]).then(() => { s.classList.remove('mutlu'); mesgul = sevinc = false; gec = true; a.click(); gec = false; });
+  }, true);
+  if (!efektsiz) s.addEventListener('click', () => { if (mesgul) return; SES.cal('kedi'); Math.random() < .5 ? tur() : surtun(); });
+});
+document.querySelectorAll('.sus:not(.kedi)').forEach(s => {
   if (efektsiz) return;
   const calkala = () => { s.classList.remove('calka'); void s.getBoundingClientRect(); s.classList.add('calka'); };
   const gir = s.matches('.yumurta') && girdap(s);

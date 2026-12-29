@@ -1,4 +1,4 @@
-/* Sitenin sesleri: hepsi burada kodla üretilir, ses dosyası yoktur. Yalnızca ziyaretçi bir şeye basınca çalar; menüdeki düğmeyle kapanır.
+/* Sitenin sesleri: kedinin miyavı dışında hepsi burada kodla üretilir. Yalnızca ziyaretçi bir şeye basınca çalar; menüdeki düğmeyle kapanır.
    Yeni ses eklemek için SESLER'e bir satır yaz, sonra SES.cal('ad') de. t: başlama anı (saniye). */
 const SES = (() => {
   const kur = c => { // ses yolu: kaynaklar → (yankı) → ana düzey → sınırlayıcı
@@ -21,7 +21,11 @@ const SES = (() => {
     for (const [kat, tur] of [[1, 'sawtooth'], [1.013, 'sawtooth'], [.5, 'triangle']]) { const o = A.c.createOscillator(); o.type = tur; cizgi(o.frequency, t, d, perde.map(p => p * kat)); dg.connect(o.frequency); agiz.forEach(s => o.connect(s)); o.start(t); o.stop(t + d + .02); }
     [2.98, 4.51].forEach((k, i) => ton(A, t + d * (.25 + i * .22), .7, [perde[1] * k, perde[1] * k * .985], .012, { yanki: 2, on: .004 }));
   };
+  /* Kedinin miyavı gerçek bir kayıt (CC0, kaynağı GORSEL-KAYNAKLARI.md'de). Dosya, kedi görününce bir kez iner. */
+  let miyav;
+  const miyavAl = () => miyav ||= fetch('assets/ses/miyav.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => { miyav = null; });
   const SESLER = {
+    kedi: async (A, t) => { A.miyav ||= await miyavAl().then(b => b && A.c.decodeAudioData(b.slice(0))); if (!A.miyav) return; const b = A.c.createBufferSource(), g = A.c.createGain(); b.buffer = A.miyav; b.playbackRate.value = .96 + Math.random() * .1; g.gain.value = .9; b.connect(g).connect(A.ana); b.start(Math.max(t, A.c.currentTime)); await new Promise(r => { b.onended = r; }); }, // çalma bitince çözülür
     // göz
     goz_saskin: (A, t) => goz(A, t, .5, [150, 330, 290], [320, 760, 520], [800, 1250, 950]),
     goz_cekis: (A, t) => goz(A, t, .95, [120, 250, 205, 165], [300, 420, 700, 330], [700, 850, 1150, 640]),
@@ -62,9 +66,9 @@ const SES = (() => {
   };
   let c, A, acik = false; try { acik = localStorage.getItem('ses') === '1'; } catch {} // ses kapalı başlar, ziyaretçi açar
   return {
-    SESLER, kur, get acik() { return acik; },
+    SESLER, kur, miyavAl, get acik() { return acik; },
     // geç: saniye cinsinden gecikme; ek: sese özel ayarlar
-    cal(ad, gec = 0, ...ek) { if (!acik || !(window.AudioContext && window.StereoPannerNode)) return; try { if (!c) { c = new AudioContext(); A = kur(c); } if (c.state === 'suspended') c.resume(); SESLER[ad](A, c.currentTime + .015 + gec, ...ek); } catch {} },
+    cal(ad, gec = 0, ...ek) { if (!acik || !(window.AudioContext && window.StereoPannerNode)) return; try { if (!c) { c = new AudioContext(); A = kur(c); } if (c.state === 'suspended') c.resume(); return SESLER[ad](A, c.currentTime + .015 + gec, ...ek); } catch {} },
     // basılı tutma: dolduğu sürece yükselen kor sesi; ayar(0..1) yükseltir, bit() söndürür
     dolum() {
       if (!acik || !(window.AudioContext && window.StereoPannerNode)) return null;
