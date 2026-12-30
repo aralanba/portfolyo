@@ -2026,6 +2026,427 @@ const WORKS = [
     "The player takes control of Blake, who begins the game in a church located in limbo. The church’s guardian ghost hunts sinful souls; the player hides under tables, takes cover behind environmental assets, and crosses a magical boundary line that the ghost cannot pass.",
     "The main objective is to reach safe rooms that are inaccessible to the ghost, complete the Potion and Button puzzle rooms, and place the stained-glass key fragments into the door before the ghost catches Blake."
    ]
+  },
+  "yas": {
+   "ad": {
+    "tr": "Yaşlanma: hatanın bedeli",
+    "en": "Aging: the price of a mistake"
+   },
+   "video": "assets/works/hallowed-ghost-chase/yaslanma.mp4",
+   "text": {
+    "tr": [
+     "Oyunun en önemli mekaniği yaşlanmadır. Hayalet Blake’i her yakaladığında 5 yaş alır ve rünün yanından yeniden başlar.",
+     "Yaş ilerledikçe ekrandaki karıncalanma artar, renkler solar. Yani her hata, etrafı görmeyi biraz daha zorlaştırır."
+    ],
+    "en": [
+     "Aging is the most important mechanic of the game. Each time the ghost catches Blake, he ages 5 years and starts again next to the rune.",
+     "As he gets older, the screen grows grainier and the colors fade. So every mistake makes it a little harder to see."
+    ]
+   },
+   "vn": {
+    "tr": "Yakalanma anı: 25 yaşından 30 yaşına",
+    "en": "Getting caught: from age 25 to 30"
+   },
+   "kn": {
+    "tr": "Aynı oda, dört farklı yaş",
+    "en": "The same room at four different ages"
+   },
+   "kareler": [
+    [
+     25,
+     "assets/works/hallowed-ghost-chase/yas-25.webp"
+    ],
+    [
+     30,
+     "assets/works/hallowed-ghost-chase/yas-30.webp"
+    ],
+    [
+     35,
+     "assets/works/hallowed-ghost-chase/yas-35.webp"
+    ],
+    [
+     40,
+     "assets/works/hallowed-ghost-chase/yas-40.webp"
+    ]
+   ]
+  },
+  "pace": {
+   "src": "assets/works/hallowed-ghost-chase/oynanis.mp4",
+   "altyazi": 10,
+   "map": "assets/works/hallowed-ghost-chase/harita.webp",
+   "size": [
+    1520,
+    1110
+   ],
+   "son": 218,
+   "giris": [
+    16.3,
+    96.4
+   ],
+   "cikis": [
+    5.1,
+    20.8
+   ],
+   "simgeler": [
+    [
+     70.7,
+     21.7,
+     "esya",
+     38
+    ],
+    [
+     46.5,
+     6.8,
+     "masa",
+     70
+    ],
+    [
+     58,
+     52.2,
+     "run",
+     87
+    ],
+    [
+     58.3,
+     88.9,
+     "vitray",
+     124.5
+    ],
+    [
+     90.3,
+     24.2,
+     "vitray",
+     190
+    ],
+    [
+     8.9,
+     12.7,
+     "vkapi",
+     211
+    ]
+   ],
+   "mekanikler": [
+    [
+     "esya",
+     38,
+     {
+      "tr": "Eşyaların arkası",
+      "en": "Behind objects"
+     },
+     {
+      "tr": "Haritada mavi üçgenle gösterilen eşyaların arkasına eğilen oyuncu görünmez.",
+      "en": "Crouching behind the objects marked with blue triangles keeps the player out of sight."
+     }
+    ],
+    [
+     "masa",
+     70,
+     {
+      "tr": "Masanın altı",
+      "en": "Under tables"
+     },
+     {
+      "tr": "Emekleyerek girilir, hayalet önünden geçer.",
+      "en": "The player crawls in and the ghost passes by."
+     }
+    ],
+    [
+     "run",
+     87,
+     {
+      "tr": "Büyülü rün",
+      "en": "Magical rune"
+     },
+     {
+      "tr": "Oyunu kaydeder. Hayalet sınırını geçemez.",
+      "en": "It saves the game, and the ghost cannot cross its boundary."
+     }
+    ],
+    [
+     "vitray",
+     124.5,
+     {
+      "tr": "Vitray parçaları",
+      "en": "Glass pieces"
+     },
+     {
+      "tr": "Her bulmaca odası bir parça kazandırır.",
+      "en": "Each puzzle room rewards one piece."
+     }
+    ],
+    [
+     "vkapi",
+     211,
+     {
+      "tr": "Vitray kapı",
+      "en": "Stained-glass door"
+     },
+     {
+      "tr": "İki parça yerine konunca açılır.",
+      "en": "It opens once both pieces are in place."
+     }
+    ]
+   ],
+   "notlar": [
+    [
+     9,
+     14,
+     {
+      "tr": "Anahtar bulunur, kilisenin kapısı açılır.",
+      "en": "The key is found and the church door opens."
+     }
+    ],
+    [
+     30,
+     36,
+     {
+      "tr": "Hayalet görünür: kaçıp saklanmak gerekir.",
+      "en": "The ghost appears: time to run and hide."
+     }
+    ],
+    [
+     70,
+     77,
+     {
+      "tr": "Masanın altında hayaletin geçmesi beklenir.",
+      "en": "Waiting under the table for the ghost to pass."
+     }
+    ],
+    [
+     86.5,
+     91,
+     {
+      "tr": "Hayalet rünün sınırını geçemez.",
+      "en": "The ghost cannot cross the rune."
+     }
+    ],
+    [
+     159.5,
+     166,
+     {
+      "tr": "Ekrandaki buton sırası ezberlenir.",
+      "en": "The button sequence on the screen is memorized."
+     }
+    ],
+    [
+     189,
+     194,
+     {
+      "tr": "İkinci vitray parçası alınır.",
+      "en": "The second glass piece is collected."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.2
+    ],
+    [
+     0.6,
+     0.24
+    ],
+    [
+     0.95,
+     0.5
+    ],
+    [
+     1.2,
+     0.94
+    ],
+    [
+     1.6,
+     0.82
+    ],
+    [
+     1.9,
+     0.6
+    ],
+    [
+     2.2,
+     0.9
+    ],
+    [
+     2.55,
+     1
+    ],
+    [
+     2.9,
+     0.6
+    ],
+    [
+     3.25,
+     0.18
+    ],
+    [
+     3.8,
+     0.4
+    ],
+    [
+     4.2,
+     0.66
+    ],
+    [
+     4.55,
+     0.36
+    ],
+    [
+     4.95,
+     0.3
+    ],
+    [
+     5.35,
+     0.72
+    ],
+    [
+     5.75,
+     0.56
+    ],
+    [
+     6,
+     0.12
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      16.3,
+      89.7
+     ],
+     "his": {
+      "tr": "Tedirginlik",
+      "en": "Unease"
+     },
+     "ad": {
+      "tr": "Kilise",
+      "en": "The church"
+     },
+     "ne": {
+      "tr": "Oyuncu kilisenin ana odasında başlar, anahtarı bulur ve kapıyı açar.",
+      "en": "The player starts in the main room of the church, finds the key and opens the door."
+     },
+     "neden": {
+      "tr": "Hayalet bu odaya giremez; ışık ve etkileşim güvende öğrenilir.",
+      "en": "The ghost cannot enter this room, so the light and interactions are learned in safety."
+     }
+    },
+    {
+     "t": 29,
+     "yer": [
+      63,
+      14.6
+     ],
+     "his": {
+      "tr": "Korku",
+      "en": "Fear"
+     },
+     "ad": {
+      "tr": "İlk karşılaşma",
+      "en": "First encounter"
+     },
+     "ne": {
+      "tr": "Karanlıkta hayalet belirir. Oyuncu yan odaya kaçar, bir eşyanın arkasına eğilip geçmesini bekler.",
+      "en": "The ghost appears in the dark. The player runs to the next room, crouches behind an object and waits for it to pass."
+     },
+     "neden": {
+      "tr": "Yalnızca koşmak yetmez; oyuncu saklanmayı burada öğrenir.",
+      "en": "Running alone is not enough; this is where the player learns to hide."
+     }
+    },
+    {
+     "t": 66,
+     "yer": [
+      40.1,
+      15.2
+     ],
+     "his": {
+      "tr": "Dehşet",
+      "en": "Dread"
+     },
+     "ad": {
+      "tr": "Masanın altı",
+      "en": "Under the table"
+     },
+     "ne": {
+      "tr": "Hayalet kitaplıklı odada yeniden yaklaşır. Oyuncu masanın altına girer, hayalet hemen önünden geçer.",
+      "en": "The ghost closes in again in the room with the bookshelves. The player crawls under a table and it passes right in front."
+     },
+     "neden": {
+      "tr": "Tehlike en yakın noktasına gelir, ama oyuncu hareket edemez.",
+      "en": "Danger is at its closest, but the player cannot move."
+     }
+    },
+    {
+     "t": 86,
+     "yer": [
+      62.5,
+      86.6
+     ],
+     "his": {
+      "tr": "Rahatlama",
+      "en": "Relief"
+     },
+     "ad": {
+      "tr": "Rün ve iksir odası",
+      "en": "Rune and potion room"
+     },
+     "ne": {
+      "tr": "Büyülü sınırı geçince hayalet takip edemez. Oyuncu doğru iki iksiri seçer, alevlerin arasından ilk vitray parçasını alır.",
+      "en": "Past the magical boundary the ghost cannot follow. The player picks the two correct potions and takes the first glass piece from the flames."
+     },
+     "neden": {
+      "tr": "Kovalamaca durur, yerini düşünmeye bırakır.",
+      "en": "The chase stops and gives way to thinking."
+     }
+    },
+    {
+     "t": 133,
+     "yer": [
+      84.8,
+      24
+     ],
+     "his": {
+      "tr": "Dikkat",
+      "en": "Focus"
+     },
+     "ad": {
+      "tr": "Buton odası",
+      "en": "Button room"
+     },
+     "ne": {
+      "tr": "Oyuncu tehlikeli odalardan geri döner. Ekrandaki sırayı aklında tutar, aynı butonlara basar ve ikinci parçayı alır.",
+      "en": "The player heads back through the dangerous rooms, memorizes the sequence on the screen, repeats it on the buttons and takes the second piece."
+     },
+     "neden": {
+      "tr": "Aynı yol bu kez bilerek geçilir; bulmaca hafızayı sınar.",
+      "en": "The same path is now crossed knowingly, and the puzzle tests memory."
+     }
+    },
+    {
+     "t": 197,
+     "yer": [
+      14.4,
+      13
+     ],
+     "his": {
+      "tr": "Umut",
+      "en": "Hope"
+     },
+     "ad": {
+      "tr": "Vitray kapı",
+      "en": "Stained-glass door"
+     },
+     "ne": {
+      "tr": "Oyuncu iki parçayla bütün koridoru geri yürür, kapıyı açar ve tabuta ulaşır.",
+      "en": "With both pieces, the player walks back down the whole corridor, opens the door and reaches the coffin."
+     },
+     "neden": {
+      "tr": "Hedef başlangıca yakındır; son yürüyüşte yakalanma korkusu sürer.",
+      "en": "The goal is near the start, so the fear of being caught lasts through the final walk."
+     }
+    }
+   ]
   }
  },
  {
