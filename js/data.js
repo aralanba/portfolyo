@@ -5431,16 +5431,20 @@ const WORKS = [
    "en": "Art designer (3D)"
   },
   "year": {
-   "tr": "2024, 2. sınıf (2/4)",
-   "en": "2024, 2nd year (2/4)"
+   "tr": "2027, 4. sınıf (4/4). İlk sürüm 2025",
+   "en": "2027, 4th year (4/4). First version 2025"
   },
   "tags": [
    "scene3d",
    "light"
   ],
   "tools": "Blender, Adobe Photoshop",
-  "cover": "assets/works/emerald-temple/01.jpg",
+  "cover": "assets/works/emerald-temple/2027.jpg",
   "images": [
+   "assets/works/emerald-temple/sol.jpg",
+   "assets/works/emerald-temple/sag.jpg",
+   "assets/works/emerald-temple/yakin.jpg",
+   "assets/works/emerald-temple/ust.jpg",
    "assets/works/emerald-temple/01.jpg"
   ],
   "title": {
@@ -5449,10 +5453,410 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Blender’da yapılmış 3D sahne. Kayalık çevre ve parlayan zümrüt var; son ışık düzenlemeleri Photoshop’ta yapıldı. Kişisel bir projedir."
+    "Denizin ortasında, kayaların arasında parlayan bir zümrüt. Sahnenin ilk sürümünü Blender’da yapıp ışığını Photoshop’ta düzenlemiştim. 2027’de aynı yerleşime geri döndüm ve Zelda oyunlarının ortam havasını fotogerçekçi malzeme ve ışıkla buluşturmayı denedim. Kişisel bir projedir."
    ],
    "en": [
-    "3D environment made in Blender. The scene features rocky surroundings and a glowing emerald, with final lighting adjustments done in Photoshop. This is a personal project."
+    "A glowing emerald among the rocks, in the middle of the sea. I made the first version in Blender and adjusted its lighting in Photoshop. In 2027 I came back to the same layout and tried to bring the feel of Zelda environments together with photorealistic materials and light. This is a personal project."
+   ]
+  },
+  "anim": [
+   {
+    "title": {
+     "tr": "Animasyon",
+     "en": "Animation"
+    },
+    "text": {
+     "tr": "Zümrüdün ışığı dört saniyede bir nabız gibi atıyor. Işık hüzmesi ve tozlar yavaşça hareket ediyor.",
+     "en": "The emerald’s light pulses every four seconds. The light shaft and the dust drift slowly."
+    },
+    "items": [
+     [
+      "assets/works/emerald-temple/animasyon.mp4",
+      {
+       "tr": "EEVEE render, kesintisiz döngü",
+       "en": "EEVEE render, seamless loop"
+      }
+     ]
+    ]
+   }
+  ],
+  "don": {
+   "ad": {
+    "tr": "Sahneyi döndür",
+    "en": "Turn the scene"
+   },
+   "yol": "assets/works/emerald-temple/don/#.webp",
+   "n": 51,
+   "bas": 25
+  },
+  "teknik": {
+   "modlar": [
+    {
+     "ad": "Final / Clay",
+     "sol": [
+      "Final",
+      "assets/works/emerald-temple/2027.webp"
+     ],
+     "sag": [
+      "Clay",
+      "assets/works/emerald-temple/clay.webp"
+     ]
+    },
+    {
+     "ad": "Final / Wireframe",
+     "sol": [
+      "Final",
+      "assets/works/emerald-temple/2027.webp"
+     ],
+     "sag": [
+      "Wireframe",
+      "assets/works/emerald-temple/wireframe.webp"
+     ]
+    },
+    {
+     "ad": "Clay / Wireframe",
+     "sol": [
+      "Clay",
+      "assets/works/emerald-temple/clay.webp"
+     ],
+     "sag": [
+      "Wireframe",
+      "assets/works/emerald-temple/wireframe.webp"
+     ]
+    }
+   ],
+   "kunye": [
+    [
+     {
+      "tr": "Poligon",
+      "en": "Polycount"
+     },
+     {
+      "tr": "144.039 üçgen",
+      "en": "144,039 tris"
+     },
+     {
+      "tr": "Bütün sahne. Kıyı taşları, çakıl ve otlar dahil.",
+      "en": "The whole scene, including shore stones, pebbles and grass."
+     }
+    ],
+    [
+     {
+      "tr": "Doku",
+      "en": "Textures"
+     },
+     {
+      "tr": "Beş PBR seti",
+      "en": "Five PBR sets"
+     },
+     {
+      "tr": "Kayalık ve sütunlar 4K. Küçük taşlar, platform ve kaide 2K.",
+      "en": "4K for the cliffs and pillars, 2K for small stones, platform and pedestal."
+     }
+    ],
+    [
+     {
+      "tr": "Bake",
+      "en": "Bake"
+     },
+     {
+      "tr": "Base Color, Roughness, Normal",
+      "en": "Base Color, Roughness, Normal"
+     },
+     {
+      "tr": "Kayalarda yüksek detaylı modelden düşük modele.",
+      "en": "From the high-detail rocks to the low-poly ones."
+     }
+    ],
+    [
+     {
+      "tr": "Efektler",
+      "en": "Effects"
+     },
+     {
+      "tr": "Shader ve Geometry Nodes",
+      "en": "Shader and Geometry Nodes"
+     },
+     {
+      "tr": "Işık şiddeti periyodu, ışık hüzmesi, sis ve tozlar.",
+      "en": "The pulse, light shaft, fog and dust."
+     }
+    ],
+    [
+     {
+      "tr": "Render",
+      "en": "Render"
+     },
+     {
+      "tr": "Cycles, 256 örnek",
+      "en": "Cycles, 256 samples"
+     },
+     {
+      "tr": "Kareler OpenImageDenoise ile temizlendi, animasyon EEVEE ile alındı.",
+      "en": "Stills are cleaned up with OpenImageDenoise; the animation is rendered in EEVEE."
+     }
+    ],
+    [
+     {
+      "tr": "Animasyon",
+      "en": "Animation"
+     },
+     {
+      "tr": "384 kare, 24 fps",
+      "en": "384 frames, 24 fps"
+     },
+     {
+      "tr": "16 saniyelik kesintisiz döngü.",
+      "en": "A seamless 16-second loop."
+     }
+    ]
+   ],
+   "optim": {
+    "giris": {
+     "tr": [
+      "Bu sürümde önce detaya odaklandım, sonra aynı görüntüyü çok daha az üçgenle vermeye çalıştım."
+     ],
+     "en": [
+      "For this version I focused on detail first, then worked on keeping the same look with far fewer triangles."
+     ]
+    },
+    "asama": [
+     [
+      {
+       "tr": "2025, ilk sürüm",
+       "en": "2025, first version"
+      },
+      460218,
+      {
+       "tr": "Üçgenlerin 393 bini dört taş sütundaydı. Yüzey detayı modelin kendisindeydi; malzemeler düz renkti, bake yoktu.",
+       "en": "The four stone pillars alone took 393 thousand of them. Surface detail lived in the mesh; materials were flat colours and nothing was baked."
+      }
+     ],
+     [
+      {
+       "tr": "2027, yüksek detay",
+       "en": "2027, high detail"
+      },
+      1329896,
+      {
+       "tr": "Katman, çatlak ve yosunu kurduğum çalışma sürümü. Bake’in kaynağı.",
+       "en": "The working version with strata, cracks and moss. This is the bake source."
+      }
+     ],
+     [
+      {
+       "tr": "2027, son hâl",
+       "en": "2027, final"
+      },
+      144039,
+      {
+       "tr": "Yüksek detaya göre %89 daha az. Kaya detayı dokulara bake alındı, düz yüzeylerdeki gereksiz bölmeler kaldırıldı.",
+       "en": "89% fewer than the high-detail version. Rock detail is baked into textures and needless subdivisions on flat surfaces are gone."
+      }
+     ]
+    ]
+   },
+   "haritalar": [
+    [
+     {
+      "tr": "Kayalık Base Color",
+      "en": "Cliff Base Color"
+     },
+     "assets/works/emerald-temple/harita-kayalik-renk.webp",
+     {
+      "tr": "Katman, çatlak ve yosun.",
+      "en": "Strata, cracks and moss."
+     }
+    ],
+    [
+     {
+      "tr": "Kayalık Normal",
+      "en": "Cliff Normal"
+     },
+     "assets/works/emerald-temple/harita-kayalik-normal.webp",
+     {
+      "tr": "Yüksek modelin yüzey detayı.",
+      "en": "Surface detail from the high-poly mesh."
+     }
+    ],
+    [
+     {
+      "tr": "Kayalık Roughness",
+      "en": "Cliff Roughness"
+     },
+     "assets/works/emerald-temple/harita-kayalik-puruz.webp",
+     {
+      "tr": "Açık ton mat, koyu ton parlak.",
+      "en": "Lighter is rougher, darker is glossier."
+     }
+    ],
+    [
+     {
+      "tr": "Kayalık UV",
+      "en": "Cliff UV"
+     },
+     "assets/works/emerald-temple/harita-kayalik-uv.webp",
+     {
+      "tr": "Her renk ayrı bir kaya.",
+      "en": "Each colour is a separate rock."
+     }
+    ],
+    [
+     {
+      "tr": "Sütun Base Color",
+      "en": "Pillar Base Color"
+     },
+     "assets/works/emerald-temple/harita-sutun-renk.webp",
+     {
+      "tr": "Dört sütun tek atlasta.",
+      "en": "Four pillars in one atlas."
+     }
+    ],
+    [
+     {
+      "tr": "Sütun UV",
+      "en": "Pillar UV"
+     },
+     "assets/works/emerald-temple/harita-sutun-uv.webp",
+     {
+      "tr": "Büyük ve az sayıda ada.",
+      "en": "Few, large islands."
+     }
+    ],
+    [
+     {
+      "tr": "Platform Base Color",
+      "en": "Platform Base Color"
+     },
+     "assets/works/emerald-temple/harita-basecolor.webp",
+     {
+      "tr": "Kumtaşı ve derzlerdeki yosun.",
+      "en": "Sandstone, with moss in the joints."
+     }
+    ],
+    [
+     {
+      "tr": "Platform Normal",
+      "en": "Platform Normal"
+     },
+     "assets/works/emerald-temple/harita-normal.webp",
+     {
+      "tr": "Derzler ve taşın ince pürüzü.",
+      "en": "Joints and the fine grain of the stone."
+     }
+    ]
+   ],
+   "nodlar": [
+    [
+     {
+      "tr": "Zümrüdün ışık şiddeti periyodu",
+      "en": "The emerald’s pulse"
+     },
+     "assets/works/emerald-temple/node-zumrut.webp",
+     {
+      "tr": "Shader Nodes. “nabiz” değeri taşın içindeki ışığın gücünü zamanla değiştiriyor.",
+      "en": "Shader Nodes. The “nabiz” (pulse) value drives the strength of the light inside the gem over time."
+     }
+    ],
+    [
+     {
+      "tr": "Işık hüzmesi",
+      "en": "Light shaft"
+     },
+     "assets/works/emerald-temple/node-huzme.webp",
+     {
+      "tr": "Shader Nodes. Noise, havadaki pusun yoğunluğunu değiştirip ışığı görünür kılıyor.",
+      "en": "Shader Nodes. Noise varies the density of the haze so the light becomes visible."
+     }
+    ]
+   ],
+   "haritaNot": {
+    "tr": "Metallic değeri bütün taş yüzeylerde 0.",
+    "en": "Metallic is 0 on every stone surface."
+   }
+  },
+  "kiyas": {
+   "kare": {
+    "tr": "Kareler",
+    "en": "Shots"
+   },
+   "ad": [
+    "2025",
+    "2027"
+   ],
+   "src": [
+    "assets/works/emerald-temple/2025.webp",
+    "assets/works/emerald-temple/2027.webp"
+   ],
+   "giris": {
+    "tr": [
+     "İlk sürümde zümrüt, kayalar ve platform boşlukta duruyordu. Yerleşimi korudum. Yeni hâlde iki şeyi bir araya getirmek istedim: Zelda ortamlarındaki o kolay okunan, biraz masalsı hava ve fotogerçekçi taş, su ve ışık."
+    ],
+    "en": [
+     "In the first version the emerald, rocks and platform sat in empty space. I kept the layout. This time I wanted to bring two things together: the clear, slightly fairy-tale mood of Zelda environments, and photorealistic stone, water and light."
+    ]
+   },
+   "fark": [
+    [
+     {
+      "tr": "Çevre",
+      "en": "Environment"
+     },
+     {
+      "tr": "Boş arka planın yerine deniz, kıyı kayaları, uzak adalar ve sis geldi.",
+      "en": "The empty background became a sea with shore rocks, distant islands and fog."
+     }
+    ],
+    [
+     {
+      "tr": "Zümrüt",
+      "en": "Emerald"
+     },
+     {
+      "tr": "Kesimi ve yüzeyleri yeniledim. Işık artık taşın içinden geliyor.",
+      "en": "I redid the cut and facets. The light now comes from inside the gem."
+     }
+    ],
+    [
+     {
+      "tr": "Kayalar",
+      "en": "Rocks"
+     },
+     {
+      "tr": "Pürüzsüz kütleler, katmanları ve çatlakları olan yosunlu kayalara dönüştü.",
+      "en": "The smooth shapes became layered, cracked rocks with moss."
+     }
+    ],
+    [
+     {
+      "tr": "Platform",
+      "en": "Platform"
+     },
+     {
+      "tr": "Düz yüzey yerine taş taş dizilmiş kumtaşı döşeme ve basamaklı bir kaide var.",
+      "en": "The flat surface is now sandstone paving with a stepped pedestal."
+     }
+    ],
+    [
+     {
+      "tr": "Işık",
+      "en": "Lighting"
+     },
+     {
+      "tr": "Her yeri boyayan yeşil ışığı kıstım. Gün ışığı sahneyi, zümrüt yakın çevresini aydınlatıyor.",
+      "en": "I pulled back the green light that tinted everything. Daylight shapes the scene and the emerald lights what is near it."
+     }
+    ],
+    [
+     {
+      "tr": "Hareket",
+      "en": "Motion"
+     },
+     {
+      "tr": "Zümrüdün ışık şiddeti periyodu, ışık hüzmesi ve tozlar sahneyi canlı tutuyor.",
+      "en": "The emerald’s pulse, the light shaft and the dust keep the scene alive."
+     }
+    ]
    ]
   }
  }
