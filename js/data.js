@@ -5833,12 +5833,12 @@ const WORKS = [
     [
      "assets/works/emerald-temple/asama-5.webp",
      {
-      "tr": "2027, zümrüt ve platform",
-      "en": "2027, emerald and platform"
+      "tr": "2027, platform ve kristaller",
+      "en": "2027, platform and crystals"
      },
      {
-      "tr": "Yeni kesim, kumtaşı döşeme, basamaklı kaide.",
-      "en": "New cut, sandstone paving, stepped pedestal."
+      "tr": "Kumtaşı döşeme, basamaklı kaide, büyüyen kristaller.",
+      "en": "Sandstone paving, a stepped pedestal and larger crystals."
      }
     ],
     [
