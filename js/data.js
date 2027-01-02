@@ -4731,14 +4731,14 @@ const WORKS = [
    "en": "Art designer (3D)"
   },
   "year": {
-   "tr": "2024, 2. sınıf (2/4)",
-   "en": "2024, 2nd year (2/4)"
+   "tr": "2027, 4. sınıf (4/4). İlk sürüm 2025",
+   "en": "2027, 4th year (4/4). First version 2025"
   },
   "tags": [
    "scene3d"
   ],
   "tools": "Blender",
-  "cover": "assets/works/isometric-cafe/01.jpg",
+  "cover": "assets/works/isometric-cafe/2027.jpg",
   "images": [
    "assets/works/isometric-cafe/01.jpg",
    "assets/works/isometric-cafe/02.jpg",
@@ -4751,11 +4751,261 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Blender’da yaptığım ilk 3D çalışma: izometrik bir kafe odası."
+    "Bu izometrik kafe, Blender’da yaptığım ilk 3D çalışmaydı. 2027’de aynı odaya geri dönüp onu bugünkü gözümle yeniledim."
    ],
    "en": [
-    "My first 3D work in Blender: an isometric cafe room."
+    "This isometric cafe was my first 3D work in Blender. In 2027 I came back to the same room and updated it with what I see now."
    ]
+  },
+  "don": {
+   "yol": "assets/works/isometric-cafe/don/#.webp",
+   "n": 51,
+   "bas": 25
+  },
+  "teknik": {
+   "modlar": [
+    {
+     "ad": "Final / Clay",
+     "sol": [
+      "Final",
+      "assets/works/isometric-cafe/2027.webp"
+     ],
+     "sag": [
+      "Clay",
+      "assets/works/isometric-cafe/clay.webp"
+     ]
+    },
+    {
+     "ad": "Final / Wireframe",
+     "sol": [
+      "Final",
+      "assets/works/isometric-cafe/2027.webp"
+     ],
+     "sag": [
+      "Wireframe",
+      "assets/works/isometric-cafe/wireframe.webp"
+     ]
+    },
+    {
+     "ad": "Clay / Wireframe",
+     "sol": [
+      "Clay",
+      "assets/works/isometric-cafe/clay.webp"
+     ],
+     "sag": [
+      "Wireframe",
+      "assets/works/isometric-cafe/wireframe.webp"
+     ]
+    }
+   ],
+   "kunye": [
+    [
+     {
+      "tr": "Poligon",
+      "en": "Polycount"
+     },
+     {
+      "tr": "33.620 üçgen",
+      "en": "33,620 tris"
+     },
+     {
+      "tr": "Bütün oda. Yüzeylerin %82’si dörtgen, n-gon yok.",
+      "en": "The whole room. 82% of faces are quads, with no n-gons."
+     }
+    ],
+    [
+     {
+      "tr": "Doku",
+      "en": "Textures"
+     },
+     {
+      "tr": "2K atlas, 58 px/m",
+      "en": "2K atlas, 58 px/m"
+     },
+     {
+      "tr": "Blender’daki prosedürel malzemelerden bake alındı.",
+      "en": "Baked from procedural Blender materials."
+     }
+    ],
+    [
+     {
+      "tr": "UV",
+      "en": "UV"
+     },
+     {
+      "tr": "Tek ortak atlas",
+      "en": "One shared atlas"
+     },
+     {
+      "tr": "Her modelde aynı texel yoğunluğu. Tekrar eden koltuk, sandalye ve masalar aynı alanı kullanıyor.",
+      "en": "The same texel density on every model. Repeated sofas, chairs and tables share their UV space."
+     }
+    ],
+    [
+     {
+      "tr": "Malzeme",
+      "en": "Materials"
+     },
+     {
+      "tr": "39 malzeme",
+      "en": "39 materials"
+     },
+     {
+      "tr": "Renk geçişleri ve yumuşak gölgeler malzemenin içinde.",
+      "en": "Gradients and soft shadows are built into the materials."
+     }
+    ],
+    [
+     {
+      "tr": "Yazılım",
+      "en": "Pipeline"
+     },
+     "Blender",
+     {
+      "tr": "Render EEVEE, bake Cycles.",
+      "en": "Rendered in EEVEE, baked in Cycles."
+     }
+    ],
+    [
+     {
+      "tr": "Işık",
+      "en": "Lighting"
+     },
+     {
+      "tr": "Üç nokta ışık",
+      "en": "Three-point lighting"
+     },
+     {
+      "tr": "Tabela, lambalar ve pencereler ek ışık veriyor.",
+      "en": "The sign, lamps and windows add practical light."
+     }
+    ]
+   ],
+   "haritalar": [
+    [
+     "Base Color",
+     "assets/works/isometric-cafe/harita-basecolor.webp",
+     {
+      "tr": "Yumuşak gölgeler renge dahil.",
+      "en": "Includes the soft painted-in shadows."
+     }
+    ],
+    [
+     "Roughness",
+     "assets/works/isometric-cafe/harita-roughness.webp",
+     {
+      "tr": "Açık ton mat, koyu ton parlak.",
+      "en": "Lighter is rougher, darker is glossier."
+     }
+    ],
+    [
+     "Ambient Occlusion",
+     "assets/works/isometric-cafe/harita-ao.webp",
+     {
+      "tr": "Köşe ve temas gölgeleri.",
+      "en": "Corner and contact shadows."
+     }
+    ],
+    [
+     {
+      "tr": "UV yerleşimi",
+      "en": "UV layout"
+     },
+     "assets/works/isometric-cafe/harita-uv.webp",
+     {
+      "tr": "Bütün modeller tek karede.",
+      "en": "Every model in one square."
+     }
+    ]
+   ],
+   "haritaNot": {
+    "tr": "Bu sahnede normal map yok, kenar yumuşaklığı modelin kendisinden geliyor. Metallic değeri bütün malzemelerde 0.",
+    "en": "This scene has no normal map; the soft edges are modelled. Metallic is 0 on every material."
+   }
+  },
+  "kiyas": {
+   "ad": [
+    "2025",
+    "2027"
+   ],
+   "src": [
+    "assets/works/isometric-cafe/2025.webp",
+    "assets/works/isometric-cafe/2027.webp"
+   ],
+   "giris": {
+    "tr": [
+     "İlk sürümde derdim odayı doldurmaktı: masa var, lamba var, kitaplık var, tamam. Şimdi baktığımda her şeyin yerinde olduğunu ama odanın bir havasının olmadığını görüyorum. O yüzden baştan başlamadım. Yerleşimi ve renkleri büyük ölçüde korudum, eksik kalanın üstüne gittim."
+    ],
+    "en": [
+     "In the first version I was busy filling the room: tables, check; lamp, check; bookshelves, check. Looking at it now, everything is in place but the room has no mood. So I didn’t start over. I kept most of the layout and the colours, and worked on what was missing."
+    ]
+   },
+   "fark": [
+    [
+     {
+      "tr": "Işık",
+      "en": "Lighting"
+     },
+     {
+      "tr": "Eskiden ışık yalnızca odayı görünür yapıyordu. Şimdi saat gece: içerisi sıcak, pencereden gelen ışık soğuk. Göz önce tabelaya ve masalara gidiyor.",
+      "en": "The light used to just make the room visible. Now it is night: warm inside, cool light from the windows. The eye goes to the sign and the tables first."
+     }
+    ],
+    [
+     {
+      "tr": "Modeller",
+      "en": "Models"
+     },
+     {
+      "tr": "Koltukları ve sandalyeleri kopuk parçası olmayan, tek gövdeli ve yumuşak kenarlı modellerle değiştirdim. Kitaplıklarda artık düz bir doku yerine gerçek raflar ve kitaplar var.",
+      "en": "I replaced the sofas and chairs with single-body models that have soft edges and no loose parts. The bookshelves now have real shelves and books instead of a flat texture."
+     }
+    ],
+    [
+     {
+      "tr": "Malzeme",
+      "en": "Materials"
+     },
+     {
+      "tr": "Duvarlardaki yoğun desenler mobilyalarla yarışıyordu. Sadeleştirdim; renk geçişleri ve yumuşak gölgeler öne çıktı.",
+      "en": "The busy wall patterns were competing with the furniture. I simplified them, so colour gradients and soft shadows come forward."
+     }
+    ],
+    [
+     {
+      "tr": "Kompozisyon",
+      "en": "Composition"
+     },
+     {
+      "tr": "Öndeki vazo masanın önünü kapatıyordu, arkaya aldım. Boş kalan yerlere iki küçük sarkıt lamba ekledim.",
+      "en": "The vase in front was blocking a table, so I moved it to the back. Two small pendant lamps fill the empty spots."
+     }
+    ],
+    [
+     {
+      "tr": "Kişisel dokunuş",
+      "en": "Personal touch"
+     },
+     {
+      "tr": "Sağdaki pencerenin etrafına kendi resmimi duvar boyaması olarak yerleştirdim.",
+      "en": "I placed one of my own paintings around the right window as a mural."
+     }
+    ],
+    [
+     {
+      "tr": "Sunum",
+      "en": "Presentation"
+     },
+     {
+      "tr": "Gri arka planın yerine koyu bir geçiş, hafif parlama ve renk dengesi geldi.",
+      "en": "The grey background gave way to a dark gradient, a light bloom and colour grading."
+     }
+    ]
+   ],
+   "son": {
+    "tr": "Bana en çok şunu gösterdi: bir sahneyi iyi yapan, içindeki eşya sayısı değil, ışığın ve kompozisyonun neyi öne çıkardığı.",
+    "en": "What it showed me most: a scene isn’t good because of how many objects it has, but because of what the light and composition bring forward."
+   }
   }
  },
  {
