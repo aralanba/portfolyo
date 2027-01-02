@@ -5464,17 +5464,15 @@ const WORKS = [
      "tr": "Animasyon",
      "en": "Animation"
     },
-    "text": {
-     "tr": "Zümrüdün ışığı dört saniyede bir nabız gibi atıyor. Işık hüzmesi ve tozlar yavaşça hareket ediyor.",
-     "en": "The emerald’s light pulses every four seconds. The light shaft and the dust drift slowly."
-    },
     "items": [
      [
       "assets/works/emerald-temple/animasyon.mp4",
       {
-       "tr": "EEVEE render, kesintisiz döngü",
-       "en": "EEVEE render, seamless loop"
-      }
+       "tr": "Zümrüt Tapınağı animasyonu",
+       "en": "Emerald Temple animation"
+      },
+      null,
+      true
      ]
     ]
    }
