@@ -2714,6 +2714,341 @@ const WORKS = [
     "The Red Knight is a 3-level micro experience built around a light-based navigation mechanic. Each level introduces a controlled increase in complexity by adding new light sources and altering spatial decision-making pressure.",
     "The design focuses on teaching a single core mechanic and progressively pushing mastery through environmental escalation."
    ]
+  },
+  "pace": {
+   "src": "assets/works/red-knight/oynanis.mp4",
+   "map": "assets/works/red-knight/harita.webp",
+   "esit": 1,
+   "alt": "kareAlt",
+   "size": [
+    1296,
+    736
+   ],
+   "son": 57,
+   "giris": [
+    25.3,
+    31
+   ],
+   "simgeler": [
+    [
+     29.8,
+     14.7,
+     "yesil",
+     8
+    ],
+    [
+     14,
+     8.7,
+     "beyaz",
+     8
+    ],
+    [
+     26.6,
+     45.9,
+     "beyaz",
+     8
+    ],
+    [
+     8.3,
+     32.6,
+     "kirmizi",
+     8
+    ],
+    [
+     46.8,
+     26.5,
+     "kirmizi",
+     8
+    ],
+    [
+     65.2,
+     17.4,
+     "yesil",
+     26
+    ],
+    [
+     70.8,
+     26.1,
+     "beyaz",
+     26
+    ],
+    [
+     84.5,
+     12.5,
+     "camgobegi",
+     28
+    ],
+    [
+     91.4,
+     19,
+     "kirmizi",
+     26
+    ],
+    [
+     85.6,
+     39.7,
+     "kirmizi",
+     26
+    ],
+    [
+     23.1,
+     63.6,
+     "yesil",
+     37
+    ],
+    [
+     22,
+     77.2,
+     "beyaz",
+     37
+    ],
+    [
+     31.8,
+     78,
+     "sari",
+     37
+    ],
+    [
+     8.6,
+     85.6,
+     "sari",
+     37
+    ],
+    [
+     23.4,
+     95.4,
+     "camgobegi",
+     37
+    ],
+    [
+     16.6,
+     93.1,
+     "kirmizi",
+     37
+    ]
+   ],
+   "mekanikler": [
+    [
+     "kirmizi",
+     3,
+     {
+      "tr": "Kırmızı ışık: −20 can",
+      "en": "Red light: −20 health"
+     },
+     {
+      "tr": "En tehlikeli ışık.",
+      "en": "The most dangerous light."
+     }
+    ],
+    [
+     "beyaz",
+     3,
+     {
+      "tr": "Beyaz ışık: −10 can",
+      "en": "White light: −10 health"
+     },
+     {
+      "tr": "Yolu gösterir ama can götürür.",
+      "en": "Shows the way, but costs health."
+     }
+    ],
+    [
+     "yesil",
+     3,
+     {
+      "tr": "Yeşil ışık: +5 can",
+      "en": "Green light: +5 health"
+     },
+     {
+      "tr": "Aranan tek güvenli ışık.",
+      "en": "The one safe light to look for."
+     }
+    ],
+    [
+     "camgobegi",
+     23,
+     {
+      "tr": "Camgöbeği ışık: 1 saniye donma",
+      "en": "Cyan light: 1-second freeze"
+     },
+     {
+      "tr": "Level 2’de eklenir. Şövalye olduğu yerde kalır.",
+      "en": "Added in Level 2. The knight is stuck in place."
+     }
+    ],
+    [
+     "sari",
+     33,
+     {
+      "tr": "Sarı ışık: ±5 can",
+      "en": "Yellow light: ±5 health"
+     },
+     {
+      "tr": "Level 3’te eklenir. Yarı yarıya şansla can verir ya da alır.",
+      "en": "Added in Level 3. A fifty-fifty chance to gain or lose health."
+     }
+    ],
+    [
+     "saat",
+     2,
+     {
+      "tr": "1 dakika",
+      "en": "1 minute"
+     },
+     {
+      "tr": "Her bölümde amaç bir dakika hayatta kalmaktır.",
+      "en": "The goal of each level is to survive for one minute."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.12
+    ],
+    [
+     0.35,
+     0.4
+    ],
+    [
+     0.7,
+     0.55
+    ],
+    [
+     0.95,
+     0.34
+    ],
+    [
+     1.15,
+     0.3
+    ],
+    [
+     1.55,
+     0.72
+    ],
+    [
+     1.9,
+     0.5
+    ],
+    [
+     2.1,
+     0.45
+    ],
+    [
+     2.5,
+     0.86
+    ],
+    [
+     2.85,
+     1
+    ],
+    [
+     3.1,
+     0.4
+    ],
+    [
+     3.5,
+     0.16
+    ],
+    [
+     4,
+     0.06
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      2.6,
+      45
+     ],
+     "his": {
+      "tr": "Dikkat",
+      "en": "Attention"
+     },
+     "ad": {
+      "tr": "Level 1: Işığı tanı",
+      "en": "Level 1: Read the light"
+     },
+     "ne": {
+      "tr": "Renklerin kuralını okur, sonra karanlık arenada bir dakika hayatta kalır.",
+      "en": "The player reads what the colors do, then survives one minute in a dark arena."
+     },
+     "neden": {
+      "tr": "Arena kararınca şövalyeyi yalnızca ışıklar gösterir. Görmek ile korunmak çatışır.",
+      "en": "When the arena goes dark, only the lights reveal the knight. Seeing and staying safe pull against each other."
+     }
+    },
+    {
+     "t": 23,
+     "yer": [
+      53.2,
+      45
+     ],
+     "his": {
+      "tr": "Baskı",
+      "en": "Pressure"
+     },
+     "ad": {
+      "tr": "Level 2: Donma",
+      "en": "Level 2: Freeze"
+     },
+     "ne": {
+      "tr": "Camgöbeği ışık eklenir ve şövalyeyi bir saniye dondurur.",
+      "en": "Cyan light joins in and freezes the knight for one second."
+     },
+     "neden": {
+      "tr": "Kaçışın kendisi riske girer: donan oyuncu sonraki ışığa açık kalır.",
+      "en": "Escape itself becomes risky: a frozen player is exposed to the next light."
+     }
+    },
+    {
+     "t": 33,
+     "yer": [
+      2.6,
+      96
+     ],
+     "his": {
+      "tr": "Gerilim",
+      "en": "Tension"
+     },
+     "ad": {
+      "tr": "Level 3: Şans",
+      "en": "Level 3: Chance"
+     },
+     "ne": {
+      "tr": "Sarı ışık da gelir: can verebilir de alabilir de.",
+      "en": "Yellow light arrives too: it may give health or take it."
+     },
+     "neden": {
+      "tr": "Bütün ışıklar aynı anda sahnededir. Oyuncu ne zaman risk alacağını seçer.",
+      "en": "All the lights are in play at once. The player chooses when to take a risk."
+     }
+    },
+    {
+     "t": 52,
+     "yer": [
+      53.2,
+      96
+     ],
+     "his": {
+      "tr": "Rahatlama",
+      "en": "Relief"
+     },
+     "ad": {
+      "tr": "Kapanış",
+      "en": "Ending"
+     },
+     "ne": {
+      "tr": "Işık küresi gücünü gösterir ve şövalye hedefine ulaşır.",
+      "en": "The Light Orb reveals its power and the knight reaches the goal."
+     },
+     "neden": {
+      "tr": "Karanlıkta geçen bölümlerin ardından ışık ilk kez ödül olur.",
+      "en": "After levels spent in the dark, light is a reward for the first time."
+     }
+    }
+   ]
   }
  },
  {
@@ -2777,11 +3112,11 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Alevler yumurtanın içinde girdap gibi dönüyor, tepesinden dışarı taşıyor. Kabuğu ince, parlak çatlaklar sarıyor; ısının en yüksek olduğu yerlerde turuncu, açık sarıya dönüyor.",
+    "Alevler yumurtanın içinde girdap gibi dönüyor. Kabuğu ince, parlak çatlaklar sarıyor; ısının en yüksek olduğu yerlerde turuncu, açık sarıya dönüyor.",
     "Oyun ikonu olarak tasarladığım kişisel bir proje. Büyülü Obsidyen Kılıç ile aynı fikirden türedi. İkinci resimde bu yumurtadan türeyen yavru var: iki yanına kanat gibi alevler açılan, simetrik ve daha küçük bir form."
    ],
    "en": [
-    "Flames swirl inside the egg and spill out from its top. Thin, glowing cracks wrap the shell, and where the heat is strongest the orange turns pale yellow.",
+    "Flames swirl inside the egg. Thin, glowing cracks wrap the shell, and where the heat is strongest the orange turns pale yellow.",
     "A personal project designed as a game icon. It grew out of the same idea as the Magic Obsidian Sword. The second image shows the hatchling that came from this egg: a smaller, symmetrical form with flames opening like wings on both sides."
    ]
   }
@@ -2810,9 +3145,6 @@ const WORKS = [
    "assets/works/hermes-flying-rocks/02.jpg",
    "assets/works/hermes-flying-rocks/04.jpg"
   ],
-  "video": [
-   "assets/works/hermes-flying-rocks/05.mp4"
-  ],
   "title": {
    "tr": "Uçan Kayalar Platform Bölümü",
    "en": "Flying Rocks Platforming"
@@ -2829,6 +3161,317 @@ const WORKS = [
     "The rocks move through Blueprint. Some spin around their own axis, others rise and sink like elevators. Two facing rocks, one from above and one from below, close like a press and pull apart again, so the player has to time the crossing to avoid being crushed.",
     "The level starts easy and gets harder as it goes on. Invisible checkpoints are placed along the route, and a character who falls into the water respawns there.",
     "The level also includes a temple lit by glowing purple flames."
+   ]
+  },
+  "pace": {
+   "src": "assets/works/hermes-flying-rocks/05.mp4",
+   "map": "assets/works/hermes-flying-rocks/harita.webp",
+   "esit": 1,
+   "alt": "kareAlt",
+   "size": [
+    1216,
+    1046
+   ],
+   "son": 93,
+   "giris": [
+    25,
+    28.5
+   ],
+   "simgeler": [
+    [
+     63.3,
+     13.4,
+     "platform",
+     34
+    ],
+    [
+     74.4,
+     15.3,
+     "platform",
+     34
+    ],
+    [
+     17.1,
+     46.8,
+     "pres",
+     55
+    ],
+    [
+     15.6,
+     57.4,
+     "pres",
+     55
+    ],
+    [
+     77.7,
+     44.9,
+     "platform",
+     69
+    ],
+    [
+     25.5,
+     78.4,
+     "tapinak",
+     80
+    ],
+    [
+     74.4,
+     84.1,
+     "esya2",
+     87
+    ]
+   ],
+   "mekanikler": [
+    [
+     "platform",
+     34,
+     {
+      "tr": "Hareketli kayalar",
+      "en": "Moving rocks"
+     },
+     {
+      "tr": "Bazıları döner, bazıları asansör gibi yükselip alçalır.",
+      "en": "Some spin, others rise and sink like elevators."
+     }
+    ],
+    [
+     "pres",
+     50,
+     {
+      "tr": "Pres kayalar",
+      "en": "Press rocks"
+     },
+     {
+      "tr": "İki kaya alttan ve üstten kapanır. Arada kalan ezilir.",
+      "en": "Two rocks close from above and below. Anyone caught between is crushed."
+     }
+    ],
+    [
+     "kontrol",
+     62,
+     {
+      "tr": "Checkpoint",
+      "en": "Checkpoint"
+     },
+     {
+      "tr": "Görünmezdir. Ölen karakter buradan, yarım canla devam eder.",
+      "en": "Invisible. A character who dies continues from here with half health."
+     }
+    ],
+    [
+     "esya2",
+     86,
+     {
+      "tr": "Tapınaktaki eşya",
+      "en": "Temple item"
+     },
+     {
+      "tr": "Etkileşince kısa bir sahne açılır.",
+      "en": "Interacting with it opens a short scene."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.14
+    ],
+    [
+     0.5,
+     0.28
+    ],
+    [
+     0.95,
+     0.24
+    ],
+    [
+     1.3,
+     0.5
+    ],
+    [
+     1.8,
+     0.56
+    ],
+    [
+     2.2,
+     0.8
+    ],
+    [
+     2.55,
+     1
+    ],
+    [
+     2.85,
+     0.6
+    ],
+    [
+     3.2,
+     0.66
+    ],
+    [
+     3.7,
+     0.58
+    ],
+    [
+     4,
+     0.4
+    ],
+    [
+     4.5,
+     0.16
+    ],
+    [
+     5,
+     0.3
+    ],
+    [
+     5.5,
+     0.38
+    ],
+    [
+     6,
+     0.18
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      2.6,
+      29
+     ],
+     "his": {
+      "tr": "Merak",
+      "en": "Curiosity"
+     },
+     "ad": {
+      "tr": "Yamaç",
+      "en": "The slope"
+     },
+     "ne": {
+      "tr": "Kayalık yamacı aşar, çimenli düzlüğe çıkar ve yolun tamamını görür.",
+      "en": "Hermes crosses the rocky slope, reaches a grassy ledge, and sees the whole route."
+     },
+     "neden": {
+      "tr": "Açık manzara hedefi baştan gösterir, düz zemin kontrolleri denetir.",
+      "en": "The open view shows the route early, while solid ground gives room to try the controls."
+     }
+    },
+    {
+     "t": 33,
+     "yer": [
+      53.2,
+      29
+     ],
+     "his": {
+      "tr": "Cesaret",
+      "en": "Courage"
+     },
+     "ad": {
+      "tr": "İlk atlayışlar",
+      "en": "First jumps"
+     },
+     "ne": {
+      "tr": "Denizin üstündeki geniş kayalara atlar.",
+      "en": "Hermes jumps onto the wide rocks above the sea."
+     },
+     "neden": {
+      "tr": "Geniş platformlar hata payı bırakır. Zıplama burada güvenle öğrenilir.",
+      "en": "Wide platforms leave room for error, so jumping is learned safely here."
+     }
+    },
+    {
+     "t": 50,
+     "yer": [
+      2.6,
+      62.8
+     ],
+     "his": {
+      "tr": "Gerilim",
+      "en": "Tension"
+     },
+     "ad": {
+      "tr": "Pres kayalar",
+      "en": "Press rocks"
+     },
+     "ne": {
+      "tr": "Kapanıp açılan iki kayanın arasından geçer. Videoda ilk denemede ezilir, checkpoint’ten yarım canla döner.",
+      "en": "Hermes crosses between two rocks that close and open. In the video he is crushed on the first try and returns from a checkpoint with half health."
+     },
+     "neden": {
+      "tr": "Zıplamaya zamanlama eklenir. Yakın checkpoint cezayı kısa tutar.",
+      "en": "Timing is added to jumping. A nearby checkpoint keeps the penalty short."
+     }
+    },
+    {
+     "t": 67,
+     "yer": [
+      53.2,
+      62.8
+     ],
+     "his": {
+      "tr": "Temkin",
+      "en": "Caution"
+     },
+     "ad": {
+      "tr": "Kaya geçidi",
+      "en": "Rocky passage"
+     },
+     "ne": {
+      "tr": "Uçurum dibindeki karanlıkta küçük, sivri kayalara atlar.",
+      "en": "In the shadow of the cliff, Hermes jumps across small, pointed rocks."
+     },
+     "neden": {
+      "tr": "Alan daralır ve kararır. Uzakta parlayan mor ışık yönü gösterir.",
+      "en": "The space gets tighter and darker. A purple glow in the distance shows the way."
+     }
+    },
+    {
+     "t": 80,
+     "yer": [
+      2.6,
+      96.7
+     ],
+     "his": {
+      "tr": "Hayranlık",
+      "en": "Awe"
+     },
+     "ad": {
+      "tr": "Tapınak",
+      "en": "The temple"
+     },
+     "ne": {
+      "tr": "Son kayadan mor alevlerle aydınlanan tapınağa ulaşır.",
+      "en": "From the last rock, Hermes reaches the temple lit by purple flames."
+     },
+     "neden": {
+      "tr": "Uzaktan görülen ışık varılan yer olur. Zıplama biter, tempo düşer.",
+      "en": "The light seen from afar becomes the destination. The jumping ends and the pace drops."
+     }
+    },
+    {
+     "t": 86,
+     "yer": [
+      53.2,
+      96.7
+     ],
+     "his": {
+      "tr": "Gizem",
+      "en": "Mystery"
+     },
+     "ad": {
+      "tr": "Kızıl kaya",
+      "en": "The red rock"
+     },
+     "ne": {
+      "tr": "Tapınaktaki eşyayla etkileşir; kısa bir sahnede kızıl, parlayan bir kaya görünür.",
+      "en": "Hermes interacts with the temple item, and a short scene reveals a glowing red rock."
+     },
+     "neden": {
+      "tr": "Ödül bir soruyla gelir ve sonraki adıma merak bırakır.",
+      "en": "The reward arrives with a question and leaves curiosity for the next step."
+     }
+    }
    ]
   }
  },
@@ -3625,9 +4268,6 @@ const WORKS = [
   ],
   "tools": "Unreal Engine",
   "cover": "assets/works/ancient-ruins/03.jpg",
-  "video": [
-   "assets/works/ancient-ruins/tam.mp4"
-  ],
   "images": [
    "assets/works/ancient-ruins/03.jpg",
    "assets/works/ancient-ruins/02.jpg"
@@ -3635,53 +4275,6 @@ const WORKS = [
   "title": {
    "tr": "Antik Harabe: Blockout’tan Finale",
    "en": "Ancient Ruin: Blockout to Final"
-  },
-  "reel": {
-   "src": "assets/works/ancient-ruins/kesit.mp4",
-   "chapters": [
-    [
-     0,
-     {
-      "tr": "Giriş",
-      "en": "Entrance"
-     }
-    ],
-    [
-     2.4,
-     {
-      "tr": "Sembol bulmacası",
-      "en": "Symbol puzzle"
-     }
-    ],
-    [
-     7.8,
-     {
-      "tr": "Süreli su platformları",
-      "en": "Timed water platforms"
-     }
-    ],
-    [
-     13.8,
-     {
-      "tr": "Dikenli geçit",
-      "en": "Spike passage"
-     }
-    ],
-    [
-     19.6,
-     {
-      "tr": "Kristal",
-      "en": "Crystal"
-     }
-    ],
-    [
-     23.6,
-     {
-      "tr": "Kaçış ve portal",
-      "en": "Escape and portal"
-     }
-    ]
-   ]
   },
   "text": {
    "tr": [
@@ -3693,6 +4286,373 @@ const WORKS = [
     "A hub-and-spoke level. The player enters an abandoned temple to retrieve the crystal that will save their village. To get from the central hall to the final passage, they must find the key pieces in the two side wings.",
     "The west wing relies on observation: the symbol sequence is read on a board outside and entered with buttons inside. The east wing adds time pressure: a color sequence has to be completed across water platforms within one minute. The final passage combines platforms and spikes. Once the crystal is taken, the same route turns into an escape with a spiked ball trap, leading back to the portal where the player started.",
     "An early prototype from my 2nd year, made for the Game Level Design course. Detailed mechanics were left out; the goal was to communicate the space and flow of the level visually. The layout sketch is shown with the final version, developed in Unreal Engine using assets."
+   ]
+  },
+  "pace": {
+   "src": "assets/works/ancient-ruins/oynanis.mp4",
+   "map": "assets/works/ancient-ruins/02.jpg",
+   "size": [
+    1558,
+    1600
+   ],
+   "son": 268,
+   "giris": [
+    50.9,
+    85.9
+   ],
+   "cikis": [
+    48.1,
+    91.8
+   ],
+   "simgeler": [
+    [
+     1.9,
+     70.9,
+     "sembol",
+     42
+    ],
+    [
+     15.6,
+     43.5,
+     "sembol",
+     50
+    ],
+    [
+     4.9,
+     50.2,
+     "anahtar",
+     70
+    ],
+    [
+     47.8,
+     60.7,
+     "anahtar",
+     14
+    ],
+    [
+     80.8,
+     57.5,
+     "anahtar",
+     180
+    ],
+    [
+     91,
+     45.5,
+     "saat",
+     122
+    ],
+    [
+     50.9,
+     34.8,
+     "basamak",
+     206
+    ],
+    [
+     50.4,
+     24.4,
+     "diken",
+     214
+    ],
+    [
+     47.3,
+     1.5,
+     "kristal",
+     228
+    ],
+    [
+     65.1,
+     15,
+     "kure",
+     239
+    ]
+   ],
+   "mekanikler": [
+    [
+     "sembol",
+     42,
+     {
+      "tr": "Sembol dizisi",
+      "en": "Symbol sequence"
+     },
+     {
+      "tr": "Dışarıdaki panoda okunur, içerideki düğmelerle girilir.",
+      "en": "Read on the board outside, entered with the buttons inside."
+     }
+    ],
+    [
+     "anahtar",
+     14,
+     {
+      "tr": "Anahtar parçaları",
+      "en": "Key pieces"
+     },
+     {
+      "tr": "İki kolda birer tane. Salondaki masada birleşir ve son geçidi açar.",
+      "en": "One in each wing. They meet on the table in the hall and open the final passage."
+     }
+    ],
+    [
+     "saat",
+     122,
+     {
+      "tr": "Süreli renk sırası",
+      "en": "Timed color sequence"
+     },
+     {
+      "tr": "Yeşil düğme bir dakikalık süreyi başlatır. Düğmelere panodaki sırayla basılır.",
+      "en": "The green button starts a one-minute timer. The buttons are pressed in the order shown on the board."
+     }
+    ],
+    [
+     "basamak",
+     206,
+     {
+      "tr": "Platformlar",
+      "en": "Platforms"
+     },
+     {
+      "tr": "Son geçitteki boşluk zıplanarak aşılır.",
+      "en": "The gap in the final passage is crossed by jumping."
+     }
+    ],
+    [
+     "diken",
+     214,
+     {
+      "tr": "Dikenler",
+      "en": "Spikes"
+     },
+     {
+      "tr": "Geçidi daraltır ve rotayı kıvırır.",
+      "en": "They narrow the passage and bend the route."
+     }
+    ],
+    [
+     "kure",
+     239,
+     {
+      "tr": "Dikenli küre",
+      "en": "Spiked ball"
+     },
+     {
+      "tr": "Kristal alındıktan sonra düşen tuzak.",
+      "en": "The trap that drops once the crystal is taken."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.16
+    ],
+    [
+     0.5,
+     0.3
+    ],
+    [
+     0.95,
+     0.24
+    ],
+    [
+     1.3,
+     0.34
+    ],
+    [
+     1.7,
+     0.4
+    ],
+    [
+     2,
+     0.26
+    ],
+    [
+     2.3,
+     0.6
+    ],
+    [
+     2.7,
+     0.84
+    ],
+    [
+     2.95,
+     0.5
+    ],
+    [
+     3.2,
+     0.56
+    ],
+    [
+     3.7,
+     0.76
+    ],
+    [
+     4,
+     0.4
+    ],
+    [
+     4.4,
+     0.2
+    ],
+    [
+     4.8,
+     0.34
+    ],
+    [
+     5.1,
+     0.8
+    ],
+    [
+     5.4,
+     1
+    ],
+    [
+     5.75,
+     0.6
+    ],
+    [
+     6,
+     0.06
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      41.1,
+      67.7
+     ],
+     "his": {
+      "tr": "Merak",
+      "en": "Curiosity"
+     },
+     "ad": {
+      "tr": "Varış ve salon",
+      "en": "Arrival and hall"
+     },
+     "ne": {
+      "tr": "Portaldan gelir, salondaki anahtar masasını ve kilitli son kapıyı görür.",
+      "en": "The player arrives by portal and sees the key table and the locked final door in the hall."
+     },
+     "neden": {
+      "tr": "Hedef ve eksikler aynı odada gösterilir. Oyuncu ne arayacağını bilir.",
+      "en": "The goal and what is missing share one room, so the player knows what to look for."
+     }
+    },
+    {
+     "t": 28,
+     "yer": [
+      14,
+      59.5
+     ],
+     "his": {
+      "tr": "Gözlem",
+      "en": "Observation"
+     },
+     "ad": {
+      "tr": "Batı kolu",
+      "en": "West wing"
+     },
+     "ne": {
+      "tr": "Panodaki sembol dizisini dışarıda okur, içeride düğmelerle girer ve ilk anahtar parçasına ulaşır.",
+      "en": "The player reads the symbol sequence outside, enters it with buttons inside, and reaches the first key piece."
+     },
+     "neden": {
+      "tr": "Süre yoktur. İlk kol sakin ilerler ve bakmayı ödüllendirir.",
+      "en": "There is no timer. The first wing moves calmly and rewards looking around."
+     }
+    },
+    {
+     "t": 114,
+     "yer": [
+      73.8,
+      52.3
+     ],
+     "his": {
+      "tr": "Telaş",
+      "en": "Urgency"
+     },
+     "ad": {
+      "tr": "Doğu kolu",
+      "en": "East wing"
+     },
+     "ne": {
+      "tr": "Su üstündeki platformlarda renk sırasını bir dakikada tamamlar.",
+      "en": "The player completes the color sequence across the water platforms within one minute."
+     },
+     "neden": {
+      "tr": "Bulmaca bu kez süre altındadır: aynı dikkat, daha az zaman.",
+      "en": "This time the puzzle is on the clock: the same attention, less time."
+     }
+    },
+    {
+     "t": 198,
+     "yer": [
+      43.9,
+      40
+     ],
+     "his": {
+      "tr": "Gerilim",
+      "en": "Tension"
+     },
+     "ad": {
+      "tr": "Son geçit",
+      "en": "Final passage"
+     },
+     "ne": {
+      "tr": "Platformları ve dikenleri aşarak yeşil ışığa ilerler.",
+      "en": "The player crosses platforms and spikes toward the green light."
+     },
+     "neden": {
+      "tr": "Yol tek hatta iner. Uzaktaki ışık hedefi sürekli görünür tutar.",
+      "en": "The route narrows to a single line, and the distant light keeps the goal in sight."
+     }
+    },
+    {
+     "t": 224,
+     "yer": [
+      41.5,
+      4.5
+     ],
+     "his": {
+      "tr": "Hayranlık",
+      "en": "Awe"
+     },
+     "ad": {
+      "tr": "Kristal",
+      "en": "The crystal"
+     },
+     "ne": {
+      "tr": "Merdivenleri çıkar ve kristali alır.",
+      "en": "The player climbs the stairs and takes the crystal."
+     },
+     "neden": {
+      "tr": "Kaçıştan önce kısa bir nefes: oda geniş, ışık güçlüdür.",
+      "en": "A short breath before the escape: the room is wide and the light is strong."
+     }
+    },
+    {
+     "t": 236,
+     "yer": [
+      56,
+      30
+     ],
+     "his": {
+      "tr": "Panik",
+      "en": "Panic"
+     },
+     "ad": {
+      "tr": "Kaçış",
+      "en": "Escape"
+     },
+     "ne": {
+      "tr": "Dikenli küre düşerken aynı geçitten geri koşar ve portala döner.",
+      "en": "As the spiked ball drops, the player runs back through the same passage to the portal."
+     },
+     "neden": {
+      "tr": "Bilinen yol tersine döner. Oyuncu ezberini bu kez hızla kullanır.",
+      "en": "The familiar route is reversed, and the player now uses that memory at speed."
+     }
+    }
    ]
   }
  },
@@ -3826,12 +4786,358 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "AlpRof’un buzda kayma bulmacası. Buz karolar oyuncuyu tek yönde, düz bir çizgide kaydırır; pembe karolar yön değiştirmeyi sağlar.",
-    "Yeşil kayalar yolu kapatır ya da yön değiştirmeye yarar. Çıkışı kapatan geçit butonla açılır, bu yüzden oyuncu hamle sırasını önceden planlar. Bölüm şablonu ve oyun içi hali birlikte yer alır."
+    "AlpRof’un buzda kayma bulmacası. Oyuncu buzun üstünde tek yönde, düz bir çizgide kayar ve süre dolmadan çıkışa ulaşmaya çalışır.",
+    "Her oda öncekinin üstüne tek bir yeni kural ekler: önce kayalar, sonra mor kutular, en son pembe zeminler ve butonlar. Bölüm şablonu da sayfada yer alır."
    ],
    "en": [
-    "An ice-sliding puzzle from AlpRof. Ice tiles force the player to slide in a straight line in one direction, while pink tiles let them change direction.",
-    "Green rocks either block the path or help the player turn. The gate in the way is opened by a button, so the order of moves has to be planned. The level template is shown with the in-game version."
+    "An ice-sliding puzzle from AlpRof. On ice, the player slides in a straight line in one direction and has to reach the exit before time runs out.",
+    "Each room adds one new rule to the last: first rocks, then purple tiles, and finally pink floors and buttons. The level template is also on the page."
+   ]
+  },
+  "pace": {
+   "src": "assets/works/alprof-ice/oynanis.mp4",
+   "map": "assets/works/alprof-ice/harita.webp",
+   "esit": 1,
+   "size": [
+    1160,
+    892
+   ],
+   "son": 81,
+   "giris": [
+    24.6,
+    46
+   ],
+   "cikis": [
+    75.4,
+    52.6
+   ],
+   "simgeler": [
+    [
+     7.2,
+     64.2,
+     "mor",
+     33
+    ],
+    [
+     21.7,
+     64.2,
+     "mor",
+     33
+    ],
+    [
+     15.9,
+     67.9,
+     "mor",
+     33
+    ],
+    [
+     36.1,
+     67.9,
+     "mor",
+     33
+    ],
+    [
+     10.1,
+     75.5,
+     "mor",
+     33
+    ],
+    [
+     39,
+     79.2,
+     "mor",
+     33
+    ],
+    [
+     13,
+     83,
+     "mor",
+     33
+    ],
+    [
+     21.7,
+     86.8,
+     "mor",
+     33
+    ],
+    [
+     66.7,
+     60.4,
+     "pembe",
+     53.5
+    ],
+    [
+     89.8,
+     67.9,
+     "pembe",
+     53.5
+    ],
+    [
+     63.8,
+     71.7,
+     "pembe",
+     53.5
+    ],
+    [
+     75.3,
+     71.7,
+     "pembe",
+     53.5
+    ],
+    [
+     86.9,
+     79.2,
+     "pembe",
+     53.5
+    ],
+    [
+     95.6,
+     79.2,
+     "pembe",
+     53.5
+    ],
+    [
+     58,
+     83,
+     "pembe",
+     53.5
+    ],
+    [
+     69.5,
+     60.4,
+     "dugme",
+     59.5
+    ],
+    [
+     72.4,
+     79.2,
+     "dugme",
+     70.5
+    ],
+    [
+     81.1,
+     60.4,
+     "dugme",
+     73.5
+    ]
+   ],
+   "mekanikler": [
+    [
+     "buz",
+     3.3,
+     {
+      "tr": "Buz zemin",
+      "en": "Ice floor"
+     },
+     {
+      "tr": "Oyuncu bir yöne basınca bir engele çarpana kadar o yönde kayar.",
+      "en": "One press sends the player sliding in that direction until something stops them."
+     }
+    ],
+    [
+     "kaya",
+     16.5,
+     {
+      "tr": "Kaya",
+      "en": "Rock"
+     },
+     {
+      "tr": "Hem engel hem durak. Dönüş noktalarını kayalar belirler.",
+      "en": "Both an obstacle and a stop. Rocks decide where the player can turn."
+     }
+    ],
+    [
+     "saat",
+     13.8,
+     {
+      "tr": "Süre",
+      "en": "Timer"
+     },
+     {
+      "tr": "Sayaç sağ üstte işler. Süre dolarsa oyun kaybedilir.",
+      "en": "The timer runs at the top right. If it reaches zero, the game is lost."
+     }
+    ],
+    [
+     "mor",
+     33,
+     {
+      "tr": "Mor kutu",
+      "en": "Purple tile"
+     },
+     {
+      "tr": "Değen oyuncu oyunu kaybeder.",
+      "en": "Touching it means losing the game."
+     }
+    ],
+    [
+     "pembe",
+     53.5,
+     {
+      "tr": "Pembe zemin",
+      "en": "Pink floor"
+     },
+     {
+      "tr": "Kaymayı durdurur ve yeni bir yön seçtirir.",
+      "en": "Stops the slide and lets the player choose a new direction."
+     }
+    ],
+    [
+     "dugme",
+     59.5,
+     {
+      "tr": "Mavi buton",
+      "en": "Blue button"
+     },
+     {
+      "tr": "Çıkışın önündeki yolu açar. Üç tane vardır.",
+      "en": "Opens the way to the exit. There are three of them."
+     }
+    ]
+   ],
+   "egri": [
+    [
+     0,
+     0.22
+    ],
+    [
+     0.45,
+     0.42
+    ],
+    [
+     0.9,
+     0.2
+    ],
+    [
+     1.3,
+     0.52
+    ],
+    [
+     1.8,
+     0.6
+    ],
+    [
+     2,
+     0.38
+    ],
+    [
+     2.4,
+     0.78
+    ],
+    [
+     2.85,
+     0.66
+    ],
+    [
+     3.05,
+     0.42
+    ],
+    [
+     3.5,
+     0.86
+    ],
+    [
+     3.85,
+     0.95
+    ],
+    [
+     4,
+     0.12
+    ]
+   ],
+   "asamalar": [
+    {
+     "t": 0,
+     "yer": [
+      3.1,
+      4
+     ],
+     "his": {
+      "tr": "Merak",
+      "en": "Curiosity"
+     },
+     "ad": {
+      "tr": "Level 6: Kaymayı öğren",
+      "en": "Level 6: Learn to slide"
+     },
+     "ne": {
+      "tr": "30 saniyede, birkaç kayanın arasından kayarak çıkışa ulaşır.",
+      "en": "The player slides between a few rocks and reaches the exit within 30 seconds."
+     },
+     "neden": {
+      "tr": "Az engelle tek kural öğretilir: buzda ancak bir şeye çarpınca durulur.",
+      "en": "Few obstacles teach one rule: on ice, you only stop when you hit something."
+     }
+    },
+    {
+     "t": 13.8,
+     "yer": [
+      53.9,
+      4
+     ],
+     "his": {
+      "tr": "Odak",
+      "en": "Focus"
+     },
+     "ad": {
+      "tr": "Level 7: Kaya duvarı",
+      "en": "Level 7: Rock wall"
+     },
+     "ne": {
+      "tr": "Süre 20 saniyeye iner. Kayalar odayı ikiye böler, doğru durakları bulmak gerekir.",
+      "en": "The timer drops to 20 seconds. Rocks split the room, so the right stops have to be found."
+     },
+     "neden": {
+      "tr": "Kural aynı kalır, zorluk rotadan ve süreden gelir.",
+      "en": "The rule stays the same; the challenge comes from the route and the clock."
+     }
+    },
+    {
+     "t": 30.3,
+     "yer": [
+      3.1,
+      55
+     ],
+     "his": {
+      "tr": "Tedirginlik",
+      "en": "Unease"
+     },
+     "ad": {
+      "tr": "Level 8: Mor kutular",
+      "en": "Level 8: Purple tiles"
+     },
+     "ne": {
+      "tr": "Mor kutulara değmeden 30 saniyede çıkışa ulaşır.",
+      "en": "The player reaches the exit in 30 seconds without touching the purple tiles."
+     },
+     "neden": {
+      "tr": "Artık yanlış bir kayış kaybettirir. Oyuncu hamleden önce yolu gözüyle izler.",
+      "en": "A wrong slide now means losing, so the player traces the path before moving."
+     }
+    },
+    {
+     "t": 49.1,
+     "yer": [
+      53.9,
+      55
+     ],
+     "his": {
+      "tr": "Ustalık",
+      "en": "Mastery"
+     },
+     "ad": {
+      "tr": "Level 9: Butonlar",
+      "en": "Level 9: Buttons"
+     },
+     "ne": {
+      "tr": "Pembe zeminlerde yön değiştirir, üç mavi butona basar ve kapanan yolu açıp çıkar.",
+      "en": "The player turns on pink floors, presses three blue buttons, and opens the blocked way out."
+     },
+     "neden": {
+      "tr": "Öğrenilen her şey birleşir. 60 saniyelik süre hamle sırasını planlamaya yer bırakır.",
+      "en": "Everything learned comes together. The 60-second timer leaves room to plan the order of moves."
+     }
+    }
    ]
   }
  },
