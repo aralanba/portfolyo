@@ -5444,8 +5444,7 @@ const WORKS = [
    "assets/works/emerald-temple/sol.jpg",
    "assets/works/emerald-temple/sag.jpg",
    "assets/works/emerald-temple/yakin.jpg",
-   "assets/works/emerald-temple/ust.jpg",
-   "assets/works/emerald-temple/01.jpg"
+   "assets/works/emerald-temple/ust.jpg"
   ],
   "title": {
    "tr": "Zümrüt Tapınağı",
@@ -5453,10 +5452,10 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Denizin ortasında, kayaların arasında parlayan bir zümrüt. Sahnenin ilk sürümünü Blender’da yapıp ışığını Photoshop’ta düzenlemiştim. 2027’de aynı yerleşime geri döndüm ve Zelda oyunlarının ortam havasını fotogerçekçi malzeme ve ışıkla buluşturmayı denedim. Kişisel bir projedir."
+    "Denizin ortasında, kayaların arasında parlayan bir zümrüt. 2025’te Blender’da kurduğum sahneyi 2027’de aynı yerleşimle yeniledim. Yüksek detaylı kayalar bake ve ortak doku atlaslarıyla 144 bin üçgenlik bir sahneye indi. Görünüm stilize-gerçekçi, havası Zelda ortamlarından esinli. Kişisel bir projedir."
    ],
    "en": [
-    "A glowing emerald among the rocks, in the middle of the sea. I made the first version in Blender and adjusted its lighting in Photoshop. In 2027 I came back to the same layout and tried to bring the feel of Zelda environments together with photorealistic materials and light. This is a personal project."
+    "A glowing emerald among the rocks, in the middle of the sea. In 2027 I updated a scene I had built in Blender in 2025, keeping its layout. The high-detail rocks were baked down into shared texture atlases, bringing the scene to 144 thousand triangles. The look is stylised realism, with a mood inspired by Zelda environments. This is a personal project."
    ]
   },
   "anim": [
@@ -5788,73 +5787,71 @@ const WORKS = [
     "assets/works/emerald-temple/2025.webp",
     "assets/works/emerald-temple/2027.webp"
    ],
-   "giris": {
-    "tr": [
-     "İlk sürümde zümrüt, kayalar ve platform boşlukta duruyordu. Yerleşimi korudum. Yeni hâlde iki şeyi bir araya getirmek istedim: Zelda ortamlarındaki o kolay okunan, biraz masalsı hava ve fotogerçekçi taş, su ve ışık."
-    ],
-    "en": [
-     "In the first version the emerald, rocks and platform sat in empty space. I kept the layout. This time I wanted to bring two things together: the clear, slightly fairy-tale mood of Zelda environments, and photorealistic stone, water and light."
-    ]
-   },
-   "fark": [
+   "asama": [
     [
+     "assets/works/emerald-temple/asama-1.webp",
      {
-      "tr": "Çevre",
-      "en": "Environment"
+      "tr": "2025, model",
+      "en": "2025, model"
      },
      {
-      "tr": "Boş arka planın yerine deniz, kıyı kayaları, uzak adalar ve sis geldi.",
-      "en": "The empty background became a sea with shore rocks, distant islands and fog."
+      "tr": "İlk sahnenin Blender dosyası. 460.218 üçgen.",
+      "en": "The Blender file of the first scene. 460,218 triangles."
      }
     ],
     [
+     "assets/works/emerald-temple/asama-2.webp",
      {
-      "tr": "Zümrüt",
-      "en": "Emerald"
+      "tr": "2025, topoloji",
+      "en": "2025, topology"
      },
      {
-      "tr": "Kesimi ve yüzeyleri yeniledim. Işık artık taşın içinden geliyor.",
-      "en": "I redid the cut and facets. The light now comes from inside the gem."
+      "tr": "Kayalar, platform ve zümrüt tek parça. Kırmızılar UV dikişleri.",
+      "en": "Rocks, platform and emerald in one mesh. Red lines are UV seams."
      }
     ],
     [
+     "assets/works/emerald-temple/01.jpg",
      {
-      "tr": "Kayalar",
-      "en": "Rocks"
+      "tr": "2025, ilk sürüm",
+      "en": "2025, first version"
      },
      {
-      "tr": "Pürüzsüz kütleler, katmanları ve çatlakları olan yosunlu kayalara dönüştü.",
-      "en": "The smooth shapes became layered, cracked rocks with moss."
+      "tr": "Düz renk malzemeler, Photoshop’ta düzenlenen ışık.",
+      "en": "Flat colour materials, lighting adjusted in Photoshop."
      }
     ],
     [
+     "assets/works/emerald-temple/asama-4.webp",
      {
-      "tr": "Platform",
-      "en": "Platform"
+      "tr": "2027, malzeme ve ışık",
+      "en": "2027, materials and light"
      },
      {
-      "tr": "Düz yüzey yerine taş taş dizilmiş kumtaşı döşeme ve basamaklı bir kaide var.",
-      "en": "The flat surface is now sandstone paving with a stepped pedestal."
+      "tr": "Aynı yerleşim. Yeşil ışık kısıldı, yüzeylere doku geldi.",
+      "en": "Same layout. The green light is pulled back and surfaces get texture."
      }
     ],
     [
+     "assets/works/emerald-temple/asama-5.webp",
      {
-      "tr": "Işık",
-      "en": "Lighting"
+      "tr": "2027, zümrüt ve platform",
+      "en": "2027, emerald and platform"
      },
      {
-      "tr": "Her yeri boyayan yeşil ışığı kıstım. Gün ışığı sahneyi, zümrüt yakın çevresini aydınlatıyor.",
-      "en": "I pulled back the green light that tinted everything. Daylight shapes the scene and the emerald lights what is near it."
+      "tr": "Yeni kesim, kumtaşı döşeme, basamaklı kaide.",
+      "en": "New cut, sandstone paving, stepped pedestal."
      }
     ],
     [
+     "assets/works/emerald-temple/asama-6.webp",
      {
-      "tr": "Hareket",
-      "en": "Motion"
+      "tr": "2027, çevre",
+      "en": "2027, environment"
      },
      {
-      "tr": "Zümrüdün ışık şiddeti periyodu, ışık hüzmesi ve tozlar sahneyi canlı tutuyor.",
-      "en": "The emerald’s pulse, the light shaft and the dust keep the scene alive."
+      "tr": "Katmanlı kayalar, deniz ve gün ışığı. Hüzme ve sis bundan sonra eklendi.",
+      "en": "Layered rocks, sea and daylight. The light shaft and fog came after this."
      }
     ]
    ]
