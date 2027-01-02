@@ -264,8 +264,8 @@ const GAMES = {
   "engine": "unity",
   "url": "https://aralanba.itch.io/the-red-knight",
   "line": {
-   "tr": "Işık temelli yön bulma mekaniği üzerine kurulu 3 bölümlük mikro deneyim",
-   "en": "A 3-level micro experience built around a light-based navigation mechanic"
+   "tr": "TEDU Game Jam’de 48 saatte yapılan oyun",
+   "en": "A game made in 48 hours at TEDU Game Jam"
   }
  },
  "rootdocia": {
@@ -2707,11 +2707,11 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Işık temelli yön bulma mekaniği etrafında kurulmuş 3 bölümlük mikro deneyim. Her bölüm yeni ışık kaynakları ekleyerek ve mekansal kararları zorlaştırarak karmaşıklığı kontrollü biçimde artırır.",
+    "TEDU Game Jam’de 48 saatte yapılan, ışık temelli yön bulma mekaniği etrafında kurulmuş 3 bölümlük mikro deneyim. Her bölüm yeni ışık kaynakları ekleyerek ve mekansal kararları zorlaştırarak karmaşıklığı kontrollü biçimde artırır.",
     "Tasarım tek bir ana mekaniği öğretip ustalığı adım adım ileri taşımaya odaklanır."
    ],
    "en": [
-    "The Red Knight is a 3-level micro experience built around a light-based navigation mechanic. Each level introduces a controlled increase in complexity by adding new light sources and altering spatial decision-making pressure.",
+    "Made in 48 hours at TEDU Game Jam, The Red Knight is a 3-level micro experience built around a light-based navigation mechanic. Each level introduces a controlled increase in complexity by adding new light sources and altering spatial decision-making pressure.",
     "The design focuses on teaching a single core mechanic and progressively pushing mastery through environmental escalation."
    ]
   },
