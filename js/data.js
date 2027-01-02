@@ -3,8 +3,8 @@ const SITE = {
  "name": "Alp Hasan Seçil",
  "tab": "Alp’s Portfolio",
  "role": {
-  "tr": "Teknik Tasarımcı ve Teknik Artist",
-  "en": "Technical Designer and Technical Artist"
+  "tr": "Teknik Tasarımcı, Teknik Artist ve Level Designer",
+  "en": "Technical Designer, Technical Artist and Level Designer"
  },
  "intro": {
   "tr": "Oyun sahnelerinde ışık, VFX, kamera ve mekan üzerine çalışıyorum. Konsept, illüstrasyon ve UI ise 2D tarafındaki uzmanlığım.",
@@ -12,12 +12,12 @@ const SITE = {
  },
  "about": {
   "tr": [
-   "Merhaba, ben Alp Hasan Seçil. Dijital Oyun Tasarımı 4. (son) sınıf öğrencisiyim; teknik tasarımcı ve teknik artistim.",
+   "Merhaba, ben Alp Hasan Seçil. Dijital Oyun Tasarımı 4. (son) sınıf öğrencisiyim; teknik tasarımcı, teknik artist ve level designer’ım.",
    "Unreal Engine ağırlıklı çalışıyorum: Niagara ile VFX, Level Sequence ile oyun içi sinematik, ışıklandırma ve bölüm tasarımı. Kodlama ve Unity bilgim de var. 2D tarafında konsept, illüstrasyon ve oyun arayüzü (UI) tasarlıyorum.",
    "Bir sahnenin ışığından VFX’ine, kamera hareketinden optimizasyonuna kadar oyun içinde görünen şeyle ilgileniyorum."
   ],
   "en": [
-   "Hello, I’m Alp Hasan Seçil. I’m a fourth-year (final year) Digital Game Design student, technical designer and technical artist.",
+   "Hello, I’m Alp Hasan Seçil. I’m a fourth-year (final year) Digital Game Design student, technical designer, technical artist and level designer.",
    "I mainly work in Unreal Engine: VFX with Niagara, in-game cinematics with Level Sequence, lighting and level design. I also know coding and Unity. On the 2D side, I do concept art, illustration and game UI design.",
    "From a scene’s lighting to its VFX, from camera movement to optimization, I care about what shows up in the game."
   ]
