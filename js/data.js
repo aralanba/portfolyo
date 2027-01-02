@@ -5452,10 +5452,10 @@ const WORKS = [
   },
   "text": {
    "tr": [
-    "Denizin ortasında, kayaların arasında parlayan bir zümrüt. 2025’te Blender’da kurduğum sahneyi 2027’de aynı yerleşimle yeniledim. Yüksek detaylı kayalar bake ve ortak doku atlaslarıyla 144 bin üçgenlik bir sahneye indi. Görünüm stilize-gerçekçi, havası Zelda ortamlarından esinli. Kişisel bir projedir."
+    "Denizin ortasında, kayaların arasında parlayan bir zümrüt. 2025’te Blender’da kurduğum sahneyi 2027’de aynı yerleşimle yeniledim. Yüksek detaylı kayalar bake ve ortak doku atlaslarıyla 152 bin üçgenlik bir sahneye indi. Görünüm stilize-gerçekçi, havası Zelda ortamlarından esinli. Kişisel bir projedir."
    ],
    "en": [
-    "A glowing emerald among the rocks, in the middle of the sea. In 2027 I updated a scene I had built in Blender in 2025, keeping its layout. The high-detail rocks were baked down into shared texture atlases, bringing the scene to 144 thousand triangles. The look is stylised realism, with a mood inspired by Zelda environments. This is a personal project."
+    "A glowing emerald among the rocks, in the middle of the sea. In 2027 I updated a scene I had built in Blender in 2025, keeping its layout. The high-detail rocks were baked down into shared texture atlases, bringing the scene to 152 thousand triangles. The look is stylised realism, with a mood inspired by Zelda environments. This is a personal project."
    ]
   },
   "anim": [
@@ -5531,8 +5531,8 @@ const WORKS = [
       "en": "Polycount"
      },
      {
-      "tr": "144.039 üçgen",
-      "en": "144,039 tris"
+      "tr": "152.375 üçgen",
+      "en": "152,375 tris"
      },
      {
       "tr": "Bütün sahne. Kıyı taşları, çakıl ve otlar dahil.",
@@ -5587,12 +5587,12 @@ const WORKS = [
       "en": "Render"
      },
      {
-      "tr": "Cycles, 256 örnek",
-      "en": "Cycles, 256 samples"
+      "tr": "EEVEE",
+      "en": "EEVEE"
      },
      {
-      "tr": "Kareler OpenImageDenoise ile temizlendi, animasyon EEVEE ile alındı.",
-      "en": "Stills are cleaned up with OpenImageDenoise; the animation is rendered in EEVEE."
+      "tr": "Kareler, dönen görünüm ve animasyon aynı motorla alındı.",
+      "en": "Stills, turntable and animation all come from the same engine."
      }
     ],
     [
@@ -5647,7 +5647,7 @@ const WORKS = [
        "tr": "2027, son hâl",
        "en": "2027, final"
       },
-      144039,
+      152375,
       {
        "tr": "Yüksek detaya göre %89 daha az. Kaya detayı dokulara bake alındı, düz yüzeylerdeki gereksiz bölmeler kaldırıldı.",
        "en": "89% fewer than the high-detail version. Rock detail is baked into textures and needless subdivisions on flat surfaces are gone."
@@ -5753,8 +5753,8 @@ const WORKS = [
      },
      "assets/works/emerald-temple/node-zumrut.webp",
      {
-      "tr": "Shader Nodes. “nabiz” değeri taşın içindeki ışığın gücünü zamanla değiştiriyor.",
-      "en": "Shader Nodes. The “nabiz” (pulse) value drives the strength of the light inside the gem over time."
+      "tr": "Shader Nodes, malzemenin nabız bölümü. “nabiz” değeri taşın içindeki ışığın gücünü zamanla değiştiriyor.",
+      "en": "Shader Nodes, the pulse part of the material. The “nabiz” (pulse) value drives the strength of the light inside the gem over time."
      }
     ],
     [
@@ -5846,12 +5846,12 @@ const WORKS = [
     [
      "assets/works/emerald-temple/asama-6.webp",
      {
-      "tr": "2027, çevre",
-      "en": "2027, environment"
+      "tr": "2027, son hâl",
+      "en": "2027, final"
      },
      {
-      "tr": "Katmanlı kayalar, deniz ve gün ışığı. Hüzme ve sis bundan sonra eklendi.",
-      "en": "Layered rocks, sea and daylight. The light shaft and fog came after this."
+      "tr": "Katmanlı kayalar, deniz, ışık hüzmesi. Zümrüt ve kristallerin içinde mineral damarları.",
+      "en": "Layered rocks, sea and light shaft. Mineral veins run inside the emerald and crystals."
      }
     ]
    ]
